@@ -92,7 +92,7 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 | `src/components/CategoryStrip.tsx` | 7-tile 12-column asymmetric studio photography Bento Grid linking to `/shop?category=...` |
 | `src/components/FeaturedSection.tsx` | Tabbed 4-column featured hardware grid with Framer Motion underline |
 | `src/components/DepartmentShowcases.tsx` | Alternating 50/50 department spotlights with restrained scroll-linked parallax & stock status rows |
-| `src/components/SolutionsSection.tsx` | Deep Midnight Navy 3×2 Technology Solutions hairline grid linking to `/solutions` |
+| `src/components/SolutionsSection.tsx` | Deep Midnight Navy Awwwards-style hairline editorial rows (`01`–`06`) with desktop/laptop floating hover image preview & inactive row dimming, linking to `/solutions` |
 | `src/components/ShowroomTeaserSection.tsx` | Homepage Accra Showroom & Heritage metrics teaser linking to `/about` |
 | `src/components/AboutPageClient.tsx` | Dedicated About Us UI (metrics, 4 showroom photography slots, Director card, brand proof grid, showroom visit block) |
 | `src/components/PolicyDocument.tsx` | Shared editorial document renderer for `/terms` and `/returns` |

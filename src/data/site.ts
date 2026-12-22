@@ -61,6 +61,7 @@ export interface SolutionItem {
   idealFor: string;
   deliverables: string[];
   brands: string[];
+  image: string;
   category: CategoryId;
   topic: string;
 }
@@ -606,6 +607,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Unified multi-year warranty support & corporate VAT invoicing",
     ],
     brands: ["HP", "Lenovo", "Dell", "Apple"],
+    image: "/images/showcase-computing.jpg",
     category: "laptops",
     topic: "Corporate Computing & Workstations",
   },
@@ -620,6 +622,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Patch panels, cabling accessories, and clean rack hardware supply",
     ],
     brands: ["Cisco", "HP", "APC"],
+    image: "/images/cat-networking.jpg",
     category: "networking",
     topic: "Enterprise Networking & Infrastructure",
   },
@@ -634,6 +637,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Mobile remote viewing setup & optional Accra site installation",
     ],
     brands: ["Hikvision", "Cisco", "APC"],
+    image: "/images/hero-security-network.jpg",
     category: "security",
     topic: "CCTV & Smart Security Systems",
   },
@@ -648,6 +652,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Reliable ongoing supply of 100% genuine HP, Canon & Epson toners",
     ],
     brands: ["HP", "Canon", "Epson"],
+    image: "/images/showcase-printing.jpg",
     category: "printers",
     topic: "Office Printing & Consumables",
   },
@@ -662,6 +667,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Ergonomic desk mounts, docking hubs, and wireless presentation gear",
     ],
     brands: ["LG", "Samsung", "Logitech"],
+    image: "/images/prod-monitor.jpg",
     category: "monitors",
     topic: "Boardroom Displays & Audio-Visual",
   },
@@ -676,6 +682,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Genuine replacement battery cartridges and rack PDU protection",
     ],
     brands: ["APC"],
+    image: "/images/prod-ups.jpg",
     category: "power",
     topic: "UPS & Clean Backup Power",
   },
