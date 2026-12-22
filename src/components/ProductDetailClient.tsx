@@ -17,6 +17,7 @@ import {
   FileText,
 } from "lucide-react";
 import { Product, SITE_CONFIG, formatPrice } from "@/data/site";
+import { getProductStock } from "@/data/inventory";
 import { buildProductWhatsAppUrl } from "@/lib/whatsapp";
 import { ProductCard } from "./ProductCard";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
@@ -32,10 +33,14 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
   const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const stock = getProductStock(product.sku, product.inStock);
+  const isOutOfStock = stock.status === "out-of-stock";
+  const isLowStock = stock.status === "low-stock";
+
   const gallery = product.gallery.length > 0 ? product.gallery : [product.image];
 
   const whatsappUrl = (() => {
-    const base = buildProductWhatsAppUrl(product, quantity);
+    const base = buildProductWhatsAppUrl(product, quantity, stock.status);
     if (!note.trim()) return base;
     return `${base}${encodeURIComponent(`\n• Note: ${note.trim()}`)}`;
   })();
@@ -157,11 +162,37 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                   {product.brand} · {product.sku}
                 </span>
 
-                <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-slate)]">
-                  <span className="h-2 w-2 rounded-full bg-[var(--accent-cobalt)]" />
-                  {product.inStock ? "In Stock · Accra Showroom" : "Available on Order"}
+                <span
+                  className={`inline-flex items-center gap-2 border px-3 py-1 text-xs ${
+                    isOutOfStock
+                      ? "border-slate-300 bg-slate-100 text-slate-700"
+                      : isLowStock
+                        ? "border-amber-200 bg-amber-50 text-amber-900"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-ice)]/70 text-[var(--ink-slate)]"
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      isOutOfStock
+                        ? "bg-slate-400"
+                        : isLowStock
+                          ? "bg-amber-500"
+                          : "bg-[var(--accent-cobalt)]"
+                    }`}
+                  />
+                  <span>{stock.detailLabel}</span>
                 </span>
               </div>
+
+              {stock.note && (
+                <p
+                  className={`mt-2.5 text-xs ${
+                    isLowStock ? "text-amber-800" : "text-[var(--ink-muted)]"
+                  }`}
+                >
+                  {stock.note}
+                </p>
+              )}
 
               <h1 className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.015em] text-[var(--ink-navy)] sm:text-5xl">
                 {product.name}
@@ -263,7 +294,11 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                     className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--ink-navy)] px-8 py-4 text-sm font-medium tracking-[0.03em] text-white transition-all duration-300 hover:bg-[var(--accent-cobalt)]"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Inquire on WhatsApp</span>
+                    <span>
+                      {isOutOfStock
+                        ? "Check Restock / Pre-Order on WhatsApp"
+                        : "Inquire on WhatsApp"}
+                    </span>
                   </a>
 
                   <a

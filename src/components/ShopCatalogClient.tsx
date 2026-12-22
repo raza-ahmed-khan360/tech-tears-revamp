@@ -2,10 +2,17 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { MessageCircle, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import {
+  Check,
+  MessageCircle,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import { CATEGORIES, CategoryId, PARTNER_BRANDS, PRODUCTS } from "@/data/site";
+import { getProductStock } from "@/data/inventory";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { ProductCard } from "./ProductCard";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
@@ -13,16 +20,46 @@ import { EDITORIAL_EASE } from "./MotionPrimitives";
 type SortOption = "featured" | "price-asc" | "price-desc";
 
 export function ShopCatalogClient() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const initialCategory = (searchParams.get("category") as CategoryId | null) || "all";
-  const initialBrand = searchParams.get("brand") || "all";
 
-  const [selectedCategory, setSelectedCategory] = useState<"all" | CategoryId>(
-    CATEGORIES.some((c) => c.id === initialCategory) ? initialCategory : "all"
-  );
-  const [selectedBrand, setSelectedBrand] = useState<string>(initialBrand);
+  const rawCategory = searchParams.get("category") as CategoryId | null;
+  const selectedCategory: "all" | CategoryId =
+    rawCategory && CATEGORIES.some((c) => c.id === rawCategory)
+      ? rawCategory
+      : "all";
+  const selectedBrand = searchParams.get("brand") || "all";
+
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [inStockOnly, setInStockOnly] = useState(false);
+
+  const updateUrlFilter = (updates: {
+    category?: "all" | CategoryId;
+    brand?: string;
+  }) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (updates.category !== undefined) {
+      if (updates.category === "all") {
+        params.delete("category");
+      } else {
+        params.set("category", updates.category);
+      }
+    }
+
+    if (updates.brand !== undefined) {
+      if (updates.brand === "all") {
+        params.delete("brand");
+      } else {
+        params.set("brand", updates.brand);
+      }
+    }
+
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
   const availableBrands = useMemo(() => {
     const set = new Set(PRODUCTS.map((p) => p.brand));
@@ -32,12 +69,18 @@ export function ShopCatalogClient() {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
-      if (selectedCategory !== "all" && p.category !== selectedCategory) return false;
+      if (selectedCategory !== "all" && p.category !== selectedCategory) {
+        return false;
+      }
       if (
         selectedBrand !== "all" &&
         p.brand.toLowerCase() !== selectedBrand.toLowerCase()
       ) {
         return false;
+      }
+      if (inStockOnly) {
+        const stock = getProductStock(p.sku, p.inStock);
+        if (stock.status === "out-of-stock") return false;
       }
       if (
         q &&
@@ -61,16 +104,19 @@ export function ShopCatalogClient() {
       return [...list].sort((a, b) => b.price - a.price);
     }
     return list;
-  }, [selectedCategory, selectedBrand, searchQuery, sortBy]);
+  }, [selectedCategory, selectedBrand, inStockOnly, searchQuery, sortBy]);
 
   const hasActiveFilters =
-    selectedCategory !== "all" || selectedBrand !== "all" || searchQuery.trim() !== "";
+    selectedCategory !== "all" ||
+    selectedBrand !== "all" ||
+    inStockOnly ||
+    searchQuery.trim() !== "";
 
   const resetFilters = () => {
-    setSelectedCategory("all");
-    setSelectedBrand("all");
     setSearchQuery("");
     setSortBy("featured");
+    setInStockOnly(false);
+    router.replace(pathname, { scroll: false });
   };
 
   return (
@@ -82,11 +128,14 @@ export function ShopCatalogClient() {
             className="flex items-center gap-2 text-xs tracking-[0.12em] text-[var(--ink-muted)] uppercase"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="transition-colors hover:text-[var(--ink-navy)]">
+            <Link
+              href="/"
+              className="transition-colors hover:text-[var(--ink-navy)]"
+            >
               Home
             </Link>
             <span>/</span>
-            <span className="text-[var(--ink-navy)]">Shop</span>
+            <span className="text-[var(--ink-navy)]">Products</span>
           </nav>
 
           <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -95,14 +144,18 @@ export function ShopCatalogClient() {
                 Hardware Catalog
               </h1>
               <p className="mt-3 max-w-xl text-base text-[var(--ink-slate)]">
-                Select any unit to inspect full specifications or open a direct
-                WhatsApp inquiry with our Accra sales desk.
+                Select any unit to inspect full specifications, live showroom
+                stock status, or open a direct WhatsApp inquiry with our Accra
+                sales desk.
               </p>
             </div>
 
             <p className="text-sm text-[var(--ink-muted)] tabular-nums">
-              Showing <span className="font-medium text-[var(--ink-navy)]">{filteredProducts.length}</span> of{" "}
-              {PRODUCTS.length} units
+              Showing{" "}
+              <span className="font-medium text-[var(--ink-navy)]">
+                {filteredProducts.length}
+              </span>{" "}
+              of {PRODUCTS.length} units
             </p>
           </div>
         </div>
@@ -112,10 +165,10 @@ export function ShopCatalogClient() {
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2.5 pb-6 border-b border-[var(--border-hairline)]">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-[var(--border-hairline)] pb-6">
             <button
               type="button"
-              onClick={() => setSelectedCategory("all")}
+              onClick={() => updateUrlFilter({ category: "all" })}
               className={`rounded-full px-4 py-2 text-xs tracking-[0.06em] uppercase transition-all ${
                 selectedCategory === "all"
                   ? "bg-[var(--ink-navy)] text-white"
@@ -129,7 +182,7 @@ export function ShopCatalogClient() {
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setSelectedCategory(cat.id)}
+                onClick={() => updateUrlFilter({ category: cat.id })}
                 className={`rounded-full px-4 py-2 text-xs tracking-[0.06em] uppercase transition-all ${
                   selectedCategory === cat.id
                     ? "bg-[var(--ink-navy)] text-white"
@@ -141,9 +194,9 @@ export function ShopCatalogClient() {
             ))}
           </div>
 
-          {/* Search, Brand & Sort Row */}
+          {/* Search, Brand, Stock & Sort Row */}
           <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="relative flex-1 max-w-md">
+            <div className="relative max-w-md flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
               <input
                 type="text"
@@ -155,12 +208,35 @@ export function ShopCatalogClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              {/* In Stock Only Toggle */}
+              <button
+                type="button"
+                onClick={() => setInStockOnly((prev) => !prev)}
+                aria-pressed={inStockOnly}
+                className={`inline-flex items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.06em] uppercase transition-colors ${
+                  inStockOnly
+                    ? "border-[var(--accent-cobalt)] bg-[var(--bg-ice)] font-medium text-[var(--ink-navy)]"
+                    : "border-[var(--border-hairline)] bg-white text-[var(--ink-slate)] hover:border-[var(--ink-navy)]"
+                }`}
+              >
+                <span
+                  className={`inline-flex h-3.5 w-3.5 items-center justify-center border ${
+                    inStockOnly
+                      ? "border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white"
+                      : "border-[var(--border-hairline)] bg-white"
+                  }`}
+                >
+                  {inStockOnly && <Check className="h-2.5 w-2.5" />}
+                </span>
+                <span>In Stock Only</span>
+              </button>
+
               <div className="inline-flex items-center gap-2 border border-[var(--border-hairline)] bg-white px-3.5 py-2 text-sm text-[var(--ink-slate)]">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 <select
                   aria-label="Filter by brand"
                   value={selectedBrand}
-                  onChange={(e) => setSelectedBrand(e.target.value)}
+                  onChange={(e) => updateUrlFilter({ brand: e.target.value })}
                   className="bg-transparent text-sm text-[var(--ink-navy)] focus:outline-none"
                 >
                   <option value="all">All Brands</option>
@@ -205,7 +281,8 @@ export function ShopCatalogClient() {
                 No matching hardware in current view
               </h2>
               <p className="mt-2 text-sm text-[var(--ink-slate)]">
-                We source custom configurations directly from authorized distributors.
+                We source custom configurations directly from authorized
+                distributors.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
@@ -217,7 +294,9 @@ export function ShopCatalogClient() {
                 </button>
                 <a
                   href={buildGeneralWhatsAppUrl(
-                    searchQuery ? `Custom Sourcing: ${searchQuery}` : "Custom Hardware Sourcing"
+                    searchQuery
+                      ? `Custom Sourcing: ${searchQuery}`
+                      : "Custom Hardware Sourcing"
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -230,7 +309,7 @@ export function ShopCatalogClient() {
             </div>
           ) : (
             <motion.div
-              key={`${selectedCategory}-${selectedBrand}-${sortBy}`}
+              key={`${selectedCategory}-${selectedBrand}-${inStockOnly}-${sortBy}`}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: EDITORIAL_EASE }}

@@ -21,6 +21,9 @@
 
   --border-hairline: #d8e3ef;
   --border-dark: #1a2f4d;
+
+  --font-playfair: "Playfair Display Variable";
+  --font-source-serif: "Source Serif 4 Variable";
 }
 
 @theme inline {

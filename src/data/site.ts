@@ -57,8 +57,40 @@ export interface SolutionItem {
   number: string;
   title: string;
   caption: string;
+  idealFor: string;
+  deliverables: string[];
+  brands: string[];
   category: CategoryId;
   topic: string;
+}
+
+export interface ShowroomPhotoSlot {
+  id: "interior" | "shelves" | "overhead-board" | "standing-board";
+  slotLabel: string;
+  title: string;
+  caption: string;
+  recommendedAspect: string;
+  /** Set to "/images/about/<filename>.jpg" once client showroom photos are uploaded */
+  image: string | null;
+}
+
+export interface AboutConfig {
+  eyebrow: string;
+  headline: string;
+  italicWord: string;
+  intro: string;
+  storyHeadline: string;
+  storyParagraphs: string[];
+  metrics: { value: string; label: string }[];
+  showroomPhotos: ShowroomPhotoSlot[];
+  director: {
+    name: string;
+    role: string;
+    quote: string;
+    bio: string;
+    /** Set to "/images/about/director.jpg" once client provides portrait */
+    image: string | null;
+  };
 }
 
 export const SITE_CONFIG = {
@@ -559,6 +591,13 @@ export const SOLUTIONS: SolutionItem[] = [
     number: "01",
     title: "Computing & Workstations",
     caption: "Fleet laptops, desktops, and executive hardware provisioning.",
+    idealFor: "Offices, Banks & Institutions · 5–200+ Seats",
+    deliverables: [
+      "Standardized business laptops & desktops with genuine Windows Pro",
+      "Bulk imaging, RAM/SSD upgrades, and asset tagging prior to delivery",
+      "Unified multi-year warranty support & corporate VAT invoicing",
+    ],
+    brands: ["HP", "Lenovo", "Dell", "Apple"],
     category: "laptops",
     topic: "Corporate Computing & Workstations",
   },
@@ -566,6 +605,13 @@ export const SOLUTIONS: SolutionItem[] = [
     number: "02",
     title: "Networking & Infrastructure",
     caption: "Managed switches, enterprise Wi-Fi, racks, and structured cabling.",
+    idealFor: "Multi-Floor Offices, Schools & Warehouses",
+    deliverables: [
+      "Layer 2/3 managed PoE+ gigabit switches and server rack cabinets",
+      "Seamless multi-access-point enterprise Wi-Fi coverage sizing",
+      "Patch panels, cabling accessories, and clean rack hardware supply",
+    ],
+    brands: ["Cisco", "HP", "APC"],
     category: "networking",
     topic: "Enterprise Networking & Infrastructure",
   },
@@ -573,6 +619,13 @@ export const SOLUTIONS: SolutionItem[] = [
     number: "03",
     title: "CCTV & Smart Security",
     caption: "IP surveillance, NVR storage, and office access control.",
+    idealFor: "Retail Showrooms, Warehouses & Commercial Sites",
+    deliverables: [
+      "4MP / 4K AcuSense weatherproof IP cameras with night-vision clarity",
+      "PoE NVR recorders pre-loaded with surveillance-grade hard drives",
+      "Mobile remote viewing setup & optional Accra site installation",
+    ],
+    brands: ["Hikvision", "Cisco", "APC"],
     category: "security",
     topic: "CCTV & Smart Security Systems",
   },
@@ -580,6 +633,13 @@ export const SOLUTIONS: SolutionItem[] = [
     number: "04",
     title: "Printing & Managed Imaging",
     caption: "High-duty laser fleets, EcoTank units, and original toners.",
+    idealFor: "Admin Departments, Law Firms & Print Rooms",
+    deliverables: [
+      "High-speed duplex monochrome and color laser multifunction fleets",
+      "Low cost-per-page EcoTank systems for high-volume color output",
+      "Reliable ongoing supply of 100% genuine HP, Canon & Epson toners",
+    ],
+    brands: ["HP", "Canon", "Epson"],
     category: "printers",
     topic: "Office Printing & Consumables",
   },
@@ -587,6 +647,13 @@ export const SOLUTIONS: SolutionItem[] = [
     number: "05",
     title: "Boardroom Displays & AV",
     caption: "4K studio monitors, conference screens, and projection systems.",
+    idealFor: "Executive Suites, Conference Rooms & Design Studios",
+    deliverables: [
+      "Single-cable USB-C 4K IPS monitors with 96W laptop power delivery",
+      "Large-format boardroom displays & Full HD video-conferencing kits",
+      "Ergonomic desk mounts, docking hubs, and wireless presentation gear",
+    ],
+    brands: ["LG", "Samsung", "Logitech"],
     category: "monitors",
     topic: "Boardroom Displays & Audio-Visual",
   },
@@ -594,10 +661,103 @@ export const SOLUTIONS: SolutionItem[] = [
     number: "06",
     title: "Power & Surge Continuity",
     caption: "Pure sine wave UPS units and enterprise surge protection.",
+    idealFor: "Server Rooms, POS Counters & Executive Workstations",
+    deliverables: [
+      "Pure sine wave Smart-UPS backup with Automatic Voltage Regulation",
+      "Load-sizing consultation for servers, switches, and CCTV NVRs",
+      "Genuine replacement battery cartridges and rack PDU protection",
+    ],
+    brands: ["APC"],
     category: "power",
     topic: "UPS & Clean Backup Power",
   },
 ];
+
+export const PROCUREMENT_STEPS = [
+  {
+    number: "01",
+    title: "Share Your Scope",
+    caption:
+      "Send your equipment list, office headcount, or site requirement directly to our Accra desk on WhatsApp.",
+  },
+  {
+    number: "02",
+    title: "Sizing & Pro-Forma",
+    caption:
+      "We verify live showroom stock, recommend matched models, and issue a transparent GH₵ / VAT Pro-Forma Invoice.",
+  },
+  {
+    number: "03",
+    title: "Sealed Dispatch & Support",
+    caption:
+      "Receive factory-sealed units via same-day Accra delivery or nationwide courier, backed by official manufacturer warranties.",
+  },
+] as const;
+
+export const ABOUT_CONFIG: AboutConfig = {
+  eyebrow: "About Tech Tears Ltd.",
+  headline: "Built on Genuine Hardware,",
+  italicWord: "Backed in Accra.",
+  intro:
+    "Tech Tears Ltd. is an authorized IT hardware supplier and enterprise technology partner in Ghana—delivering factory-sealed computing, printing, networking, security, and power infrastructure with direct human consultation.",
+  storyHeadline: "A Physical Showroom & Direct Technical Desk",
+  storyParagraphs: [
+    "Buying enterprise laptops, high-duty office printers, or commercial CCTV systems should never feel like guessing behind an anonymous checkout screen. At Tech Tears Ltd., every unit is sourced through authorized brand channels, verified by serial number, and backed by official warranty support.",
+    "Whether you are walking into our Accra showroom to inspect display clarity firsthand or equipping a 50-seat corporate office nationwide, our team works directly with you over WhatsApp and in-store to match the right hardware to your budget and workload.",
+  ],
+  metrics: [
+    { value: "12+", label: "Authorized Global Brands" },
+    { value: "100%", label: "Factory-Sealed Genuine Stock" },
+    { value: "Same-Day", label: "Greater Accra Dispatch" },
+    { value: "VAT Ready", label: "Corporate & Institutional Invoicing" },
+  ],
+  showroomPhotos: [
+    {
+      id: "interior",
+      slotLabel: "Showroom · 01",
+      title: "Accra Showroom Interior",
+      caption:
+        "Walk-in consultation floor for hands-on hardware inspection and corporate briefings.",
+      recommendedAspect: "16:10 Landscape",
+      image: null,
+    },
+    {
+      id: "shelves",
+      slotLabel: "Showroom · 02",
+      title: "Curated Hardware Shelves",
+      caption:
+        "Ready-to-dispatch laptops, multifunction printers, UPS units, and original consumables.",
+      recommendedAspect: "4:3 Landscape",
+      image: null,
+    },
+    {
+      id: "overhead-board",
+      slotLabel: "Exterior · 03",
+      title: "Showroom Fascia & Overhead Board",
+      caption:
+        "Our main storefront signage welcoming walk-in customers and corporate pickups in Accra.",
+      recommendedAspect: "4:3 Landscape",
+      image: null,
+    },
+    {
+      id: "standing-board",
+      slotLabel: "Exterior · 04",
+      title: "Street-Level Standing Signboard",
+      caption:
+        "Clear roadside visibility for effortless showroom discovery and courier collection.",
+      recommendedAspect: "4:3 Portrait / Square",
+      image: null,
+    },
+  ],
+  director: {
+    name: "Managing Director — Tech Tears Ltd.",
+    role: "Leadership & Operations · Accra, Ghana",
+    quote:
+      "Every machine that leaves our showroom carries our reputation—genuine hardware, honest technical guidance, and dependable after-sales support.",
+    bio: "This leadership profile slot is ready for the Director's full name, portrait photograph, and personal message to Tech Tears Ltd. customers and corporate partners across Ghana.",
+    image: null,
+  },
+};
 
 export const TRUST_STANDARDS = [
   {

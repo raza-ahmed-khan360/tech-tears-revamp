@@ -68,29 +68,39 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 
 | Path | Responsibility |
 | :--- | :--- |
-| `src/app/layout.tsx` | Loads `Playfair_Display` & `Source_Serif_4` via `next/font/google`, global SEO metadata |
+| `src/app/layout.tsx` | Self-hosts variable `Playfair Display` & `Source Serif 4` via `@fontsource-variable/*`, global SEO metadata |
 | `src/app/globals.css` | Cool color palette CSS custom properties, typography helpers, marquee & nav underline animations |
-| `src/app/page.tsx` | Homepage combining preloader + all 7 editorial sections + navbar/footer/floating WhatsApp |
+| `src/app/page.tsx` | Homepage combining preloader + editorial sections + Showroom teaser + navbar/footer/floating WhatsApp |
 | `src/app/shop/page.tsx` | Full interactive Hardware Catalog (`/shop`) wrapped in `<Suspense>` |
 | `src/app/products/[slug]/page.tsx` | Statically generated Product Detail Pages (12 routes) with dynamic metadata |
-| `src/data/site.ts` | Single source of truth for `SITE_CONFIG`, `HERO_SLIDES`, `PARTNER_BRANDS`, `CATEGORIES`, `PRODUCTS` (12 mockup items), `SOLUTIONS` (6), `TRUST_STANDARDS` (4) |
-| `src/lib/whatsapp.ts` | `buildProductWhatsAppUrl()` & `buildGeneralWhatsAppUrl()` pre-filled WhatsApp link builders |
+| `src/app/about/page.tsx` | Dedicated About Us page (`/about`) with 4 showroom photo slots, Director leadership profile, and brand grid |
+| `src/app/solutions/page.tsx` | Dedicated Enterprise IT Solutions page (`/solutions`) with 3-step procurement process and 6 package breakdowns |
+| `src/app/terms/page.tsx` | Terms & Conditions route (`/terms`) rendered via `PolicyDocument` |
+| `src/app/returns/page.tsx` | Refund & Return Policy route (`/returns`) rendered via `PolicyDocument` |
+| `src/data/site.ts` | Single source of truth for `SITE_CONFIG`, `HERO_SLIDES`, `PARTNER_BRANDS`, `CATEGORIES`, `PRODUCTS`, `SOLUTIONS`, `PROCUREMENT_STEPS`, `ABOUT_CONFIG`, `TRUST_STANDARDS` |
+| `src/data/inventory.ts` | Centralized SKU-keyed 3-state stock map (`in-stock`, `low-stock`, `out-of-stock`) for fast daily Excel/sheet updates |
+| `src/data/policies.ts` | Editable structured legal copy for `/terms` (`TERMS_POLICY`) and `/returns` (`RETURNS_POLICY`) |
+| `src/lib/whatsapp.ts` | Status-aware `buildProductWhatsAppUrl()` (handles restock/pre-order on `out-of-stock`) & `buildGeneralWhatsAppUrl()` |
 | `src/components/BrandLogo.tsx` | Crisp vector Tech Tears Ltd. logo (`light` navy/red & `dark` white/red variants) |
+| `src/components/PartnerBrandLogos.tsx` | 12 inline SVG vector partner brand marks/wordmarks (cool-slate at rest, brand accent on hover) |
 | `src/components/HomePreloader.tsx` | First-visit-only sessionStorage homepage curtain preloader |
 | `src/components/MotionPrimitives.tsx` | Restrained `Reveal`, `StaggerGrid`, `StaggerItem` using `EDITORIAL_EASE` (`[0.22, 1, 0.36, 1]`) |
-| `src/components/Navbar.tsx` | Top utility strip, sticky header, mobile drawer, and `⌘K` / `Ctrl+K` Quick Search modal |
+| `src/components/Navbar.tsx` | Top utility strip, sticky header (`Home`, `Products ▾` category mega-dropdown, `Solutions`, `About Us`, `Contact`), mobile accordion drawer, `⌘K` Quick Search with stock dots |
 | `src/components/HeroSection.tsx` | 3-slide asymmetrical editorial split hero with progress indicators |
-| `src/components/PartnerStrip.tsx` | Seamless cool-slate authorized partner brand marquee |
+| `src/components/PartnerStrip.tsx` | Seamless authorized partner SVG brand logo marquee linking to `/shop?brand=...` |
 | `src/components/CategoryStrip.tsx` | 7-column department selector linking to `/shop?category=...` |
 | `src/components/FeaturedSection.tsx` | Tabbed 4-column featured hardware grid with Framer Motion underline |
-| `src/components/DepartmentShowcases.tsx` | Alternating 50/50 department spotlights (Computing & Office Printing) |
-| `src/components/SolutionsSection.tsx` | Deep Midnight Navy 3×2 Technology Solutions hairline grid (`01`–`06`) |
+| `src/components/DepartmentShowcases.tsx` | Alternating 50/50 department spotlights with restrained scroll-linked parallax & stock status rows |
+| `src/components/SolutionsSection.tsx` | Deep Midnight Navy 3×2 Technology Solutions hairline grid linking to `/solutions` |
+| `src/components/ShowroomTeaserSection.tsx` | Homepage Accra Showroom & Heritage metrics teaser linking to `/about` |
+| `src/components/AboutPageClient.tsx` | Dedicated About Us UI (metrics, 4 showroom photography slots, Director card, brand proof grid, showroom visit block) |
+| `src/components/PolicyDocument.tsx` | Shared editorial document renderer for `/terms` and `/returns` |
 | `src/components/TrustAndInquirySection.tsx` | 4-column standards strip + 3-field direct WhatsApp inquiry composer |
-| `src/components/ProductCard.tsx` | Reusable hardware card with studio stage, spec line, price, details link & WhatsApp CTA |
-| `src/components/ShopCatalogClient.tsx` | Live category pills, brand filter, search, sort (`featured`, `price-asc`, `price-desc`), sourcing bar |
-| `src/components/ProductDetailClient.tsx` | Studio image gallery, highlights, quantity selector with live total, note input, WhatsApp CTA, Call/Copy actions, specs table, related products |
-| `src/components/Footer.tsx` | 4-column deep navy footer |
-| `src/components/FloatingWhatsApp.tsx` | Discreet bottom-right WhatsApp pill (used on `/` and `/shop`, omitted on `/products/[slug]`) |
+| `src/components/ProductCard.tsx` | Hardware card with 3-state stock pill, multi-angle hover image crossfade, and status-aware WhatsApp CTA |
+| `src/components/ShopCatalogClient.tsx` | Strictly URL-synced category & brand filters (`useSearchParams` + `router.replace`), `In Stock Only` toggle, search, sort, sourcing bar |
+| `src/components/ProductDetailClient.tsx` | Studio image gallery, 3-state stock badge + note, highlights, quantity selector with live total, note input, status-aware WhatsApp CTA, Call/Copy actions, specs table, related products |
+| `src/components/Footer.tsx` | 4-column deep navy footer with About Us, Solutions, Terms & Conditions, and Refund & Return Policy links |
+| `src/components/FloatingWhatsApp.tsx` | Discreet bottom-right WhatsApp pill (used on all pages except `/products/[slug]`) |
 | `public/images/*` | 8 bespoke cool-lit studio hardware images (`hero-laptop.jpg`, `hero-office-print.jpg`, `hero-security-network.jpg`, `showcase-computing.jpg`, `showcase-printing.jpg`, `prod-monitor.jpg`, `prod-ups.jpg`, `prod-accessories.jpg`) |
 
 ---
@@ -98,18 +108,17 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 ## 5. Verification & Fixes Log
 
 * **React 19 Lint Fix (`HomePreloader.tsx`):** Avoided synchronous `setState` in `useEffect` (`react-hooks/set-state-in-effect`) by scheduling visibility inside `requestAnimationFrame`.
-* **Next.js 16 Cache Components Fix (`Footer.tsx`):** Replaced `new Date().getFullYear()` with static `2026` so `/` prerenders cleanly without blocking on current time.
-* **Build & Lint:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed with **0 errors / 0 warnings** across all 18 prerendered routes.
-* **Live Browser Verification (`1440×900` Desktop & `390×844` Mobile):**
-  * Verified first-visit preloader plays once and does not replay on return navigation.
-  * Verified 0 console errors, 0 failed network requests, 0 horizontal overflow.
-  * Verified `/shop` category/brand/search filtering and `/products/hp-elitebook-840-g11` quantity `+` updates estimated total & WhatsApp `wa.me` payload dynamically.
-* **Post-Inspection Polish:**
-  * Removed `<FloatingWhatsApp />` from `/products/[slug]` so it cannot overlap the `Call Sales` and `Copy Specs` buttons.
-  * Lowered scroll-reveal `viewport.amount` (`0.05`) and tightened durations (`0.48s–0.52s`) so fast scrolling never catches sections mid-fade.
-* **Deployment Note:**
-  * Initial `create_git_project` / `gitSource` deploy returned `git_info_fail` because Vercel's GitHub Login Connection was not linked to the newly created repo yet.
-  * Deployed cleanly to production (`dpl_CGdEksiAjLTuZicnhc9M4MVa2DHe`) via Vercel MCP pulling directly from public `https://github.com/raza-ahmed-khan360/tech-tears-revamp` during install.
+* **Next.js 16 Cache Components Fix (`Footer.tsx` & `policies.ts`):** Used literal dates (`2026`, `December 2026`) so all static routes prerender cleanly without blocking on current time.
+* **Self-Hosted Variable Fonts (`layout.tsx` & `globals.css`):** Switched from build-time remote Google Fonts fetch to `@fontsource-variable/playfair-display` and `@fontsource-variable/source-serif-4` (including `latin-ext` Ghana Cedi `₵` glyph) for 100% deterministic offline and Vercel builds.
+* **Client Round-1 Revamp (Anas Voice Notes, Dec 22, 2026):**
+  * Replaced text partner names with 12 crisp inline SVG brand logos (`PartnerBrandLogos.tsx`).
+  * Replaced `Brands` / `Shop` tabs with `Products ▾` category mega-dropdown (desktop & mobile accordion) + dedicated `/solutions`, `/about`, `/terms`, and `/returns` routes.
+  * Fixed `/shop` live URL filter sync via `router.replace` so switching categories from the navbar while already on `/shop` updates immediately; added `In Stock Only` toggle.
+  * Added SKU-keyed 3-state inventory layer (`src/data/inventory.ts`) with `In Stock`, `Low Stock`, and `Out of Stock` badges and restock-aware WhatsApp payloads.
+  * Added restrained homepage engagement upgrades: multi-angle hover image crossfade on `ProductCard`, subtle scroll-linked parallax on `DepartmentShowcases`, and `ShowroomTeaserSection`.
+* **Build, Lint & Browser Verification (22 Prerendered Routes):**
+  * `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed with **0 errors / 0 warnings**.
+  * Verified across Desktop (`1440×900`) and Mobile (`390×844`): 0 horizontal overflow, live dropdown filter switching, `In Stock Only` filter (`12 → 11`), `Out of Stock` PDP WhatsApp restock payload, `FloatingWhatsApp` absent on `/products/[slug]`, and all new pages (`/about`, `/solutions`, `/terms`, `/returns`).
 
 ---
 
@@ -117,7 +126,11 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 
 1. **Swap in Live Owner Info (`src/data/site.ts`):**
    - Update `SITE_CONFIG.whatsappNumber` (international format without `+`, e.g., `23324XXXXXXX`), `phoneDisplay`, `phoneHref`, `address`, `email`, and `hours`.
-2. **Swap Mockup Catalog for Real Inventory (`src/data/site.ts`):**
-   - Replace/expand the 12 mockup entries in `PRODUCTS` with Tech Tears' live SKUs, real `GH₵` pricing, and real product images if provided.
-3. **Optional — Enable Automatic Git Deploys on Vercel:**
-   - In Vercel Dashboard → `tech-tears-revamp` → **Settings → Git**, connect `raza-ahmed-khan360/tech-tears-revamp`, and reset **Build & Development Settings → Install Command** back to default (`npm install` / auto) so every future `git push` deploys automatically.
+2. **Swap Showroom Photos & Director Details (`src/data/site.ts` → `ABOUT_CONFIG`):**
+   - Place client's real showroom photos (`interior`, `shelves`, `overhead-board`, `standing-board`) and Director headshot in `public/images/about/` and set their paths in `ABOUT_CONFIG`.
+3. **Swap Legal Copy (`src/data/policies.ts`):**
+   - Replace provisional sections in `TERMS_POLICY` and `RETURNS_POLICY` with Tech Tears Ltd.'s approved legal text.
+4. **Swap Mockup Catalog & Sync Daily Inventory (`src/data/site.ts` & `src/data/inventory.ts`):**
+   - Replace the 12 mockup entries in `PRODUCTS` with Tech Tears' live SKUs, real `GH₵` prices, and photos; update daily stock statuses in `INVENTORY_BY_SKU` (or wire an automated Google Sheet/CSV sync once Anas shares his live sheet link).
+5. **Vercel Auto-Deploys & Custom Domain:**
+   - Connect `raza-ahmed-khan360/tech-tears-revamp` in Vercel Dashboard → **Settings → Git**, reset Install Command override OFF, and attach the owner's final `.com` or `.gh` domain once purchased.

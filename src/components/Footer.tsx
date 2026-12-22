@@ -32,15 +32,18 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Catalog */}
+          {/* Col 2: Products */}
           <div className="lg:col-span-2">
             <h4 className="font-display text-sm tracking-[0.12em] text-white uppercase">
-              Catalog
+              Products
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--ink-on-dark-muted)]">
               <li>
-                <Link href="/shop" className="transition-colors hover:text-white">
-                  All Hardware
+                <Link
+                  href="/shop"
+                  className="transition-colors hover:text-white"
+                >
+                  All Products
                 </Link>
               </li>
               {CATEGORIES.slice(0, 6).map((cat) => (
@@ -56,13 +59,29 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Solutions */}
+          {/* Col 3: Company & Solutions */}
           <div className="lg:col-span-3">
             <h4 className="font-display text-sm tracking-[0.12em] text-white uppercase">
-              Solutions
+              Company & Solutions
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--ink-on-dark-muted)]">
-              {SOLUTIONS.map((sol) => (
+              <li>
+                <Link
+                  href="/about"
+                  className="transition-colors hover:text-white"
+                >
+                  About Tech Tears Ltd.
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/solutions"
+                  className="transition-colors hover:text-white"
+                >
+                  Enterprise Solutions
+                </Link>
+              </li>
+              {SOLUTIONS.slice(0, 4).map((sol) => (
                 <li key={sol.number}>
                   <Link
                     href={`/shop?category=${sol.category}`}
@@ -112,10 +131,29 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Hairline */}
+        {/* Bottom Copyright & Legal Hairline */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-dark)] pt-8 text-xs text-[var(--ink-on-dark-muted)] sm:flex-row sm:items-center">
           <p>© 2026 {SITE_CONFIG.name} All rights reserved.</p>
-          <p className="tracking-[0.04em]">Direct Inquiry & Corporate Hardware Supply</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/about"
+              className="transition-colors hover:text-white"
+            >
+              About Us
+            </Link>
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-white"
+            >
+              Terms & Conditions
+            </Link>
+            <Link
+              href="/returns"
+              className="transition-colors hover:text-white"
+            >
+              Refund & Return Policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

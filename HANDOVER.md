@@ -94,15 +94,34 @@ Place optimized `.jpg` / `.webp` / `.png` files inside `public/images/` and refe
 - **Hero slides (`HERO_SLIDES`):** Recommended `16:10` or `16:9` landscape (`~1600×1000`), cool/light clean studio backgrounds.
 - **Products & Department Showcases:** Recommended `4:3` landscape (`~1200×900`) on light neutral/cool studio backdrops to preserve the editorial aesthetic.
 
+### D. Daily Inventory Stock Updates (`src/data/inventory.ts`)
+Open `src/data/inventory.ts` and update any SKU's `status` directly from the showroom Excel/sheet ledger:
+```ts
+export const INVENTORY_BY_SKU: Record<string, InventoryEntry> = {
+  "TT-HP-840G11": { status: "in-stock" },
+  "TT-LN-X1CG12": { status: "low-stock", note: "2 units remaining" },
+  "TT-CS-CBS250": { status: "out-of-stock", note: "Restocking soon · Pre-order via WhatsApp" },
+};
+```
+Setting `"out-of-stock"` automatically updates the badge across homepage cards, `/shop`, quick search, and `/products/[slug]`, and switches the WhatsApp CTA to a restock/pre-order inquiry.
+
+### E. Update About Us Showroom Photos & Director Profile (`src/data/site.ts`)
+Place real showroom photographs in `public/images/about/` and assign them inside `ABOUT_CONFIG`:
+- `showroomPhotos`: 4 dedicated slots (`interior`, `shelves`, `overhead-board`, `standing-board`) — replace `image: null` with `image: "/images/about/<filename>.jpg"`.
+- `director`: update `name`, `role`, `quote`, `bio`, and `image: "/images/about/director.jpg"`.
+
+### F. Update Terms & Conditions / Refund Policy (`src/data/policies.ts`)
+Replace the provisional sections in `TERMS_POLICY` (`/terms`) and `RETURNS_POLICY` (`/returns`) with Tech Tears Ltd.'s approved copy and remove or update `draftNote`.
+
 ---
 
 ## 3. Feature Maintenance Reference
 
 ### Direct WhatsApp Inquiry Flow (`src/lib/whatsapp.ts`)
 - **No cart / checkout** by design — pure inquiry-based sales flow.
-- `buildProductWhatsAppUrl(product, quantity)` formats:
-  - Product name, SKU, listed price, and selected quantity (`ProductDetailClient` also appends any optional delivery/corporate note).
-- `buildGeneralWhatsAppUrl(topic, customMessage)` handles the Hero CTAs, Technology Solutions cards, Header button, Floating button, and the Homepage Inquiry Composer.
+- `buildProductWhatsAppUrl(product, quantity, stockStatus)` formats:
+  - Product name, SKU, listed price, selected quantity, and a stock-aware closing line (`out-of-stock` requests restock timeline / pre-order).
+- `buildGeneralWhatsAppUrl(topic, customMessage)` handles the Hero CTAs, Enterprise Solutions packages (`/solutions`), Header button, Floating button, and the Homepage Inquiry Composer.
 
 ### First-Visit-Only Homepage Preloader (`src/components/HomePreloader.tsx`)
 - Runs **only on the first visit to `/`** within a browser session using `window.sessionStorage.getItem("techtears_home_intro_v1")`.

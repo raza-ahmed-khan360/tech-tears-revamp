@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -13,25 +13,50 @@ import {
   Phone,
   MapPin,
   ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
+  Laptop,
+  Printer,
+  Monitor,
+  Network,
+  ShieldCheck,
+  Zap,
+  Mouse,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
-import { CATEGORIES, PRODUCTS, SITE_CONFIG, formatPrice } from "@/data/site";
+import {
+  CATEGORIES,
+  CategoryItem,
+  PRODUCTS,
+  SITE_CONFIG,
+  formatPrice,
+} from "@/data/site";
+import { getProductStock } from "@/data/inventory";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  { label: "Solutions", href: "/#solutions" },
-  { label: "Brands", href: "/#brands" },
-  { label: "Contact", href: "/#contact" },
-];
+const CATEGORY_ICONS: Record<
+  CategoryItem["icon"],
+  React.ComponentType<{ className?: string }>
+> = {
+  laptop: Laptop,
+  printer: Printer,
+  monitor: Monitor,
+  network: Network,
+  shield: ShieldCheck,
+  zap: Zap,
+  mouse: Mouse,
+};
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const closeTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -47,11 +72,39 @@ export function Navbar() {
       } else if (e.key === "Escape") {
         setSearchOpen(false);
         setMobileOpen(false);
+        setProductsMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setProductsMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, []);
+
+  const openProductsMenu = () => {
+    if (closeTimeoutRef.current !== null) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setProductsMenuOpen(true);
+  };
+
+  const scheduleCloseProductsMenu = () => {
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setProductsMenuOpen(false);
+    }, 140);
+  };
 
   const searchResults = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
@@ -65,6 +118,12 @@ export function Navbar() {
         p.specLine.toLowerCase().includes(trimmed)
     ).slice(0, 6);
   }, [query]);
+
+  const isHomeActive = pathname === "/";
+  const isProductsActive =
+    pathname.startsWith("/shop") || pathname.startsWith("/products");
+  const isSolutionsActive = pathname.startsWith("/solutions");
+  const isAboutActive = pathname.startsWith("/about");
 
   return (
     <>
@@ -107,29 +166,150 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-9 md:flex" aria-label="Main navigation">
-            {NAV_LINKS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : item.href === "/shop"
-                    ? pathname.startsWith("/shop") || pathname.startsWith("/products")
-                    : false;
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  data-active={isActive}
-                  className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
-                    isActive
-                      ? "font-medium text-[var(--ink-navy)]"
-                      : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+          <nav
+            className="hidden items-center gap-8 md:flex lg:gap-9"
+            aria-label="Main navigation"
+          >
+            <Link
+              href="/"
+              data-active={isHomeActive}
+              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+                isHomeActive
+                  ? "font-medium text-[var(--ink-navy)]"
+                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+              }`}
+            >
+              Home
+            </Link>
+
+            {/* Products Mega-Dropdown Trigger */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={openProductsMenu}
+              onMouseLeave={scheduleCloseProductsMenu}
+            >
+              <button
+                type="button"
+                onClick={() => setProductsMenuOpen((prev) => !prev)}
+                data-active={isProductsActive || productsMenuOpen}
+                aria-expanded={productsMenuOpen}
+                aria-haspopup="menu"
+                className={`nav-underline inline-flex items-center gap-1.5 rounded-sm text-[15px] tracking-[0.01em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] ${
+                  isProductsActive || productsMenuOpen
+                    ? "font-medium text-[var(--ink-navy)]"
+                    : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+                }`}
+              >
+                <span>Products</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    productsMenuOpen ? "rotate-180 text-[var(--accent-cobalt)]" : ""
                   }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+                />
+              </button>
+
+              <AnimatePresence>
+                {productsMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-1/2 top-full z-50 mt-4 w-[540px] -translate-x-1/2 border border-[var(--border-hairline)] bg-white shadow-[0_24px_60px_-24px_rgba(8,21,41,0.28)]"
+                    role="menu"
+                  >
+                    <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 px-5 py-3 flex items-center justify-between">
+                      <span className="text-[11px] tracking-[0.18em] text-[var(--ink-muted)] uppercase">
+                        Hardware Departments
+                      </span>
+                      <Link
+                        href="/shop"
+                        onClick={() => setProductsMenuOpen(false)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-cobalt)] transition-colors hover:text-[var(--ink-navy)]"
+                      >
+                        <span>All Products ({PRODUCTS.length})</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-1 p-3">
+                      {CATEGORIES.map((cat) => {
+                        const Icon = CATEGORY_ICONS[cat.icon];
+                        return (
+                          <Link
+                            key={cat.id}
+                            href={`/shop?category=${cat.id}`}
+                            onClick={() => setProductsMenuOpen(false)}
+                            role="menuitem"
+                            className="group flex items-center gap-3.5 border border-transparent px-3.5 py-3 transition-all hover:border-[var(--border-hairline)] hover:bg-[var(--bg-ice)]/75"
+                          >
+                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--ink-navy)] transition-colors group-hover:border-[var(--accent-cobalt)] group-hover:bg-[var(--ink-navy)] group-hover:text-white">
+                              <Icon className="h-4 w-4 stroke-[1.6]" />
+                            </span>
+                            <div className="min-w-0">
+                              <p className="truncate font-display text-[15px] font-medium text-[var(--ink-navy)] transition-colors group-hover:text-[var(--accent-cobalt)]">
+                                {cat.shortLabel}
+                              </p>
+                              <p className="truncate text-xs text-[var(--ink-muted)]">
+                                {cat.countLabel}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-3 text-xs">
+                      <span className="text-[var(--ink-muted)]">
+                        Need a custom corporate SKU?
+                      </span>
+                      <a
+                        href={buildGeneralWhatsAppUrl("Custom Hardware Sourcing")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setProductsMenuOpen(false)}
+                        className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-cobalt)]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+                        <span>Ask Sales Desk</span>
+                      </a>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <Link
+              href="/solutions"
+              data-active={isSolutionsActive}
+              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+                isSolutionsActive
+                  ? "font-medium text-[var(--ink-navy)]"
+                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+              }`}
+            >
+              Solutions
+            </Link>
+
+            <Link
+              href="/about"
+              data-active={isAboutActive}
+              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+                isAboutActive
+                  ? "font-medium text-[var(--ink-navy)]"
+                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+              }`}
+            >
+              About Us
+            </Link>
+
+            <Link
+              href="/#contact"
+              className="nav-underline text-[15px] tracking-[0.01em] text-[var(--ink-slate)] transition-colors hover:text-[var(--ink-navy)]"
+            >
+              Contact
+            </Link>
           </nav>
 
           {/* Right Controls */}
@@ -164,7 +344,11 @@ export function Navbar() {
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           </div>
         </div>
@@ -180,16 +364,77 @@ export function Navbar() {
               className="overflow-hidden border-t border-[var(--border-hairline)] bg-white md:hidden"
             >
               <div className="flex flex-col space-y-1 px-6 py-6">
-                {NAV_LINKS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                >
+                  Home
+                </Link>
+
+                {/* Mobile Products Accordion */}
+                <div className="border-b border-[var(--border-hairline)]/60 py-2">
+                  <button
+                    type="button"
+                    onClick={() => setMobileProductsOpen((prev) => !prev)}
+                    className="flex w-full items-center justify-between py-1 font-display text-lg text-[var(--ink-navy)]"
+                    aria-expanded={mobileProductsOpen}
                   >
-                    {item.label}
-                  </Link>
-                ))}
+                    <span>Products</span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-[var(--ink-muted)] transition-transform ${
+                        mobileProductsOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {mobileProductsOpen && (
+                    <div className="mt-2 grid grid-cols-2 gap-2 pb-3">
+                      <Link
+                        href="/shop"
+                        onClick={() => setMobileOpen(false)}
+                        className="col-span-2 border border-[var(--border-hairline)] bg-[var(--bg-ice)] px-3 py-2 text-xs font-medium tracking-[0.06em] text-[var(--ink-navy)] uppercase"
+                      >
+                        View All Products →
+                      </Link>
+                      {CATEGORIES.map((cat) => (
+                        <Link
+                          key={cat.id}
+                          href={`/shop?category=${cat.id}`}
+                          onClick={() => setMobileOpen(false)}
+                          className="border border-[var(--border-hairline)]/80 bg-white px-3 py-2 text-xs text-[var(--ink-slate)]"
+                        >
+                          {cat.shortLabel}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <Link
+                  href="/solutions"
+                  onClick={() => setMobileOpen(false)}
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                >
+                  Solutions
+                </Link>
+
+                <Link
+                  href="/about"
+                  onClick={() => setMobileOpen(false)}
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                >
+                  About Us
+                </Link>
+
+                <Link
+                  href="/#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                >
+                  Contact
+                </Link>
+
                 <div className="pt-4">
                   <a
                     href={buildGeneralWhatsAppUrl("Hardware Inquiry")}
@@ -271,7 +516,9 @@ export function Navbar() {
                       Need a specific model? Ask our team directly on WhatsApp.
                     </p>
                     <a
-                      href={buildGeneralWhatsAppUrl(`Sourcing Request: ${query}`)}
+                      href={buildGeneralWhatsAppUrl(
+                        `Sourcing Request: ${query}`
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--ink-navy)] px-5 py-2.5 text-sm text-white hover:bg-[var(--accent-cobalt)]"
@@ -281,40 +528,55 @@ export function Navbar() {
                     </a>
                   </div>
                 ) : (
-                  searchResults.map((product) => (
-                    <Link
-                      key={product.id}
-                      href={`/products/${product.slug}`}
-                      onClick={() => setSearchOpen(false)}
-                      className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[var(--bg-ice)]"
-                    >
-                      <div className="flex items-center gap-4 min-w-0">
-                        <div className="relative h-12 w-16 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-ice)]">
-                          <Image
-                            src={product.image}
-                            alt={product.name}
-                            fill
-                            sizes="64px"
-                            className="object-cover"
-                          />
+                  searchResults.map((product) => {
+                    const stock = getProductStock(product.sku, product.inStock);
+                    return (
+                      <Link
+                        key={product.id}
+                        href={`/products/${product.slug}`}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[var(--bg-ice)]"
+                      >
+                        <div className="flex items-center gap-4 min-w-0">
+                          <div className="relative h-12 w-16 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-ice)]">
+                            <Image
+                              src={product.image}
+                              alt={product.name}
+                              fill
+                              sizes="64px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate font-display text-base text-[var(--ink-navy)]">
+                              {product.name}
+                            </p>
+                            <p className="flex items-center gap-2 truncate text-xs text-[var(--ink-muted)]">
+                              <span>
+                                {product.brand} · {product.sku}
+                              </span>
+                              <span
+                                className={`inline-block h-1.5 w-1.5 rounded-full ${
+                                  stock.status === "in-stock"
+                                    ? "bg-[var(--accent-cobalt)]"
+                                    : stock.status === "low-stock"
+                                      ? "bg-amber-500"
+                                      : "bg-slate-400"
+                                }`}
+                              />
+                              <span>{stock.label}</span>
+                            </p>
+                          </div>
                         </div>
-                        <div className="min-w-0">
-                          <p className="truncate font-display text-base text-[var(--ink-navy)]">
-                            {product.name}
-                          </p>
-                          <p className="truncate text-xs text-[var(--ink-muted)]">
-                            {product.brand} · {product.sku}
-                          </p>
+                        <div className="flex shrink-0 items-center gap-3">
+                          <span className="text-sm font-medium text-[var(--ink-navy)] tabular-nums">
+                            {formatPrice(product.price)}
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)]" />
                         </div>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-3">
-                        <span className="text-sm font-medium text-[var(--ink-navy)] tabular-nums">
-                          {formatPrice(product.price)}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)]" />
-                      </div>
-                    </Link>
-                  ))
+                      </Link>
+                    );
+                  })
                 )}
               </div>
             </motion.div>

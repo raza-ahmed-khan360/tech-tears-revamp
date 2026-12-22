@@ -25,10 +25,19 @@ export function SolutionsSection() {
               </h2>
             </div>
 
-            <p className="max-w-md text-base text-[var(--ink-on-dark-muted)]">
-              End-to-end hardware supply and sizing for offices, institutions, and
-              commercial sites.
-            </p>
+            <div className="max-w-md space-y-3">
+              <p className="text-base text-[var(--ink-on-dark-muted)]">
+                End-to-end hardware supply and sizing for offices, institutions,
+                and commercial sites.
+              </p>
+              <Link
+                href="/solutions"
+                className="inline-flex items-center gap-1.5 text-xs tracking-[0.12em] text-[var(--accent-glacier)] uppercase transition-colors hover:text-white"
+              >
+                <span>Explore Full Solutions Scope</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </Reveal>
 

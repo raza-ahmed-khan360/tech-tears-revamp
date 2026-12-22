@@ -7,6 +7,7 @@ import { CategoryStrip } from "@/components/CategoryStrip";
 import { FeaturedSection } from "@/components/FeaturedSection";
 import { DepartmentShowcases } from "@/components/DepartmentShowcases";
 import { SolutionsSection } from "@/components/SolutionsSection";
+import { ShowroomTeaserSection } from "@/components/ShowroomTeaserSection";
 import { TrustAndInquirySection } from "@/components/TrustAndInquirySection";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -23,6 +24,7 @@ export default function HomePage() {
         <FeaturedSection />
         <DepartmentShowcases />
         <SolutionsSection />
+        <ShowroomTeaserSection />
         <TrustAndInquirySection />
       </main>
       <Footer />

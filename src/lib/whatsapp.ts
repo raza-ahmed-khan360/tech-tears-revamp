@@ -1,6 +1,18 @@
 import { Product, SITE_CONFIG, formatPrice } from "@/data/site";
+import { StockStatus } from "@/data/inventory";
 
-export function buildProductWhatsAppUrl(product: Product, quantity = 1): string {
+export function buildProductWhatsAppUrl(
+  product: Product,
+  quantity = 1,
+  stockStatus?: StockStatus
+): string {
+  const closingLine =
+    stockStatus === "out-of-stock"
+      ? "I see this item is currently Out of Stock. Please advise on restock timeline, pre-order options, or an equivalent model in stock."
+      : stockStatus === "low-stock"
+        ? "Please confirm remaining stock availability and delivery details."
+        : "Please confirm current availability and delivery details.";
+
   const lines = [
     `Hello ${SITE_CONFIG.name}, I would like to inquire about:`,
     ``,
@@ -9,7 +21,7 @@ export function buildProductWhatsAppUrl(product: Product, quantity = 1): string 
     `• Listed Price: ${formatPrice(product.price)}`,
     `• Quantity: ${quantity}`,
     ``,
-    `Please confirm current availability and delivery details.`,
+    closingLine,
   ];
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
