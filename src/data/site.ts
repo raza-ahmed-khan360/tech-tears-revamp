@@ -38,6 +38,7 @@ export interface CategoryItem {
   label: string;
   shortLabel: string;
   countLabel: string;
+  image: string;
   icon: "laptop" | "printer" | "monitor" | "network" | "shield" | "zap" | "mouse";
 }
 
@@ -166,6 +167,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "Laptops & Workstations",
     shortLabel: "Laptops",
     countLabel: "Business & Pro",
+    image: "/images/hero-laptop.jpg",
     icon: "laptop",
   },
   {
@@ -173,6 +175,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "Printers & Inks",
     shortLabel: "Printers",
     countLabel: "Laser & EcoTank",
+    image: "/images/hero-office-print.jpg",
     icon: "printer",
   },
   {
@@ -180,6 +183,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "Displays & AV",
     shortLabel: "Displays",
     countLabel: "4K IPS & Boardroom",
+    image: "/images/prod-monitor.jpg",
     icon: "monitor",
   },
   {
@@ -187,6 +191,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "Networking",
     shortLabel: "Networking",
     countLabel: "Switches & Wi-Fi",
+    image: "/images/cat-networking.jpg",
     icon: "network",
   },
   {
@@ -194,6 +199,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "CCTV & Security",
     shortLabel: "Security",
     countLabel: "IP & AcuSense",
+    image: "/images/hero-security-network.jpg",
     icon: "shield",
   },
   {
@@ -201,6 +207,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "UPS & Power",
     shortLabel: "UPS Power",
     countLabel: "Pure Sine Wave",
+    image: "/images/prod-ups.jpg",
     icon: "zap",
   },
   {
@@ -208,6 +215,7 @@ export const CATEGORIES: CategoryItem[] = [
     label: "Desk Accessories",
     shortLabel: "Accessories",
     countLabel: "Input & Docks",
+    image: "/images/prod-accessories.jpg",
     icon: "mouse",
   },
 ];
@@ -413,8 +421,8 @@ export const PRODUCTS: Product[] = [
     specLine: "24× Gigabit PoE+ (195W) · 4× 1G SFP · Layer 2/3 Smart",
     summary:
       "Enterprise-grade smart managed gigabit switch engineered to power access points, IP phones, and CCTV from one rack unit.",
-    image: "/images/hero-security-network.jpg",
-    gallery: ["/images/hero-security-network.jpg"],
+    image: "/images/cat-networking.jpg",
+    gallery: ["/images/cat-networking.jpg", "/images/hero-security-network.jpg"],
     badge: "Corporate",
     inStock: true,
     warranty: "Limited Lifetime Cisco Warranty",

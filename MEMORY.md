@@ -87,9 +87,9 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 | `src/components/HomePreloader.tsx` | First-visit-only sessionStorage homepage curtain preloader |
 | `src/components/MotionPrimitives.tsx` | Restrained `Reveal`, `StaggerGrid`, `StaggerItem` using `EDITORIAL_EASE` (`[0.22, 1, 0.36, 1]`) |
 | `src/components/Navbar.tsx` | Top utility strip, sticky header (`Home`, `Products ▾` category mega-dropdown, `Solutions`, `About Us`, `Contact`), mobile accordion drawer, `⌘K` Quick Search with stock dots |
-| `src/components/HeroSection.tsx` | 3-slide asymmetrical editorial split hero with progress indicators |
-| `src/components/PartnerStrip.tsx` | Seamless authorized partner SVG brand logo marquee linking to `/shop?brand=...` |
-| `src/components/CategoryStrip.tsx` | 7-column department selector linking to `/shop?category=...` |
+| `src/components/HeroSection.tsx` | 3-slide asymmetrical editorial split hero with progress indicators & 2×2 Hero trust badges strip |
+| `src/components/PartnerStrip.tsx` | Seamless authorized partner official SVG brand logo marquee linking to `/shop?brand=...` |
+| `src/components/CategoryStrip.tsx` | 7-tile 12-column asymmetric studio photography Bento Grid linking to `/shop?category=...` |
 | `src/components/FeaturedSection.tsx` | Tabbed 4-column featured hardware grid with Framer Motion underline |
 | `src/components/DepartmentShowcases.tsx` | Alternating 50/50 department spotlights with restrained scroll-linked parallax & stock status rows |
 | `src/components/SolutionsSection.tsx` | Deep Midnight Navy 3×2 Technology Solutions hairline grid linking to `/solutions` |
@@ -100,9 +100,9 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 | `src/components/ProductCard.tsx` | Hardware card with 3-state stock pill, multi-angle hover image crossfade, and status-aware WhatsApp CTA |
 | `src/components/ShopCatalogClient.tsx` | Strictly URL-synced category & brand filters (`useSearchParams` + `router.replace`), `In Stock Only` toggle, search, sort, sourcing bar |
 | `src/components/ProductDetailClient.tsx` | Studio image gallery, 3-state stock badge + note, highlights, quantity selector with live total, note input, status-aware WhatsApp CTA, Call/Copy actions, specs table, related products |
-| `src/components/Footer.tsx` | 4-column deep navy footer with About Us, Solutions, Terms & Conditions, and Refund & Return Policy links |
+| `src/components/Footer.tsx` | 4-column deep navy footer with About Us, Solutions, Contact, Terms & Conditions, and Refund & Return Policy links |
 | `src/components/FloatingWhatsApp.tsx` | Discreet bottom-right WhatsApp pill (used on all pages except `/products/[slug]`) |
-| `public/images/*` | 8 bespoke cool-lit studio hardware images (`hero-laptop.jpg`, `hero-office-print.jpg`, `hero-security-network.jpg`, `showcase-computing.jpg`, `showcase-printing.jpg`, `prod-monitor.jpg`, `prod-ups.jpg`, `prod-accessories.jpg`) |
+| `public/images/*` | 9 bespoke cool-lit studio hardware images (`hero-laptop.jpg`, `hero-office-print.jpg`, `hero-security-network.jpg`, `cat-networking.jpg`, `showcase-computing.jpg`, `showcase-printing.jpg`, `prod-monitor.jpg`, `prod-ups.jpg`, `prod-accessories.jpg`) |
 
 ---
 
