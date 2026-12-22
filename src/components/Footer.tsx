@@ -142,6 +142,12 @@ export function Footer() {
               About Us
             </Link>
             <Link
+              href="/contact"
+              className="transition-colors hover:text-white"
+            >
+              Contact
+            </Link>
+            <Link
               href="/terms"
               className="transition-colors hover:text-white"
             >

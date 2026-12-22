@@ -124,6 +124,7 @@ export function Navbar() {
     pathname.startsWith("/shop") || pathname.startsWith("/products");
   const isSolutionsActive = pathname.startsWith("/solutions");
   const isAboutActive = pathname.startsWith("/about");
+  const isContactActive = pathname.startsWith("/contact");
 
   return (
     <>
@@ -182,26 +183,33 @@ export function Navbar() {
               Home
             </Link>
 
-            {/* Products Mega-Dropdown Trigger */}
+            {/* Products Direct Link + Hover/Click Category Dropdown */}
             <div
               ref={dropdownRef}
-              className="relative"
+              className="relative flex items-center gap-1"
               onMouseEnter={openProductsMenu}
               onMouseLeave={scheduleCloseProductsMenu}
             >
-              <button
-                type="button"
-                onClick={() => setProductsMenuOpen((prev) => !prev)}
+              <Link
+                href="/shop"
+                onClick={() => setProductsMenuOpen(false)}
                 data-active={isProductsActive || productsMenuOpen}
-                aria-expanded={productsMenuOpen}
-                aria-haspopup="menu"
-                className={`nav-underline inline-flex items-center gap-1.5 rounded-sm text-[15px] tracking-[0.01em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] ${
+                className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
                   isProductsActive || productsMenuOpen
                     ? "font-medium text-[var(--ink-navy)]"
                     : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
                 }`}
               >
-                <span>Products</span>
+                Products
+              </Link>
+              <button
+                type="button"
+                onClick={() => setProductsMenuOpen((prev) => !prev)}
+                aria-expanded={productsMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Toggle product categories menu"
+                className="inline-flex h-6 w-5 items-center justify-center rounded-sm text-[var(--ink-slate)] transition-colors hover:text-[var(--ink-navy)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+              >
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     productsMenuOpen ? "rotate-180 text-[var(--accent-cobalt)]" : ""
@@ -219,7 +227,7 @@ export function Navbar() {
                     className="absolute left-1/2 top-full z-50 mt-4 w-[540px] -translate-x-1/2 border border-[var(--border-hairline)] bg-white shadow-[0_24px_60px_-24px_rgba(8,21,41,0.28)]"
                     role="menu"
                   >
-                    <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 px-5 py-3 flex items-center justify-between">
+                    <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 px-5 py-3">
                       <span className="text-[11px] tracking-[0.18em] text-[var(--ink-muted)] uppercase">
                         Hardware Departments
                       </span>
@@ -305,8 +313,13 @@ export function Navbar() {
             </Link>
 
             <Link
-              href="/#contact"
-              className="nav-underline text-[15px] tracking-[0.01em] text-[var(--ink-slate)] transition-colors hover:text-[var(--ink-navy)]"
+              href="/contact"
+              data-active={isContactActive}
+              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+                isContactActive
+                  ? "font-medium text-[var(--ink-navy)]"
+                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+              }`}
             >
               Contact
             </Link>
@@ -428,7 +441,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   onClick={() => setMobileOpen(false)}
                   className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
                 >

@@ -75,6 +75,7 @@ All three references provided by the user are Ghanaian IT hardware, electronics,
 | `src/app/products/[slug]/page.tsx` | Statically generated Product Detail Pages (12 routes) with dynamic metadata |
 | `src/app/about/page.tsx` | Dedicated About Us page (`/about`) with 4 showroom photo slots, Director leadership profile, and brand grid |
 | `src/app/solutions/page.tsx` | Dedicated Enterprise IT Solutions page (`/solutions`) with 3-step procurement process and 6 package breakdowns |
+| `src/app/contact/page.tsx` | Dedicated Contact Us page (`/contact`) with direct channel cards, WhatsApp inquiry composer, and Accra showroom hours |
 | `src/app/terms/page.tsx` | Terms & Conditions route (`/terms`) rendered via `PolicyDocument` |
 | `src/app/returns/page.tsx` | Refund & Return Policy route (`/returns`) rendered via `PolicyDocument` |
 | `src/data/site.ts` | Single source of truth for `SITE_CONFIG`, `HERO_SLIDES`, `PARTNER_BRANDS`, `CATEGORIES`, `PRODUCTS`, `SOLUTIONS`, `PROCUREMENT_STEPS`, `ABOUT_CONFIG`, `TRUST_STANDARDS` |
