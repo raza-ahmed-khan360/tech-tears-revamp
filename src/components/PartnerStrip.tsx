@@ -35,10 +35,7 @@ export function PartnerStrip() {
                   title={`Browse ${brand} hardware`}
                   className="group inline-flex h-12 shrink-0 items-center justify-center px-2 text-[#334B68] opacity-85 transition-all duration-300 hover:-translate-y-0.5 hover:text-[var(--ink-navy)] hover:opacity-100"
                 >
-                  <PartnerBrandLogo
-                    brand={brand}
-                    className="h-7 w-auto sm:h-8"
-                  />
+                  <PartnerBrandLogo brand={brand} />
                 </Link>
               ))}
             </div>

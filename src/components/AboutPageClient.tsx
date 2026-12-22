@@ -328,7 +328,7 @@ export function AboutPageClient() {
                   aria-label={`Browse ${brand} products`}
                   className="group flex h-24 items-center justify-center bg-white px-5 text-[#334B68] transition-colors hover:bg-[var(--bg-ice)]/70"
                 >
-                  <PartnerBrandLogo brand={brand} className="h-7 w-auto" />
+                  <PartnerBrandLogo brand={brand} />
                 </Link>
               ))}
             </div>

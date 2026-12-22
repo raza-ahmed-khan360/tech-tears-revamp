@@ -4,12 +4,43 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  FileCheck2,
+  MessageCircle,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import { HERO_SLIDES } from "@/data/site";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 
 const SLIDE_INTERVAL_MS = 6500;
+
+const HERO_TRUST_BADGES = [
+  {
+    icon: ShieldCheck,
+    label: "100% Genuine Sealed",
+    caption: "Authorized channel stock",
+  },
+  {
+    icon: Award,
+    label: "Official Warranty",
+    caption: "Manufacturer-backed cover",
+  },
+  {
+    icon: Truck,
+    label: "Same-Day Accra",
+    caption: "Nationwide Ghana dispatch",
+  },
+  {
+    icon: FileCheck2,
+    label: "VAT & Pro-Forma",
+    caption: "Corporate procurement ready",
+  },
+] as const;
 
 export function HeroSection() {
   const [index, setIndex] = useState(0);
@@ -31,7 +62,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[var(--bg-canvas)] pt-10 pb-20 lg:pt-16 lg:pb-28"
+      className="relative overflow-hidden bg-[var(--bg-canvas)] pt-10 pb-20 lg:pt-16 lg:pb-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -65,7 +96,7 @@ export function HeroSection() {
                   {slide.subline}
                 </p>
 
-                <div className="mt-10 flex flex-wrap items-center gap-4">
+                <div className="mt-9 flex flex-wrap items-center gap-4">
                   <Link
                     href={slide.primaryCta.href}
                     className="inline-flex items-center gap-2.5 rounded-full bg-[var(--ink-navy)] px-7 py-3.5 text-sm tracking-[0.03em] text-white transition-all duration-300 hover:bg-[var(--accent-cobalt)]"
@@ -88,7 +119,7 @@ export function HeroSection() {
             </AnimatePresence>
 
             {/* Minimal Architectural Slide Controls */}
-            <div className="mt-12 flex items-center gap-6 border-t border-[var(--border-hairline)] pt-7 lg:mt-16">
+            <div className="mt-10 flex items-center gap-6 border-t border-[var(--border-hairline)] pt-6 lg:mt-12">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -117,7 +148,7 @@ export function HeroSection() {
                     className="group relative h-6 flex-1 py-2.5 focus:outline-none"
                     aria-label={`View slide ${i + 1}: ${item.eyebrow}`}
                   >
-                    <span className="block h-[2px] w-full bg-[var(--border-hairline)] overflow-hidden">
+                    <span className="block h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
                       {i === index && (
                         <motion.span
                           key={`progress-${index}-${paused}`}
@@ -137,6 +168,31 @@ export function HeroSection() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            {/* Hero Trust Badges Strip */}
+            <div className="mt-7 grid grid-cols-2 gap-3">
+              {HERO_TRUST_BADGES.map((badge) => {
+                const Icon = badge.icon;
+                return (
+                  <div
+                    key={badge.label}
+                    className="flex items-center gap-3 border border-[var(--border-hairline)] bg-[var(--bg-ice)]/55 px-3.5 py-2.5 transition-colors hover:border-[var(--accent-cobalt)]/40 hover:bg-[var(--bg-ice)]"
+                  >
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-white text-[var(--accent-cobalt)]">
+                      <Icon className="h-4 w-4 stroke-[1.65]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-medium text-[var(--ink-navy)]">
+                        {badge.label}
+                      </p>
+                      <p className="truncate text-[11px] text-[var(--ink-muted)]">
+                        {badge.caption}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
