@@ -27,15 +27,15 @@ export function PartnerStrip() {
             </div>
           </div>
 
-          <div className="relative min-w-0 flex-1 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <InfiniteSlider gap={20} speed={68} speedOnHover={18}>
+          <div className="relative min-w-0 flex-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+            <InfiniteSlider gap={20} speed={68} speedOnHover={18} className="py-1.5">
               {PARTNER_BRANDS.map((brand) => (
                 <Link
                   key={brand}
                   href={`/shop?brand=${encodeURIComponent(brand)}`}
                   aria-label={`Browse ${brand} hardware`}
                   title={`Browse ${brand} hardware`}
-                  className="group inline-flex h-14 min-w-[128px] shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-white px-5 shadow-[0_2px_10px_-6px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)]"
+                  className="group inline-flex h-14 min-w-[144px] shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-white px-6 shadow-[0_2px_10px_-6px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)]"
                 >
                   <PartnerBrandLogo brand={brand} />
                 </Link>

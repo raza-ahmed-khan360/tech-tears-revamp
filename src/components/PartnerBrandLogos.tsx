@@ -100,20 +100,21 @@ export function PartnerBrandLogo({ brand, className }: PartnerBrandLogoProps) {
     case "Canon":
       return (
         <svg
-          viewBox="0 0 92 34"
+          viewBox="0 0 118 34"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={`${className ?? "h-6 sm:h-7"} w-auto shrink-0 transition-transform duration-300 group-hover:scale-105`}
+          className={`${className ?? "h-6 sm:h-7"} w-auto shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-105`}
           aria-hidden="true"
         >
           <text
-            x="2"
-            y="26"
+            x="59"
+            y="25.5"
+            textAnchor="middle"
             fill="#BC0024"
             fontFamily="Georgia, 'Times New Roman', serif"
-            fontSize="30"
+            fontSize="28"
             fontWeight="700"
-            letterSpacing="0.5"
+            letterSpacing="0.4"
           >
             Canon
           </text>
@@ -123,25 +124,26 @@ export function PartnerBrandLogo({ brand, className }: PartnerBrandLogoProps) {
     case "Hikvision":
       return (
         <svg
-          viewBox="0 0 142 34"
+          viewBox="0 0 172 34"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={`${className ?? "h-5 sm:h-[22px]"} w-auto shrink-0 transition-transform duration-300 group-hover:scale-105`}
+          className={`${className ?? "h-5 sm:h-[22px]"} w-auto shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-105`}
           aria-hidden="true"
         >
           <g fill="#D71920">
             <text
-              x="2"
-              y="24"
-              fontFamily="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
-              fontSize="22"
-              fontWeight="900"
+              x="86"
+              y="22.5"
+              textAnchor="middle"
+              fontFamily="var(--font-display), 'Plus Jakarta Sans Variable', Arial, sans-serif"
+              fontSize="21"
+              fontWeight="800"
               fontStyle="italic"
-              letterSpacing="1.8"
+              letterSpacing="1.2"
             >
               HIKVISION
             </text>
-            <rect x="3" y="28.5" width="46" height="2.4" rx="1.2" />
+            <rect x="18" y="27.5" width="54" height="2.6" rx="1.3" />
           </g>
         </svg>
       );
@@ -149,34 +151,36 @@ export function PartnerBrandLogo({ brand, className }: PartnerBrandLogoProps) {
     case "APC":
       return (
         <svg
-          viewBox="0 0 104 38"
+          viewBox="0 0 122 40"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={`${className ?? "h-7 sm:h-8"} w-auto shrink-0 transition-transform duration-300 group-hover:scale-105`}
+          className={`${className ?? "h-7 sm:h-8"} w-auto shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-105`}
           aria-hidden="true"
         >
           <g fill="#E31837">
             <text
-              x="2"
-              y="24"
-              fontFamily="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
-              fontSize="26"
-              fontWeight="900"
+              x="61"
+              y="22.5"
+              textAnchor="middle"
+              fontFamily="var(--font-display), 'Plus Jakarta Sans Variable', Arial, sans-serif"
+              fontSize="24"
+              fontWeight="800"
               fontStyle="italic"
-              letterSpacing="1.5"
+              letterSpacing="1.4"
             >
               APC
             </text>
-            <rect x="2" y="27.5" width="66" height="2" rx="1" />
+            <rect x="24" y="26" width="74" height="2" rx="1" />
           </g>
           <text
-            x="2"
-            y="36.5"
+            x="61"
+            y="36"
+            textAnchor="middle"
             fill="#2EAD4B"
-            fontFamily="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
-            fontSize="7.4"
+            fontFamily="var(--font-sans), 'Inter Variable', Arial, sans-serif"
+            fontSize="8.2"
             fontWeight="700"
-            letterSpacing="0.25"
+            letterSpacing="0.2"
           >
             by Schneider Electric
           </text>
