@@ -13,6 +13,7 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { SOLUTIONS } from "@/data/site";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
+import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 export function SolutionsSection() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -57,7 +58,22 @@ export function SolutionsSection() {
       id="solutions"
       className="relative overflow-x-clip bg-[var(--bg-midnight)] py-24 text-[var(--ink-on-dark)] lg:py-32"
     >
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+      <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12">
+        <FloatingHardwareAccent
+          kind="cctv-lens"
+          variant="dark"
+          rotate={12}
+          duration={6.2}
+          className="absolute right-6 -top-8 hidden lg:block xl:right-10"
+        />
+        <FloatingHardwareAccent
+          kind="circuit-node"
+          variant="dark"
+          rotate={-10}
+          duration={6.8}
+          delay={0.8}
+          className="absolute -left-2 bottom-2 hidden xl:block"
+        />
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>

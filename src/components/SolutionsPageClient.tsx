@@ -21,6 +21,7 @@ import { PartnerBrandLogo } from "./PartnerBrandLogos";
 import { GlowingBadge } from "./unlumen-ui/glowing-badge";
 import { MagneticWrap } from "./unlumen-ui/magnetic-button";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 const STEP_ICONS = [Send, FileSpreadsheet, Truck] as const;
 
@@ -40,7 +41,7 @@ export function SolutionsPageClient() {
   return (
     <main className="min-h-screen bg-[var(--bg-canvas)]">
       {/* Visual Hero + SmoothUI Interactive Expandable Deck */}
-      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)] py-12 lg:py-18">
+      <section className="relative overflow-x-clip border-b border-[var(--border-hairline)] bg-[var(--bg-ice)] py-12 lg:py-18">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <nav
             className="flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
@@ -76,7 +77,20 @@ export function SolutionsPageClient() {
           </div>
 
           {/* SmoothUI Interactive 6-Panel Expanding Studio Gallery */}
-          <div className="mt-10">
+          <div className="relative mt-10">
+            <FloatingHardwareAccent
+              kind="microchip"
+              rotate={-11}
+              duration={6.0}
+              className="absolute -left-7 -bottom-5 hidden xl:block"
+            />
+            <FloatingHardwareAccent
+              kind="cctv-lens"
+              rotate={12}
+              duration={6.5}
+              delay={0.6}
+              className="absolute -right-5 -top-6 hidden lg:block"
+            />
             <HoverExpand
               items={expandItems}
               activeIndex={activePanel}

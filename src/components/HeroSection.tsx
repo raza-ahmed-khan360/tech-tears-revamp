@@ -20,6 +20,7 @@ import { EDITORIAL_EASE } from "./MotionPrimitives";
 import { MagneticWrap } from "./unlumen-ui/magnetic-button";
 import { TextReveal } from "./unlumen-ui/text-reveal";
 import { GlowingBadge } from "./unlumen-ui/glowing-badge";
+import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 const SLIDE_INTERVAL_MS = 6500;
 
@@ -68,7 +69,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[var(--bg-canvas)] pt-8 pb-16 lg:pt-14 lg:pb-20"
+      className="relative overflow-x-clip bg-[var(--bg-canvas)] pt-8 pb-16 lg:pt-14 lg:pb-20"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -213,7 +214,29 @@ export function HeroSection() {
           </div>
 
           {/* Right High-Impact Visual Hardware Stage */}
-          <div className="lg:col-span-7">
+          <div className="relative lg:col-span-7">
+            {/* Floating IT-Hardware Corner Accents */}
+            <FloatingHardwareAccent
+              kind="microchip"
+              rotate={-10}
+              duration={5.8}
+              className="absolute -left-5 -top-6 hidden md:block"
+            />
+            <FloatingHardwareAccent
+              kind="usb-c"
+              rotate={14}
+              duration={6.4}
+              delay={0.6}
+              className="absolute -right-4 -top-5 hidden sm:block"
+            />
+            <FloatingHardwareAccent
+              kind="wireless"
+              rotate={-8}
+              duration={6.8}
+              delay={1.1}
+              className="absolute -right-6 bottom-20 hidden xl:block"
+            />
+
             <div className="relative overflow-hidden border-2 border-[var(--ink-navy)] bg-[var(--bg-ice)] shadow-[0_24px_54px_-24px_rgba(0,0,0,0.22)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <AnimatePresence mode="wait">

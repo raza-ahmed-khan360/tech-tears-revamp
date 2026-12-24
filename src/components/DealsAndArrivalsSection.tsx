@@ -18,6 +18,7 @@ import { buildProductWhatsAppUrl } from "@/lib/whatsapp";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
 import { GlowingBadge } from "./unlumen-ui/glowing-badge";
 import { GlowCard } from "./smoothui/glow-card";
+import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 type StockTab = "new-arrivals" | "sale-items";
 
@@ -47,7 +48,7 @@ export function DealsAndArrivalsSection() {
   return (
     <section
       id="hot-stock"
-      className="border-b border-[var(--border-hairline)] bg-white py-14 lg:py-18"
+      className="relative overflow-x-clip border-b border-[var(--border-hairline)] bg-white py-14 lg:py-18"
     >
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <Reveal>
@@ -126,116 +127,131 @@ export function DealsAndArrivalsSection() {
           </div>
         </Reveal>
 
-        {/* Horizontal Hardware Slider Rail */}
-        <motion.div
-          key={activeTab}
-          ref={railRef}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
-        >
-          {items.map((product) => {
-            const stock = getProductStock(product.sku, product.inStock);
-            const isOutOfStock = stock.status === "out-of-stock";
-            const savings =
-              product.comparePrice && product.comparePrice > product.price
-                ? product.comparePrice - product.price
-                : 0;
+        {/* Horizontal Hardware Slider Rail with Floating Corner Accents */}
+        <div className="relative mt-8">
+          <FloatingHardwareAccent
+            kind="ssd-stick"
+            rotate={-12}
+            duration={6.6}
+            delay={0.4}
+            className="absolute -left-7 bottom-14 hidden xl:block"
+          />
+          <FloatingHardwareAccent
+            kind="power-bolt"
+            rotate={11}
+            duration={5.6}
+            className="absolute -right-7 bottom-14 hidden xl:block"
+          />
+          <motion.div
+            key={activeTab}
+            ref={railRef}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
+          >
+            {items.map((product) => {
+              const stock = getProductStock(product.sku, product.inStock);
+              const isOutOfStock = stock.status === "out-of-stock";
+              const savings =
+                product.comparePrice && product.comparePrice > product.price
+                  ? product.comparePrice - product.price
+                  : 0;
 
-            return (
-              <GlowCard
-                key={product.id}
-                className="w-[285px] shrink-0 snap-start border border-[var(--border-hairline)] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)] hover:shadow-[0_18px_38px_-22px_rgba(0,0,0,0.22)] sm:w-[305px]"
-              >
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="group relative block aspect-[4/3] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]"
+              return (
+                <GlowCard
+                  key={product.id}
+                  className="w-[285px] shrink-0 snap-start border border-[var(--border-hairline)] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)] hover:shadow-[0_18px_38px_-22px_rgba(0,0,0,0.22)] sm:w-[305px]"
                 >
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="310px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-
-                  {/* High-Contrast Red Deal / New Ribbon */}
-                  <span
-                    className={`absolute left-3 top-3 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.1em] text-white uppercase shadow-sm ${
-                      savings > 0 ? "bg-[var(--accent-red)]" : "bg-[#111315]"
-                    }`}
+                  <Link
+                    href={`/products/${product.slug}`}
+                    className="group relative block aspect-[4/3] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]"
                   >
-                    {savings > 0
-                      ? `Save ${formatPrice(savings)}`
-                      : "New Arrival"}
-                  </span>
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="310px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
 
-                  <span className="absolute right-3 top-3 border border-[var(--border-hairline)] bg-white/95 px-2 py-0.5 text-[10px] font-bold tracking-[0.08em] text-[var(--ink-navy)] uppercase">
-                    {stock.label}
-                  </span>
-                </Link>
+                    {/* High-Contrast Red Deal / New Ribbon */}
+                    <span
+                      className={`absolute left-3 top-3 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.1em] text-white uppercase shadow-sm ${
+                        savings > 0 ? "bg-[var(--accent-red)]" : "bg-[#111315]"
+                      }`}
+                    >
+                      {savings > 0
+                        ? `Save ${formatPrice(savings)}`
+                        : "New Arrival"}
+                    </span>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] text-[var(--ink-muted)] uppercase">
-                    <span>{product.brand}</span>
-                    <span className="tabular-nums">{product.sku}</span>
-                  </div>
-
-                  <Link href={`/products/${product.slug}`} className="mt-1.5">
-                    <h3 className="line-clamp-1 font-display text-lg font-extrabold text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-red)]">
-                      {product.name}
-                    </h3>
+                    <span className="absolute right-3 top-3 border border-[var(--border-hairline)] bg-white/95 px-2 py-0.5 text-[10px] font-bold tracking-[0.08em] text-[var(--ink-navy)] uppercase">
+                      {stock.label}
+                    </span>
                   </Link>
 
-                  <p className="mt-1 line-clamp-1 text-xs text-[var(--ink-slate)]">
-                    {product.specLine}
-                  </p>
-
-                  {/* Bold Signal Red Price + Quick WhatsApp CTA */}
-                  <div className="mt-auto pt-4">
-                    <div className="flex items-baseline gap-2 border-t border-[var(--border-hairline)]/80 pt-3">
-                      <span className="font-display text-lg font-extrabold text-[var(--accent-red)] tabular-nums">
-                        {formatPrice(product.price)}
-                      </span>
-                      {product.comparePrice && (
-                        <span className="text-xs font-medium text-[var(--ink-muted)] line-through tabular-nums">
-                          {formatPrice(product.comparePrice)}
-                        </span>
-                      )}
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] text-[var(--ink-muted)] uppercase">
+                      <span>{product.brand}</span>
+                      <span className="tabular-nums">{product.sku}</span>
                     </div>
 
-                    <div className="mt-3.5 flex items-center gap-2">
-                      <a
-                        href={buildProductWhatsAppUrl(
-                          product,
-                          1,
-                          stock.status
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[var(--ink-navy)] px-3.5 py-2.5 text-xs font-bold tracking-[0.03em] text-white transition-colors hover:bg-[var(--accent-red)]"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" />
-                        <span>
-                          {isOutOfStock ? "Check Restock" : "Inquire Now"}
-                        </span>
-                      </a>
+                    <Link href={`/products/${product.slug}`} className="mt-1.5">
+                      <h3 className="line-clamp-1 font-display text-lg font-extrabold text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-red)]">
+                        {product.name}
+                      </h3>
+                    </Link>
 
-                      <Link
-                        href={`/products/${product.slug}`}
-                        aria-label={`View ${product.name}`}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--ink-navy)] transition-colors hover:border-[var(--ink-navy)] hover:bg-white"
-                      >
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+                    <p className="mt-1 line-clamp-1 text-xs text-[var(--ink-slate)]">
+                      {product.specLine}
+                    </p>
+
+                    {/* Bold Signal Red Price + Quick WhatsApp CTA */}
+                    <div className="mt-auto pt-4">
+                      <div className="flex items-baseline gap-2 border-t border-[var(--border-hairline)]/80 pt-3">
+                        <span className="font-display text-lg font-extrabold text-[var(--accent-red)] tabular-nums">
+                          {formatPrice(product.price)}
+                        </span>
+                        {product.comparePrice && (
+                          <span className="text-xs font-medium text-[var(--ink-muted)] line-through tabular-nums">
+                            {formatPrice(product.comparePrice)}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-3.5 flex items-center gap-2">
+                        <a
+                          href={buildProductWhatsAppUrl(
+                            product,
+                            1,
+                            stock.status
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[var(--ink-navy)] px-3.5 py-2.5 text-xs font-bold tracking-[0.03em] text-white transition-colors hover:bg-[var(--accent-red)]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>
+                            {isOutOfStock ? "Check Restock" : "Inquire Now"}
+                          </span>
+                        </a>
+
+                        <Link
+                          href={`/products/${product.slug}`}
+                          aria-label={`View ${product.name}`}
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--ink-navy)] transition-colors hover:border-[var(--ink-navy)] hover:bg-white"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </GlowCard>
-            );
-          })}
-        </motion.div>
+                </GlowCard>
+              );
+            })}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 import { GlowCard } from "./smoothui/glow-card";
 import { MagneticWrap } from "./unlumen-ui/magnetic-button";
+import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 export function TrustAndInquirySection() {
   const [name, setName] = useState("");
@@ -28,7 +29,7 @@ export function TrustAndInquirySection() {
   };
 
   return (
-    <section className="bg-[var(--bg-canvas)] py-20 lg:py-28">
+    <section className="relative overflow-x-clip bg-[var(--bg-canvas)] py-20 lg:py-28">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* 4-Column High-Contrast Trust Standards */}
         <Reveal>
@@ -66,8 +67,21 @@ export function TrustAndInquirySection() {
         <Reveal delay={0.08}>
           <div
             id="contact"
-            className="mt-20 border-2 border-[var(--ink-navy)] bg-[var(--bg-ice)] p-8 sm:p-12 lg:mt-24 lg:p-14"
+            className="relative mt-20 border-2 border-[var(--ink-navy)] bg-[var(--bg-ice)] p-8 sm:p-12 lg:mt-24 lg:p-14"
           >
+            <FloatingHardwareAccent
+              kind="shield-verified"
+              rotate={-10}
+              duration={6.0}
+              className="absolute -left-5 -top-6 hidden sm:block"
+            />
+            <FloatingHardwareAccent
+              kind="circuit-node"
+              rotate={12}
+              duration={6.6}
+              delay={0.7}
+              className="absolute -right-5 -top-6 hidden sm:block"
+            />
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Left Direct Contact */}
               <div className="lg:col-span-5">

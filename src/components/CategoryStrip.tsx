@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { CATEGORIES, CategoryId, CategoryItem } from "@/data/site";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 const ICON_MAP: Record<
   CategoryItem["icon"],
@@ -81,22 +82,22 @@ const BENTO_SPAN_MAP: Record<
 
 export function CategoryStrip() {
   return (
-    <section className="bg-[var(--bg-canvas)] py-20 lg:py-28">
+    <section className="relative overflow-x-clip bg-[var(--bg-canvas)] py-20 lg:py-28">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+              <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                 Departments
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.015em] text-[var(--ink-navy)] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                 Browse by Category
               </h2>
             </div>
 
             <Link
               href="/shop"
-              className="group inline-flex items-center gap-2 text-sm text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-cobalt)]"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-red)]"
             >
               <span>View all hardware</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -104,7 +105,21 @@ export function CategoryStrip() {
           </div>
         </Reveal>
 
-        <StaggerGrid className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="relative mt-12">
+          <FloatingHardwareAccent
+            kind="circuit-node"
+            rotate={-9}
+            duration={6.2}
+            className="absolute -left-6 -bottom-5 hidden xl:block"
+          />
+          <FloatingHardwareAccent
+            kind="wireless"
+            rotate={11}
+            duration={5.9}
+            delay={0.5}
+            className="absolute -right-5 -top-7 hidden lg:block"
+          />
+          <StaggerGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {CATEGORIES.map((category, idx) => {
             const Icon = ICON_MAP[category.icon];
             const layout = BENTO_SPAN_MAP[category.id];
@@ -178,7 +193,8 @@ export function CategoryStrip() {
               </StaggerItem>
             );
           })}
-        </StaggerGrid>
+          </StaggerGrid>
+        </div>
       </div>
     </section>
   );
