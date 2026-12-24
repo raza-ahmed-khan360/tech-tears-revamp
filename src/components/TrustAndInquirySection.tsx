@@ -5,6 +5,8 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CATEGORIES, SITE_CONFIG, TRUST_STANDARDS } from "@/data/site";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { GlowCard } from "./smoothui/glow-card";
+import { MagneticWrap } from "./unlumen-ui/magnetic-button";
 
 export function TrustAndInquirySection() {
   const [name, setName] = useState("");
@@ -26,37 +28,36 @@ export function TrustAndInquirySection() {
   };
 
   return (
-    <section className="bg-[var(--bg-canvas)] py-24 lg:py-32">
+    <section className="bg-[var(--bg-canvas)] py-20 lg:py-28">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-        {/* 4-Column Architectural Trust Standards */}
+        {/* 4-Column High-Contrast Trust Standards */}
         <Reveal>
           <div className="max-w-xl">
-            <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
-              Standards
+            <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
+              Our Guarantee
             </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.015em] text-[var(--ink-navy)] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
               Why Tech Tears
             </h2>
           </div>
         </Reveal>
 
-        <StaggerGrid className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_STANDARDS.map((item, idx) => (
-            <StaggerItem
-              key={item.title}
-              className="relative border border-[var(--border-hairline)] bg-white p-7 transition-colors duration-300 hover:border-[var(--accent-cobalt)]/50"
-            >
-              {/* Crisp Architectural Corner Tick */}
-              <span className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-[var(--accent-cobalt)]" />
-              <span className="font-display text-xs tracking-[0.16em] text-[var(--ink-muted)] tabular-nums">
-                0{idx + 1}
-              </span>
-              <h3 className="mt-5 font-display text-xl font-medium text-[var(--ink-navy)]">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-slate)]">
-                {item.caption}
-              </p>
+            <StaggerItem key={item.title}>
+              <GlowCard className="relative h-full border border-[var(--border-hairline)] bg-white p-6 transition-colors duration-300 hover:border-[var(--accent-red)]">
+                {/* Crisp Signal Red Corner Tick */}
+                <span className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 border-l-2 border-t-2 border-[var(--accent-red)]" />
+                <span className="font-display text-xs font-extrabold tracking-[0.16em] text-[var(--accent-red)] tabular-nums">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-4 font-display text-lg font-extrabold text-[var(--ink-navy)]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
+                  {item.caption}
+                </p>
+              </GlowCard>
             </StaggerItem>
           ))}
         </StaggerGrid>
@@ -65,43 +66,43 @@ export function TrustAndInquirySection() {
         <Reveal delay={0.08}>
           <div
             id="contact"
-            className="mt-24 border border-[var(--border-hairline)] bg-[var(--bg-ice)] p-8 sm:p-12 lg:mt-28 lg:p-16"
+            className="mt-20 border-2 border-[var(--ink-navy)] bg-[var(--bg-ice)] p-8 sm:p-12 lg:mt-24 lg:p-14"
           >
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Left Direct Contact */}
               <div className="lg:col-span-5">
-                <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
-                  Direct Inquiry
+                <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
+                  Direct WhatsApp Desk
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-[var(--ink-navy)] sm:text-4xl">
+                <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                   Equip Your Team,
                   <br />
-                  <span className="italic text-[var(--accent-cobalt)]">
-                    Without Friction.
+                  <span className="text-[var(--accent-red)]">
+                    Zero Friction.
                   </span>
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--ink-slate)]">
-                  No complex checkouts. Send your hardware list straight to our sales
-                  desk on WhatsApp for live stock confirmation and pricing.
+                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-slate)]">
+                  Send your required models straight to our Accra sales desk for
+                  live stock and GH₵ pricing.
                 </p>
 
-                <div className="mt-8 space-y-3 border-t border-[var(--border-hairline)] pt-6 text-sm text-[var(--ink-slate)]">
+                <div className="mt-7 space-y-2.5 border-t border-[var(--border-hairline)] pt-5 text-sm font-medium text-[var(--ink-slate)]">
                   <p className="flex items-center gap-3">
-                    <MapPin className="h-4 w-4 text-[var(--accent-cobalt)]" />
+                    <MapPin className="h-4 w-4 text-[var(--accent-red)]" />
                     <span>{SITE_CONFIG.address}</span>
                   </p>
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="flex items-center gap-3 transition-colors hover:text-[var(--ink-navy)] tabular-nums"
+                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
                   >
-                    <Phone className="h-4 w-4 text-[var(--accent-cobalt)]" />
+                    <Phone className="h-4 w-4 text-[var(--accent-red)]" />
                     <span>{SITE_CONFIG.phoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="flex items-center gap-3 transition-colors hover:text-[var(--ink-navy)]"
+                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)]"
                   >
-                    <Mail className="h-4 w-4 text-[var(--accent-cobalt)]" />
+                    <Mail className="h-4 w-4 text-[var(--accent-red)]" />
                     <span>{SITE_CONFIG.email}</span>
                   </a>
                 </div>
@@ -110,13 +111,13 @@ export function TrustAndInquirySection() {
               {/* Right Minimal 3-Field WhatsApp Composer */}
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col justify-center space-y-5 lg:col-span-7"
+                className="flex flex-col justify-center space-y-4 lg:col-span-7"
               >
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="inquiry-name"
-                      className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                      className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-navy)] uppercase"
                     >
                       Name / Organization
                     </label>
@@ -126,14 +127,14 @@ export function TrustAndInquirySection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Kwame Mensah · Meridian Group"
-                      className="mt-2 w-full border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-cobalt)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="inquiry-dept"
-                      className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                      className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-navy)] uppercase"
                     >
                       Hardware Category
                     </label>
@@ -141,7 +142,7 @@ export function TrustAndInquirySection() {
                       id="inquiry-dept"
                       value={department}
                       onChange={(e) => setDepartment(e.target.value)}
-                      className="mt-2 w-full border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] focus:border-[var(--accent-red)] focus:outline-none"
                     >
                       {CATEGORIES.map((cat) => (
                         <option key={cat.id} value={cat.label}>
@@ -158,7 +159,7 @@ export function TrustAndInquirySection() {
                 <div>
                   <label
                     htmlFor="inquiry-note"
-                    className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                    className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-navy)] uppercase"
                   >
                     What Do You Need?
                   </label>
@@ -167,20 +168,22 @@ export function TrustAndInquirySection() {
                     rows={3}
                     value={requirement}
                     onChange={(e) => setRequirement(e.target.value)}
-                    placeholder="e.g., 5× HP EliteBook 840 G11 and 1× LaserJet Pro 4103fdw for Accra office..."
-                    className="mt-2 w-full resize-none border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    placeholder="e.g., 5× HP EliteBook 840 G11 + 1× LaserJet Pro 4103fdw..."
+                    className="mt-1.5 w-full resize-none border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:outline-none"
                   />
                 </div>
 
                 <div className="pt-1">
-                  <button
-                    type="submit"
-                    className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--ink-navy)] px-8 py-3.5 text-sm tracking-[0.03em] text-white transition-all duration-300 hover:bg-[var(--accent-cobalt)]"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Continue on WhatsApp</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
+                  <MagneticWrap>
+                    <button
+                      type="submit"
+                      className="group inline-flex items-center gap-2.5 bg-[var(--accent-red)] px-8 py-3.5 text-sm font-bold tracking-[0.03em] text-white shadow-[0_12px_28px_-10px_rgba(225,29,46,0.5)] transition-all duration-300 hover:bg-[var(--accent-red-hover)]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Continue on WhatsApp</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </button>
+                  </MagneticWrap>
                 </div>
               </form>
             </div>

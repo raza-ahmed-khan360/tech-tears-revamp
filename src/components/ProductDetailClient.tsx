@@ -121,7 +121,13 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 </AnimatePresence>
 
                 {product.badge && (
-                  <span className="absolute left-5 top-5 border border-[var(--border-hairline)] bg-white/95 px-3 py-1 text-[11px] tracking-[0.14em] text-[var(--ink-navy)] uppercase backdrop-blur-sm">
+                  <span
+                    className={`absolute left-5 top-5 border px-3 py-1 text-[11px] font-bold tracking-[0.14em] uppercase backdrop-blur-sm ${
+                      product.badge === "Sale"
+                        ? "border-[var(--accent-red)] bg-[var(--accent-red)] text-white"
+                        : "border-[var(--border-hairline)] bg-white/95 text-[var(--ink-navy)]"
+                    }`}
+                  >
                     {product.badge}
                   </span>
                 )}
@@ -137,7 +143,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                       onClick={() => setActiveImage(idx)}
                       className={`relative aspect-[4/3] overflow-hidden border transition-all ${
                         activeImage === idx
-                          ? "border-[var(--accent-cobalt)] ring-1 ring-[var(--accent-cobalt)]"
+                          ? "border-[var(--accent-red)] ring-1 ring-[var(--accent-red)]"
                           : "border-[var(--border-hairline)] opacity-70 hover:opacity-100"
                       }`}
                       aria-label={`View image ${idx + 1}`}
@@ -158,26 +164,26 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
             {/* Right Information & Direct WhatsApp Inquiry Column */}
             <div className="flex flex-col lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs tracking-[0.16em] text-[var(--accent-cobalt)] uppercase">
+                <span className="text-xs font-bold tracking-[0.16em] text-[var(--accent-red)] uppercase">
                   {product.brand} · {product.sku}
                 </span>
 
                 <span
-                  className={`inline-flex items-center gap-2 border px-3 py-1 text-xs ${
+                  className={`inline-flex items-center gap-2 border px-3 py-1 text-xs font-semibold ${
                     isOutOfStock
-                      ? "border-slate-300 bg-slate-100 text-slate-700"
+                      ? "border-zinc-300 bg-zinc-100 text-zinc-700"
                       : isLowStock
                         ? "border-amber-200 bg-amber-50 text-amber-900"
-                        : "border-[var(--border-hairline)] bg-[var(--bg-ice)]/70 text-[var(--ink-slate)]"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-ice)]/80 text-[var(--ink-slate)]"
                   }`}
                 >
                   <span
                     className={`h-2 w-2 rounded-full ${
                       isOutOfStock
-                        ? "bg-slate-400"
+                        ? "bg-zinc-400"
                         : isLowStock
                           ? "bg-amber-500"
-                          : "bg-[var(--accent-cobalt)]"
+                          : "bg-emerald-600"
                     }`}
                   />
                   <span>{stock.detailLabel}</span>
@@ -194,43 +200,48 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 </p>
               )}
 
-              <h1 className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.015em] text-[var(--ink-navy)] sm:text-5xl">
+              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--ink-navy)] sm:text-5xl">
                 {product.name}
               </h1>
 
-              <div className="mt-5 flex items-baseline gap-3">
-                <span className="text-2xl font-semibold text-[var(--ink-navy)] sm:text-3xl tabular-nums">
+              <div className="mt-5 flex flex-wrap items-center gap-3.5">
+                <span className="font-display text-3xl font-extrabold text-[var(--accent-red)] sm:text-4xl tabular-nums">
                   {formatPrice(product.price)}
                 </span>
-                {product.comparePrice && (
-                  <span className="text-base text-[var(--ink-muted)] line-through tabular-nums">
-                    {formatPrice(product.comparePrice)}
-                  </span>
+                {product.comparePrice && product.comparePrice > product.price && (
+                  <>
+                    <span className="text-base font-medium text-[var(--ink-muted)] line-through tabular-nums">
+                      {formatPrice(product.comparePrice)}
+                    </span>
+                    <span className="border border-[var(--accent-red)]/25 bg-[var(--accent-red-soft)] px-2.5 py-0.5 text-xs font-bold tracking-[0.06em] text-[var(--accent-red)] uppercase tabular-nums">
+                      Save {formatPrice(product.comparePrice - product.price)}
+                    </span>
+                  </>
                 )}
               </div>
 
-              <p className="mt-5 text-base leading-relaxed text-[var(--ink-slate)]">
+              <p className="mt-4 text-base leading-relaxed text-[var(--ink-slate)]">
                 {product.summary}
               </p>
 
               {/* Key Highlights */}
-              <ul className="mt-7 space-y-2.5 border-y border-[var(--border-hairline)] py-6">
+              <ul className="mt-6 space-y-2.5 border-y border-[var(--border-hairline)] py-5">
                 {product.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 text-sm text-[var(--ink-navy)]"
+                    className="flex items-start gap-3 text-sm font-medium text-[var(--ink-navy)]"
                   >
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
               {/* Direct Inquiry Configurator (Quantity + Optional Note) */}
-              <div className="mt-7 space-y-5">
+              <div className="mt-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase">
+                    <p className="text-xs font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">
                       Quantity
                     </p>
                     <div className="mt-2 inline-flex items-center border border-[var(--border-hairline)] bg-white">
@@ -242,7 +253,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                       >
                         <Minus className="h-4 w-4" />
                       </button>
-                      <span className="w-12 text-center text-sm font-medium text-[var(--ink-navy)] tabular-nums">
+                      <span className="w-12 text-center text-sm font-bold text-[var(--ink-navy)] tabular-nums">
                         {quantity}
                       </span>
                       <button
@@ -258,10 +269,10 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
                   {quantity > 1 && (
                     <div className="text-right">
-                      <p className="text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase">
+                      <p className="text-xs font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">
                         Estimated Total
                       </p>
-                      <p className="mt-2 text-lg font-semibold text-[var(--ink-navy)] tabular-nums">
+                      <p className="mt-2 font-display text-xl font-extrabold text-[var(--accent-red)] tabular-nums">
                         {formatPrice(product.price * quantity)}
                       </p>
                     </div>
@@ -271,7 +282,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 <div>
                   <label
                     htmlFor="product-inquiry-note"
-                    className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                    className="block text-xs font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase"
                   >
                     Optional Note (Delivery Area or Corporate Request)
                   </label>
@@ -280,8 +291,8 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                     type="text"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    placeholder="e.g., Need pro-forma invoice & delivery to Airport Residential"
-                    className="mt-2 w-full border border-[var(--border-hairline)] bg-[var(--bg-ice)]/50 px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-cobalt)] focus:bg-white focus:outline-none"
+                    placeholder="e.g., Pro-forma invoice & delivery to Airport Residential"
+                    className="mt-2 w-full border border-[var(--border-hairline)] bg-[var(--bg-ice)]/50 px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -291,7 +302,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--ink-navy)] px-8 py-4 text-sm font-medium tracking-[0.03em] text-white transition-all duration-300 hover:bg-[var(--accent-cobalt)]"
+                    className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--accent-red)] px-8 py-4 text-sm font-bold tracking-[0.02em] text-white transition-all duration-300 hover:bg-[var(--accent-red-hover)]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>
@@ -303,20 +314,20 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-white px-6 py-4 text-sm text-[var(--ink-navy)] transition-colors hover:border-[var(--ink-navy)] hover:bg-[var(--bg-ice)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-white px-6 py-4 text-sm font-semibold text-[var(--ink-navy)] transition-colors hover:border-[var(--ink-navy)] hover:bg-[var(--bg-ice)]"
                   >
-                    <Phone className="h-4 w-4 text-[var(--accent-cobalt)]" />
+                    <Phone className="h-4 w-4 text-[var(--accent-red)]" />
                     <span>Call Sales</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-4 py-4 text-xs text-[var(--ink-slate)] transition-colors hover:border-[var(--ink-navy)] hover:text-[var(--ink-navy)]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-white px-4 py-4 text-xs font-semibold text-[var(--ink-slate)] transition-colors hover:border-[var(--ink-navy)] hover:text-[var(--ink-navy)]"
                     aria-label="Copy product summary"
                   >
                     {copied ? (
-                      <Check className="h-4 w-4 text-[var(--accent-cobalt)]" />
+                      <Check className="h-4 w-4 text-[var(--accent-red)]" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -325,17 +336,17 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 </div>
 
                 {/* Assurance Row */}
-                <div className="grid grid-cols-1 gap-3 border-t border-[var(--border-hairline)] pt-6 text-xs text-[var(--ink-slate)] sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 border-t border-[var(--border-hairline)] pt-6 text-xs font-medium text-[var(--ink-slate)] sm:grid-cols-3">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                     <span>{product.warranty}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Truck className="h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                    <Truck className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                     <span>Accra & Nationwide Dispatch</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                    <FileText className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                     <span>VAT / Pro-Forma Ready</span>
                   </div>
                 </div>
@@ -347,14 +358,14 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
           <div className="mt-20 border-t border-[var(--border-hairline)] pt-16 lg:mt-24">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+                <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                   Architecture
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-medium text-[var(--ink-navy)]">
+                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
                   Technical Specifications
                 </h2>
-                <p className="mt-3 text-sm text-[var(--ink-slate)]">
-                  Verified factory specifications for {product.sku}.
+                <p className="mt-2 text-sm text-[var(--ink-slate)]">
+                  Factory specs for {product.sku}.
                 </p>
               </div>
 
@@ -365,10 +376,10 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                       key={spec.label}
                       className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3 sm:gap-6"
                     >
-                      <dt className="text-xs tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                      <dt className="text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
                         {spec.label}
                       </dt>
-                      <dd className="text-sm font-medium text-[var(--ink-navy)] sm:col-span-2">
+                      <dd className="text-sm font-semibold text-[var(--ink-navy)] sm:col-span-2">
                         {spec.value}
                       </dd>
                     </div>
@@ -382,20 +393,20 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
       {/* Related Hardware */}
       {related.length > 0 && (
-        <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-ice)]/55 py-20 lg:py-24">
+        <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 py-20 lg:py-24">
           <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+                <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                   Continue Exploring
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-medium text-[var(--ink-navy)]">
+                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
                   Related Hardware
                 </h2>
               </div>
               <Link
                 href="/shop"
-                className="text-sm text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-cobalt)]"
+                className="text-sm font-bold text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-red)]"
               >
                 View all →
               </Link>

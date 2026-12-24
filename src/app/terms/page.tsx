@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { SeasonalBanner } from "@/components/SeasonalBanner";
 import { Navbar } from "@/components/Navbar";
 import { PolicyDocument } from "@/components/PolicyDocument";
 import { Footer } from "@/components/Footer";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
+      <SeasonalBanner />
       <Navbar />
       <PolicyDocument
         policy={TERMS_POLICY}

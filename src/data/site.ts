@@ -13,11 +13,12 @@ export interface Product {
   categoryLabel: string;
   price: number;
   comparePrice?: number;
+  isNewArrival?: boolean;
   specLine: string;
   summary: string;
   image: string;
   gallery: string[];
-  badge?: "Featured" | "New" | "Corporate" | "Popular";
+  badge?: "Featured" | "New" | "Corporate" | "Popular" | "Sale";
   inStock: boolean;
   warranty: string;
   specs: ProductSpec[];
@@ -50,6 +51,7 @@ export interface HeroSlide {
   subline: string;
   image: string;
   specCaption: string;
+  spotlightSku: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; topic: string };
 }
@@ -59,12 +61,27 @@ export interface SolutionItem {
   title: string;
   caption: string;
   idealFor: string;
+  shortTags: string[];
   deliverables: string[];
-  brands: string[];
+  brands: PartnerBrandName[];
   image: string;
   category: CategoryId;
   topic: string;
 }
+
+export type PartnerBrandName =
+  | "HP"
+  | "Lenovo"
+  | "Dell"
+  | "Apple"
+  | "Canon"
+  | "Epson"
+  | "Samsung"
+  | "LG"
+  | "Hikvision"
+  | "Cisco"
+  | "Logitech"
+  | "APC";
 
 export interface ShowroomPhotoSlot {
   id: "interior" | "shelves" | "overhead-board" | "standing-board";
@@ -95,6 +112,34 @@ export interface AboutConfig {
   };
 }
 
+export type SeasonalThemeId = "none" | "christmas" | "new-year";
+
+export const SEASONAL_CAMPAIGNS: Record<
+  Exclude<SeasonalThemeId, "none">,
+  {
+    badge: string;
+    headline: string;
+    ctaLabel: string;
+    ctaHref: string;
+    accentGold: string;
+  }
+> = {
+  christmas: {
+    badge: "Christmas Hardware Offers",
+    headline: "Festive Showroom Deals on Laptops, Printers & Office Kits",
+    ctaLabel: "Shop Sale Items",
+    ctaHref: "/#hot-stock",
+    accentGold: "#F59E0B",
+  },
+  "new-year": {
+    badge: "New Year 2027 Office Upgrade",
+    headline: "New Year Corporate Pricing & Fresh Arrived Accra Stock",
+    ctaLabel: "View New Arrivals",
+    ctaHref: "/#hot-stock",
+    accentGold: "#FBBF24",
+  },
+};
+
 export const SITE_CONFIG = {
   name: "Tech Tears Ltd.",
   tagline: "Authorized IT Hardware & Enterprise Solutions",
@@ -105,6 +150,8 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+233500000000",
   whatsappNumber: "233500000000", // Replace with owner's live WhatsApp number (international format, no +)
   email: "sales@techtearsltd.com",
+  /** Switch to "christmas" or "new-year" anytime to activate the festive campaign bar */
+  seasonalTheme: "none" as SeasonalThemeId,
   hours: {
     weekdays: "Mon – Fri · 08:30 – 18:00",
     saturday: "Saturday · 09:30 – 16:00",
@@ -117,33 +164,36 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: "Enterprise Computing",
     headline: "Precision Hardware,",
     italicWord: "Delivered.",
-    subline: "Factory-sealed laptops and workstations for teams across Ghana.",
+    subline: "Sealed Laptops & Workstations · Accra Showroom.",
     image: "/images/hero-laptop.jpg",
     specCaption: "HP EliteBook · ThinkPad X1 · MacBook Air M3",
-    primaryCta: { label: "Browse Catalog", href: "/shop" },
-    secondaryCta: { label: "Inquire on WhatsApp", topic: "Enterprise Computing & Laptops" },
+    spotlightSku: "TT-HP-840G11",
+    primaryCta: { label: "Browse Products", href: "/shop" },
+    secondaryCta: { label: "WhatsApp Desk", topic: "Enterprise Computing & Laptops" },
   },
   {
     id: "printing",
-    eyebrow: "Office Infrastructure",
+    eyebrow: "Office Printing",
     headline: "Print Smarter,",
     italicWord: "Scale Faster.",
-    subline: "High-duty laser fleets, color MFPs, and genuine consumables.",
+    subline: "High-Duty Laser MFPs · EcoTank · Genuine Toners.",
     image: "/images/hero-office-print.jpg",
     specCaption: "HP LaserJet Pro · Canon imageCLASS · Epson EcoTank",
+    spotlightSku: "TT-HP-4103FDW",
     primaryCta: { label: "View Printers", href: "/shop?category=printers" },
-    secondaryCta: { label: "Inquire on WhatsApp", topic: "Office Printers & Managed Fleets" },
+    secondaryCta: { label: "WhatsApp Desk", topic: "Office Printers & Managed Fleets" },
   },
   {
     id: "security",
-    eyebrow: "Networks & Surveillance",
+    eyebrow: "Networks & CCTV",
     headline: "Built for",
     italicWord: "Continuity.",
-    subline: "Managed gigabit switching, IP CCTV systems, and clean backup power.",
+    subline: "Gigabit PoE+ Switches · 4MP IP CCTV · Pure Sine UPS.",
     image: "/images/hero-security-network.jpg",
     specCaption: "Cisco Business · Hikvision AcuSense · APC Smart-UPS",
-    primaryCta: { label: "Explore Solutions", href: "/shop?category=networking" },
-    secondaryCta: { label: "Inquire on WhatsApp", topic: "Networking & CCTV Infrastructure" },
+    spotlightSku: "TT-HK-4MPKIT",
+    primaryCta: { label: "View Solutions", href: "/solutions" },
+    secondaryCta: { label: "WhatsApp Desk", topic: "Networking & CCTV Infrastructure" },
   },
 ];
 
@@ -263,9 +313,10 @@ export const PRODUCTS: Product[] = [
     category: "laptops",
     categoryLabel: "Laptops",
     price: 24800,
+    isNewArrival: true,
     specLine: 'Core Ultra 7 · 32GB RAM · 1TB SSD · 14" 2.8K OLED',
     summary:
-      "Ultralight carbon-fiber flagship ultrabook built to MIL-STD-810H durability with a crisp 2.8K anti-reflective display.",
+      "1.09 kg carbon-fiber flagship ultrabook with MIL-STD durability and 2.8K OLED.",
     image: "/images/showcase-computing.jpg",
     gallery: ["/images/showcase-computing.jpg", "/images/hero-laptop.jpg"],
     badge: "New",
@@ -294,12 +345,13 @@ export const PRODUCTS: Product[] = [
     category: "laptops",
     categoryLabel: "Laptops",
     price: 21900,
+    isNewArrival: true,
     specLine: 'Apple M3 · 16GB Unified · 512GB SSD · 15.3" Liquid Retina',
     summary:
-      "Silent fanless performance paired with an expansive 15.3-inch Liquid Retina display and up to 18 hours battery life.",
+      "Silent fanless M3 performance with a 15.3-inch Liquid Retina display and 18-hour battery.",
     image: "/images/hero-laptop.jpg",
     gallery: ["/images/hero-laptop.jpg", "/images/showcase-computing.jpg"],
-    badge: "Popular",
+    badge: "New",
     inStock: true,
     warranty: "1-Year Apple Limited Warranty",
     specs: [
@@ -328,10 +380,10 @@ export const PRODUCTS: Product[] = [
     comparePrice: 8400,
     specLine: "40 ppm Mono Laser · Duplex Scan/Print · Dual-Band Wi-Fi",
     summary:
-      "High-velocity workgroup multifunction laser printer engineered for demanding offices up to 10 active users.",
+      "High-speed 40 ppm duplex multifunction laser printer built for busy 10-user workgroups.",
     image: "/images/hero-office-print.jpg",
     gallery: ["/images/hero-office-print.jpg", "/images/showcase-printing.jpg"],
-    badge: "Featured",
+    badge: "Sale",
     inStock: true,
     warranty: "1-Year Authorized HP Warranty",
     specs: [
@@ -357,9 +409,10 @@ export const PRODUCTS: Product[] = [
     category: "printers",
     categoryLabel: "Printers",
     price: 8900,
+    isNewArrival: true,
     specLine: '22 ppm Color Laser · 5" Touch Panel · Auto Duplex ADF',
     summary:
-      "Crisp color laser multifunction unit delivering boardroom-ready proposals, brochures, and fast duplex scans.",
+      "Color laser multifunction unit with 5-inch touch control and single-pass duplex ADF.",
     image: "/images/showcase-printing.jpg",
     gallery: ["/images/showcase-printing.jpg", "/images/hero-office-print.jpg"],
     badge: "Corporate",
@@ -388,12 +441,14 @@ export const PRODUCTS: Product[] = [
     category: "monitors",
     categoryLabel: "Displays",
     price: 6900,
+    comparePrice: 7500,
+    isNewArrival: true,
     specLine: "3840 × 2160 IPS · USB-C 96W PD · VESA DisplayHDR 400",
     summary:
-      "Borderless 4K studio display delivering single-cable 96W laptop charging and calibrated 95% DCI-P3 color accuracy.",
+      "Borderless 27-inch 4K IPS display with single-cable 96W USB-C charging and 95% DCI-P3.",
     image: "/images/prod-monitor.jpg",
     gallery: ["/images/prod-monitor.jpg", "/images/showcase-computing.jpg"],
-    badge: "Featured",
+    badge: "Sale",
     inStock: true,
     warranty: "2-Year Authorized LG Warranty",
     specs: [
@@ -421,7 +476,7 @@ export const PRODUCTS: Product[] = [
     price: 8200,
     specLine: "24× Gigabit PoE+ (195W) · 4× 1G SFP · Layer 2/3 Smart",
     summary:
-      "Enterprise-grade smart managed gigabit switch engineered to power access points, IP phones, and CCTV from one rack unit.",
+      "Smart managed 24-port PoE+ rack switch powering Wi-Fi 6 access points, IP phones, and CCTV.",
     image: "/images/cat-networking.jpg",
     gallery: ["/images/cat-networking.jpg", "/images/hero-security-network.jpg"],
     badge: "Corporate",
@@ -453,10 +508,10 @@ export const PRODUCTS: Product[] = [
     comparePrice: 6500,
     specLine: "4× 4MP IP Cameras · 8-Ch PoE NVR · 2TB Surveillance HDD",
     summary:
-      "Complete AI-assisted commercial IP surveillance package with human/vehicle classification and night-vision clarity.",
+      "Complete 4-camera commercial IP surveillance bundle with 8-Ch PoE NVR and 2TB HDD.",
     image: "/images/hero-security-network.jpg",
     gallery: ["/images/hero-security-network.jpg"],
-    badge: "Popular",
+    badge: "Sale",
     inStock: true,
     warranty: "2-Year Authorized Hikvision Warranty",
     specs: [
@@ -482,12 +537,13 @@ export const PRODUCTS: Product[] = [
     category: "power",
     categoryLabel: "UPS Power",
     price: 7400,
+    comparePrice: 7950,
     specLine: "1500VA / 1000W · Pure Sine Wave · AVR · LCD Status",
     summary:
-      "Intelligent network-grade battery backup protecting servers, switches, and workstations from surges and outages.",
+      "Pure sine wave 1500VA battery backup with AVR surge protection for servers and switches.",
     image: "/images/prod-ups.jpg",
     gallery: ["/images/prod-ups.jpg"],
-    badge: "Featured",
+    badge: "Sale",
     inStock: true,
     warranty: "2-Year APC Hardware Warranty",
     specs: [
@@ -513,9 +569,10 @@ export const PRODUCTS: Product[] = [
     category: "accessories",
     categoryLabel: "Accessories",
     price: 2150,
+    isNewArrival: true,
     specLine: "MX Master 3S · Brio 1080p Webcam · USB-C 7-in-1 Hub",
     summary:
-      "Curated workstation peripheral bundle combining silent precision tracking, Full HD conferencing, and expanded I/O.",
+      "MX Master 3S silent mouse, Brio 1080p webcam, and 100W aluminum USB-C docking hub.",
     image: "/images/prod-accessories.jpg",
     gallery: ["/images/prod-accessories.jpg"],
     badge: "New",
@@ -543,11 +600,13 @@ export const PRODUCTS: Product[] = [
     category: "laptops",
     categoryLabel: "Laptops",
     price: 14600,
+    isNewArrival: true,
     specLine: 'Core Ultra 5 · 16GB DDR5 · 512GB NVMe · 15.6" FHD',
     summary:
-      "Dependable 15.6-inch fleet laptop featuring a full numeric keypad, expandable dual-DIMM memory, and ExpressCharge.",
+      "15.6-inch corporate laptop with numeric keypad, RJ-45 LAN, and upgradeable DDR5 slots.",
     image: "/images/showcase-computing.jpg",
     gallery: ["/images/showcase-computing.jpg", "/images/hero-laptop.jpg"],
+    badge: "New",
     inStock: true,
     warranty: "1-Year Authorized Dell Warranty",
     specs: [
@@ -573,11 +632,13 @@ export const PRODUCTS: Product[] = [
     category: "printers",
     categoryLabel: "Printers",
     price: 5450,
+    comparePrice: 5900,
     specLine: "Cartridge-Free Ink Tank · Auto Duplex · 30-Sheet ADF",
     summary:
-      "Ultra-low cost-per-page color multifunction printer with PrecisionCore heat-free technology and Ethernet networking.",
+      "Low cost-per-page color ink-tank MFP with auto-duplex, 30-sheet ADF, and Ethernet.",
     image: "/images/showcase-printing.jpg",
     gallery: ["/images/showcase-printing.jpg", "/images/hero-office-print.jpg"],
+    badge: "Sale",
     inStock: true,
     warranty: "1-Year Authorized Epson Warranty",
     specs: [
@@ -599,12 +660,13 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     number: "01",
     title: "Computing & Workstations",
-    caption: "Fleet laptops, desktops, and executive hardware provisioning.",
-    idealFor: "Offices, Banks & Institutions · 5–200+ Seats",
+    caption: "Fleet laptops, desktops, and executive workstation deployment.",
+    idealFor: "5–200+ Seat Offices",
+    shortTags: ["Genuine Windows Pro", "RAM & SSD Upgrades", "VAT Invoicing"],
     deliverables: [
-      "Standardized business laptops & desktops with genuine Windows Pro",
-      "Bulk imaging, RAM/SSD upgrades, and asset tagging prior to delivery",
-      "Unified multi-year warranty support & corporate VAT invoicing",
+      "Business laptops & desktops with genuine Windows 11 Pro",
+      "Pre-delivery RAM/SSD upgrades & corporate asset tagging",
+      "Official warranty cover & VAT Pro-Forma invoicing",
     ],
     brands: ["HP", "Lenovo", "Dell", "Apple"],
     image: "/images/showcase-computing.jpg",
@@ -614,12 +676,13 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     number: "02",
     title: "Networking & Infrastructure",
-    caption: "Managed switches, enterprise Wi-Fi, racks, and structured cabling.",
-    idealFor: "Multi-Floor Offices, Schools & Warehouses",
+    caption: "Managed PoE+ switches, enterprise Wi-Fi 6, and server racks.",
+    idealFor: "Offices, Schools & Campuses",
+    shortTags: ["Gigabit PoE+ Switches", "Enterprise Wi-Fi 6", "Rack Hardware"],
     deliverables: [
-      "Layer 2/3 managed PoE+ gigabit switches and server rack cabinets",
-      "Seamless multi-access-point enterprise Wi-Fi coverage sizing",
-      "Patch panels, cabling accessories, and clean rack hardware supply",
+      "Layer 2/3 managed PoE+ gigabit switches & rack cabinets",
+      "Multi-floor enterprise Wi-Fi 6 access point sizing",
+      "Patch panels, structured cabling & rack accessories",
     ],
     brands: ["Cisco", "HP", "APC"],
     image: "/images/cat-networking.jpg",
@@ -629,12 +692,13 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     number: "03",
     title: "CCTV & Smart Security",
-    caption: "IP surveillance, NVR storage, and office access control.",
-    idealFor: "Retail Showrooms, Warehouses & Commercial Sites",
+    caption: "4MP/4K IP cameras, PoE NVR storage, and remote mobile monitoring.",
+    idealFor: "Showrooms, Warehouses & Sites",
+    shortTags: ["AcuSense 4MP/4K IP", "PoE NVR + 2TB HDD", "Accra Setup"],
     deliverables: [
-      "4MP / 4K AcuSense weatherproof IP cameras with night-vision clarity",
-      "PoE NVR recorders pre-loaded with surveillance-grade hard drives",
-      "Mobile remote viewing setup & optional Accra site installation",
+      "Weatherproof IP67 AcuSense cameras with smart night vision",
+      "8/16-channel PoE NVRs pre-fitted with surveillance HDDs",
+      "Hik-Connect mobile access & optional Accra installation",
     ],
     brands: ["Hikvision", "Cisco", "APC"],
     image: "/images/hero-security-network.jpg",
@@ -644,12 +708,13 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     number: "04",
     title: "Printing & Managed Imaging",
-    caption: "High-duty laser fleets, EcoTank units, and original toners.",
-    idealFor: "Admin Departments, Law Firms & Print Rooms",
+    caption: "High-speed duplex laser fleets, EcoTank units, and original toners.",
+    idealFor: "Admin Teams & Law Firms",
+    shortTags: ["40 ppm Duplex Laser", "Low-Cost EcoTank", "100% Original Toner"],
     deliverables: [
-      "High-speed duplex monochrome and color laser multifunction fleets",
-      "Low cost-per-page EcoTank systems for high-volume color output",
-      "Reliable ongoing supply of 100% genuine HP, Canon & Epson toners",
+      "High-duty monochrome & color laser multifunction printers",
+      "Ultra-low cost-per-page EcoTank ink-tank systems",
+      "Guaranteed original HP, Canon & Epson toners in stock",
     ],
     brands: ["HP", "Canon", "Epson"],
     image: "/images/showcase-printing.jpg",
@@ -659,12 +724,13 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     number: "05",
     title: "Boardroom Displays & AV",
-    caption: "4K studio monitors, conference screens, and projection systems.",
-    idealFor: "Executive Suites, Conference Rooms & Design Studios",
+    caption: "USB-C 4K IPS monitors, conference screens, and meeting room kits.",
+    idealFor: "Executive Suites & Studios",
+    shortTags: ["4K USB-C 96W PD", "Boardroom Screens", "1080p/4K Conferencing"],
     deliverables: [
-      "Single-cable USB-C 4K IPS monitors with 96W laptop power delivery",
-      "Large-format boardroom displays & Full HD video-conferencing kits",
-      "Ergonomic desk mounts, docking hubs, and wireless presentation gear",
+      "Single-cable 4K IPS studio monitors with 96W charging",
+      "Large-format meeting displays & HD conferencing webcams",
+      "Aluminum USB-C docking hubs & wireless presentation gear",
     ],
     brands: ["LG", "Samsung", "Logitech"],
     image: "/images/prod-monitor.jpg",
@@ -674,12 +740,13 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     number: "06",
     title: "Power & Surge Continuity",
-    caption: "Pure sine wave UPS units and enterprise surge protection.",
-    idealFor: "Server Rooms, POS Counters & Executive Workstations",
+    caption: "Pure sine wave Smart-UPS backup and AVR surge protection.",
+    idealFor: "Servers, POS & Workstations",
+    shortTags: ["Pure Sine Wave UPS", "Automatic AVR", "Genuine Batteries"],
     deliverables: [
-      "Pure sine wave Smart-UPS backup with Automatic Voltage Regulation",
-      "Load-sizing consultation for servers, switches, and CCTV NVRs",
-      "Genuine replacement battery cartridges and rack PDU protection",
+      "Pure sine wave APC Smart-UPS units with LCD diagnostics",
+      "Load sizing for servers, PoE switches & CCTV recorders",
+      "Genuine replacement battery packs & rack surge PDUs",
     ],
     brands: ["APC"],
     image: "/images/prod-ups.jpg",
@@ -691,48 +758,44 @@ export const SOLUTIONS: SolutionItem[] = [
 export const PROCUREMENT_STEPS = [
   {
     number: "01",
-    title: "Share Your Scope",
-    caption:
-      "Send your equipment list, office headcount, or site requirement directly to our Accra desk on WhatsApp.",
+    title: "Send Your List",
+    caption: "Share models or seat count with our Accra desk on WhatsApp.",
   },
   {
     number: "02",
-    title: "Sizing & Pro-Forma",
-    caption:
-      "We verify live showroom stock, recommend matched models, and issue a transparent GH₵ / VAT Pro-Forma Invoice.",
+    title: "Instant Pro-Forma",
+    caption: "Receive live stock confirmation and a VAT Pro-Forma quote.",
   },
   {
     number: "03",
-    title: "Sealed Dispatch & Support",
-    caption:
-      "Receive factory-sealed units via same-day Accra delivery or nationwide courier, backed by official manufacturer warranties.",
+    title: "Same-Day Dispatch",
+    caption: "Factory-sealed delivery across Accra & nationwide Ghana.",
   },
 ] as const;
 
 export const ABOUT_CONFIG: AboutConfig = {
   eyebrow: "About Tech Tears Ltd.",
-  headline: "Built on Genuine Hardware,",
+  headline: "Genuine Hardware,",
   italicWord: "Backed in Accra.",
   intro:
-    "Tech Tears Ltd. is an authorized IT hardware supplier and enterprise technology partner in Ghana—delivering factory-sealed computing, printing, networking, security, and power infrastructure with direct human consultation.",
-  storyHeadline: "A Physical Showroom & Direct Technical Desk",
+    "Authorized IT hardware showroom in Accra supplying factory-sealed laptops, printers, networking, CCTV, and UPS power across Ghana.",
+  storyHeadline: "Walk-In Accra Showroom & Direct Sales Desk",
   storyParagraphs: [
-    "Buying enterprise laptops, high-duty office printers, or commercial CCTV systems should never feel like guessing behind an anonymous checkout screen. At Tech Tears Ltd., every unit is sourced through authorized brand channels, verified by serial number, and backed by official warranty support.",
-    "Whether you are walking into our Accra showroom to inspect display clarity firsthand or equipping a 50-seat corporate office nationwide, our team works directly with you over WhatsApp and in-store to match the right hardware to your budget and workload.",
+    "Every machine at Tech Tears Ltd. comes through authorized brand channels—factory-sealed, serial-verified, and backed by official manufacturer warranty.",
+    "Inspect units in person at our Osu, Accra showroom or message our sales desk directly on WhatsApp for corporate quotes and same-day dispatch.",
   ],
   metrics: [
     { value: "12+", label: "Authorized Global Brands" },
-    { value: "100%", label: "Factory-Sealed Genuine Stock" },
-    { value: "Same-Day", label: "Greater Accra Dispatch" },
-    { value: "VAT Ready", label: "Corporate & Institutional Invoicing" },
+    { value: "100%", label: "Factory-Sealed Stock" },
+    { value: "Same-Day", label: "Accra Showroom Dispatch" },
+    { value: "VAT Ready", label: "Corporate Pro-Forma" },
   ],
   showroomPhotos: [
     {
       id: "interior",
       slotLabel: "Showroom · 01",
       title: "Accra Showroom Interior",
-      caption:
-        "Walk-in consultation floor for hands-on hardware inspection and corporate briefings.",
+      caption: "Walk-in hardware display floor and consultation desk.",
       recommendedAspect: "16:10 Landscape",
       image: null,
     },
@@ -740,8 +803,7 @@ export const ABOUT_CONFIG: AboutConfig = {
       id: "shelves",
       slotLabel: "Showroom · 02",
       title: "Curated Hardware Shelves",
-      caption:
-        "Ready-to-dispatch laptops, multifunction printers, UPS units, and original consumables.",
+      caption: "In-stock laptops, printers, UPS units, and original toners.",
       recommendedAspect: "4:3 Landscape",
       image: null,
     },
@@ -749,8 +811,7 @@ export const ABOUT_CONFIG: AboutConfig = {
       id: "overhead-board",
       slotLabel: "Exterior · 03",
       title: "Showroom Fascia & Overhead Board",
-      caption:
-        "Our main storefront signage welcoming walk-in customers and corporate pickups in Accra.",
+      caption: "Main storefront signage on Oxford Street, Osu.",
       recommendedAspect: "4:3 Landscape",
       image: null,
     },
@@ -758,8 +819,7 @@ export const ABOUT_CONFIG: AboutConfig = {
       id: "standing-board",
       slotLabel: "Exterior · 04",
       title: "Street-Level Standing Signboard",
-      caption:
-        "Clear roadside visibility for effortless showroom discovery and courier collection.",
+      caption: "Roadside landmark for walk-in clients and couriers.",
       recommendedAspect: "4:3 Portrait / Square",
       image: null,
     },
@@ -768,28 +828,28 @@ export const ABOUT_CONFIG: AboutConfig = {
     name: "Managing Director — Tech Tears Ltd.",
     role: "Leadership & Operations · Accra, Ghana",
     quote:
-      "Every machine that leaves our showroom carries our reputation—genuine hardware, honest technical guidance, and dependable after-sales support.",
-    bio: "This leadership profile slot is ready for the Director's full name, portrait photograph, and personal message to Tech Tears Ltd. customers and corporate partners across Ghana.",
+      "Every machine that leaves our showroom carries our name—genuine stock, straight answers, and reliable warranty support.",
+    bio: "Ready for the Managing Director's full name, portrait photo, and leadership note.",
     image: null,
   },
 };
 
 export const TRUST_STANDARDS = [
   {
-    title: "Genuine Hardware",
-    caption: "Factory-sealed inventory backed by official manufacturer warranties.",
+    title: "Genuine Sealed",
+    caption: "100% authorized stock with official brand warranties.",
   },
   {
-    title: "Direct Consultation",
-    caption: "Instant WhatsApp sizing, live stock checks, and pro-forma invoices.",
+    title: "Instant WhatsApp",
+    caption: "Live stock checks and VAT Pro-Forma quotes in minutes.",
   },
   {
     title: "Accra & Nationwide",
-    caption: "Same-day Accra dispatch with tracked delivery across Ghana.",
+    caption: "Same-day Greater Accra delivery and tracked Ghana courier.",
   },
   {
-    title: "Corporate Procurement",
-    caption: "Dedicated account pricing for offices, schools, and institutions.",
+    title: "Corporate Supply",
+    caption: "Volume pricing for offices, banks, schools, and NGOs.",
   },
 ] as const;
 

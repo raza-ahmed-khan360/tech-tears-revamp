@@ -131,28 +131,30 @@ export function Navbar() {
       {/* Clean Top Utility Strip */}
       <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--ink-slate)]">
         <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between px-6 text-xs lg:px-12">
-          <p className="truncate tracking-[0.04em]">{SITE_CONFIG.tagline}</p>
+          <p className="truncate font-medium tracking-[0.03em]">
+            {SITE_CONFIG.tagline}
+          </p>
           <div className="hidden items-center gap-6 sm:flex">
             <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)]">
-              <MapPin className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+              <MapPin className="h-3.5 w-3.5 text-[var(--accent-red)]" />
               {SITE_CONFIG.location}
             </span>
             <a
               href={SITE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--ink-navy)] tabular-nums"
+              className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-[var(--ink-navy)] tabular-nums"
             >
-              <Phone className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+              <Phone className="h-3.5 w-3.5 text-[var(--accent-red)]" />
               {SITE_CONFIG.phoneDisplay}
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Editorial Header */}
+      {/* Main Sticky Header */}
       <header
         className={`sticky top-0 z-50 border-b transition-all duration-300 ${
           scrolled
-            ? "border-[var(--border-hairline)] bg-white/95 shadow-[0_6px_28px_-18px_rgba(8,21,41,0.16)] backdrop-blur-md"
+            ? "border-[var(--border-hairline)] bg-white/95 shadow-[0_6px_28px_-18px_rgba(10,11,13,0.16)] backdrop-blur-md"
             : "border-[var(--border-hairline)]/80 bg-white/98"
         }`}
       >
@@ -160,7 +162,7 @@ export function Navbar() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-red)]"
             aria-label="Tech Tears Ltd. Home"
           >
             <BrandLogo variant="light" className="h-11 w-auto sm:h-12" />
@@ -174,10 +176,10 @@ export function Navbar() {
             <Link
               href="/"
               data-active={isHomeActive}
-              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+              className={`nav-underline text-[15px] tracking-[-0.005em] transition-colors ${
                 isHomeActive
-                  ? "font-medium text-[var(--ink-navy)]"
-                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+                  ? "font-bold text-[var(--ink-navy)]"
+                  : "font-medium text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
               }`}
             >
               Home
@@ -194,10 +196,10 @@ export function Navbar() {
                 href="/shop"
                 onClick={() => setProductsMenuOpen(false)}
                 data-active={isProductsActive || productsMenuOpen}
-                className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+                className={`nav-underline text-[15px] tracking-[-0.005em] transition-colors ${
                   isProductsActive || productsMenuOpen
-                    ? "font-medium text-[var(--ink-navy)]"
-                    : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+                    ? "font-bold text-[var(--ink-navy)]"
+                    : "font-medium text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
                 }`}
               >
                 Products
@@ -208,11 +210,13 @@ export function Navbar() {
                 aria-expanded={productsMenuOpen}
                 aria-haspopup="menu"
                 aria-label="Toggle product categories menu"
-                className="inline-flex h-6 w-5 items-center justify-center rounded-sm text-[var(--ink-slate)] transition-colors hover:text-[var(--ink-navy)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+                className="inline-flex h-6 w-5 items-center justify-center rounded-sm text-[var(--ink-slate)] transition-colors hover:text-[var(--ink-navy)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-red)]"
               >
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    productsMenuOpen ? "rotate-180 text-[var(--accent-cobalt)]" : ""
+                    productsMenuOpen
+                      ? "rotate-180 text-[var(--accent-red)]"
+                      : ""
                   }`}
                 />
               </button>
@@ -224,17 +228,17 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-1/2 top-full z-50 mt-4 w-[540px] -translate-x-1/2 border border-[var(--border-hairline)] bg-white shadow-[0_24px_60px_-24px_rgba(8,21,41,0.28)]"
+                    className="absolute left-1/2 top-full z-50 mt-4 w-[540px] -translate-x-1/2 border border-[var(--border-hairline)] bg-white shadow-[0_24px_60px_-24px_rgba(10,11,13,0.28)]"
                     role="menu"
                   >
-                    <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 px-5 py-3">
-                      <span className="text-[11px] tracking-[0.18em] text-[var(--ink-muted)] uppercase">
+                    <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/75 px-5 py-3">
+                      <span className="text-[11px] font-bold tracking-[0.18em] text-[var(--ink-muted)] uppercase">
                         Hardware Departments
                       </span>
                       <Link
                         href="/shop"
                         onClick={() => setProductsMenuOpen(false)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-cobalt)] transition-colors hover:text-[var(--ink-navy)]"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent-red)] transition-colors hover:text-[var(--ink-navy)]"
                       >
                         <span>All Products ({PRODUCTS.length})</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -250,13 +254,13 @@ export function Navbar() {
                             href={`/shop?category=${cat.id}`}
                             onClick={() => setProductsMenuOpen(false)}
                             role="menuitem"
-                            className="group flex items-center gap-3.5 border border-transparent px-3.5 py-3 transition-all hover:border-[var(--border-hairline)] hover:bg-[var(--bg-ice)]/75"
+                            className="group flex items-center gap-3.5 border border-transparent px-3.5 py-3 transition-all hover:border-[var(--border-hairline)] hover:bg-[var(--bg-ice)]/80"
                           >
-                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--ink-navy)] transition-colors group-hover:border-[var(--accent-cobalt)] group-hover:bg-[var(--ink-navy)] group-hover:text-white">
-                              <Icon className="h-4 w-4 stroke-[1.6]" />
+                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--ink-navy)] transition-colors group-hover:border-[var(--accent-red)] group-hover:bg-[var(--accent-red)] group-hover:text-white">
+                              <Icon className="h-4 w-4 stroke-[1.75]" />
                             </span>
                             <div className="min-w-0">
-                              <p className="truncate font-display text-[15px] font-medium text-[var(--ink-navy)] transition-colors group-hover:text-[var(--accent-cobalt)]">
+                              <p className="truncate font-display text-[15px] font-bold text-[var(--ink-navy)] transition-colors group-hover:text-[var(--accent-red)]">
                                 {cat.shortLabel}
                               </p>
                               <p className="truncate text-xs text-[var(--ink-muted)]">
@@ -270,16 +274,16 @@ export function Navbar() {
 
                     <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-3 text-xs">
                       <span className="text-[var(--ink-muted)]">
-                        Need a custom corporate SKU?
+                        Custom corporate SKU?
                       </span>
                       <a
                         href={buildGeneralWhatsAppUrl("Custom Hardware Sourcing")}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setProductsMenuOpen(false)}
-                        className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-cobalt)]"
+                        className="inline-flex items-center gap-1.5 font-bold text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-red)]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[var(--accent-red)]" />
                         <span>Ask Sales Desk</span>
                       </a>
                     </div>
@@ -291,10 +295,10 @@ export function Navbar() {
             <Link
               href="/solutions"
               data-active={isSolutionsActive}
-              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+              className={`nav-underline text-[15px] tracking-[-0.005em] transition-colors ${
                 isSolutionsActive
-                  ? "font-medium text-[var(--ink-navy)]"
-                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+                  ? "font-bold text-[var(--ink-navy)]"
+                  : "font-medium text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
               }`}
             >
               Solutions
@@ -303,10 +307,10 @@ export function Navbar() {
             <Link
               href="/about"
               data-active={isAboutActive}
-              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+              className={`nav-underline text-[15px] tracking-[-0.005em] transition-colors ${
                 isAboutActive
-                  ? "font-medium text-[var(--ink-navy)]"
-                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+                  ? "font-bold text-[var(--ink-navy)]"
+                  : "font-medium text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
               }`}
             >
               About Us
@@ -315,10 +319,10 @@ export function Navbar() {
             <Link
               href="/contact"
               data-active={isContactActive}
-              className={`nav-underline text-[15px] tracking-[0.01em] transition-colors ${
+              className={`nav-underline text-[15px] tracking-[-0.005em] transition-colors ${
                 isContactActive
-                  ? "font-medium text-[var(--ink-navy)]"
-                  : "text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
+                  ? "font-bold text-[var(--ink-navy)]"
+                  : "font-medium text-[var(--ink-slate)] hover:text-[var(--ink-navy)]"
               }`}
             >
               Contact
@@ -330,12 +334,12 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-ice)]/70 px-3.5 text-sm text-[var(--ink-slate)] transition-all hover:border-[var(--ink-navy)]/30 hover:bg-[var(--bg-ice)] hover:text-[var(--ink-navy)]"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-ice)]/80 px-3.5 text-sm font-medium text-[var(--ink-slate)] transition-all hover:border-[var(--ink-navy)]/35 hover:bg-[var(--bg-ice)] hover:text-[var(--ink-navy)]"
               aria-label="Search hardware catalog"
             >
               <Search className="h-4 w-4" />
               <span className="hidden lg:inline">Search</span>
-              <kbd className="hidden rounded border border-[var(--border-hairline)] bg-white px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)] lg:inline">
+              <kbd className="hidden rounded border border-[var(--border-hairline)] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)] lg:inline">
                 ⌘K
               </kbd>
             </button>
@@ -344,7 +348,7 @@ export function Navbar() {
               href={buildGeneralWhatsAppUrl("Hardware & Pricing Inquiry")}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-10 items-center gap-2 rounded-full bg-[var(--ink-navy)] px-5 text-sm text-white transition-all duration-300 hover:bg-[var(--accent-cobalt)] sm:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-full bg-[var(--accent-red)] px-5 text-sm font-bold text-white transition-all duration-300 hover:bg-[var(--accent-red-hover)] sm:inline-flex"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp</span>
@@ -380,7 +384,7 @@ export function Navbar() {
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg font-bold text-[var(--ink-navy)]"
                 >
                   Home
                 </Link>
@@ -390,7 +394,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => setMobileProductsOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between py-1 font-display text-lg text-[var(--ink-navy)]"
+                    className="flex w-full items-center justify-between py-1 font-display text-lg font-bold text-[var(--ink-navy)]"
                     aria-expanded={mobileProductsOpen}
                   >
                     <span>Products</span>
@@ -406,7 +410,7 @@ export function Navbar() {
                       <Link
                         href="/shop"
                         onClick={() => setMobileOpen(false)}
-                        className="col-span-2 border border-[var(--border-hairline)] bg-[var(--bg-ice)] px-3 py-2 text-xs font-medium tracking-[0.06em] text-[var(--ink-navy)] uppercase"
+                        className="col-span-2 border border-[var(--border-hairline)] bg-[var(--bg-ice)] px-3 py-2 text-xs font-bold tracking-[0.06em] text-[var(--accent-red)] uppercase"
                       >
                         View All Products →
                       </Link>
@@ -415,7 +419,7 @@ export function Navbar() {
                           key={cat.id}
                           href={`/shop?category=${cat.id}`}
                           onClick={() => setMobileOpen(false)}
-                          className="border border-[var(--border-hairline)]/80 bg-white px-3 py-2 text-xs text-[var(--ink-slate)]"
+                          className="border border-[var(--border-hairline)]/80 bg-white px-3 py-2 text-xs font-medium text-[var(--ink-slate)]"
                         >
                           {cat.shortLabel}
                         </Link>
@@ -427,7 +431,7 @@ export function Navbar() {
                 <Link
                   href="/solutions"
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg font-bold text-[var(--ink-navy)]"
                 >
                   Solutions
                 </Link>
@@ -435,7 +439,7 @@ export function Navbar() {
                 <Link
                   href="/about"
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg font-bold text-[var(--ink-navy)]"
                 >
                   About Us
                 </Link>
@@ -443,7 +447,7 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg text-[var(--ink-navy)]"
+                  className="border-b border-[var(--border-hairline)]/60 py-3 font-display text-lg font-bold text-[var(--ink-navy)]"
                 >
                   Contact
                 </Link>
@@ -453,7 +457,7 @@ export function Navbar() {
                     href={buildGeneralWhatsAppUrl("Hardware Inquiry")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--ink-navy)] px-5 py-3 text-sm text-white"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-red)] px-5 py-3 text-sm font-bold text-white"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Inquire on WhatsApp</span>
@@ -473,7 +477,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[80] flex items-start justify-center bg-[#040B16]/55 px-4 pt-20 backdrop-blur-sm sm:pt-28"
+            className="fixed inset-0 z-[80] flex items-start justify-center bg-[#0A0B0D]/65 px-4 pt-20 backdrop-blur-sm sm:pt-28"
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
@@ -505,13 +509,13 @@ export function Navbar() {
               </div>
 
               {/* Quick Categories */}
-              <div className="flex flex-wrap gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/60 px-5 py-3">
+              <div className="flex flex-wrap gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 px-5 py-3">
                 {CATEGORIES.map((cat) => (
                   <Link
                     key={cat.id}
                     href={`/shop?category=${cat.id}`}
                     onClick={() => setSearchOpen(false)}
-                    className="rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1 text-xs text-[var(--ink-slate)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+                    className="rounded-full border border-[var(--border-hairline)] bg-white px-3 py-1 text-xs font-medium text-[var(--ink-slate)] transition-colors hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"
                   >
                     {cat.shortLabel}
                   </Link>
@@ -522,7 +526,7 @@ export function Navbar() {
               <div className="max-h-[380px] divide-y divide-[var(--border-hairline)]/70 overflow-y-auto">
                 {searchResults.length === 0 ? (
                   <div className="px-6 py-12 text-center">
-                    <p className="font-display text-lg text-[var(--ink-navy)]">
+                    <p className="font-display text-lg font-bold text-[var(--ink-navy)]">
                       No matching hardware found
                     </p>
                     <p className="mt-1 text-sm text-[var(--ink-muted)]">
@@ -534,7 +538,7 @@ export function Navbar() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--ink-navy)] px-5 py-2.5 text-sm text-white hover:bg-[var(--accent-cobalt)]"
+                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--accent-red)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--accent-red-hover)]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Request on WhatsApp
@@ -550,7 +554,7 @@ export function Navbar() {
                         onClick={() => setSearchOpen(false)}
                         className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[var(--bg-ice)]"
                       >
-                        <div className="flex items-center gap-4 min-w-0">
+                        <div className="flex min-w-0 items-center gap-4">
                           <div className="relative h-12 w-16 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-ice)]">
                             <Image
                               src={product.image}
@@ -561,7 +565,7 @@ export function Navbar() {
                             />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-display text-base text-[var(--ink-navy)]">
+                            <p className="truncate font-display text-base font-bold text-[var(--ink-navy)]">
                               {product.name}
                             </p>
                             <p className="flex items-center gap-2 truncate text-xs text-[var(--ink-muted)]">
@@ -571,10 +575,10 @@ export function Navbar() {
                               <span
                                 className={`inline-block h-1.5 w-1.5 rounded-full ${
                                   stock.status === "in-stock"
-                                    ? "bg-[var(--accent-cobalt)]"
+                                    ? "bg-emerald-600"
                                     : stock.status === "low-stock"
                                       ? "bg-amber-500"
-                                      : "bg-slate-400"
+                                      : "bg-zinc-400"
                                 }`}
                               />
                               <span>{stock.label}</span>
@@ -582,7 +586,7 @@ export function Navbar() {
                           </div>
                         </div>
                         <div className="flex shrink-0 items-center gap-3">
-                          <span className="text-sm font-medium text-[var(--ink-navy)] tabular-nums">
+                          <span className="font-display text-sm font-extrabold text-[var(--accent-red)] tabular-nums">
                             {formatPrice(product.price)}
                           </span>
                           <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)]" />

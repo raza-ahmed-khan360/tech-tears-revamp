@@ -34,10 +34,10 @@ export function FeaturedSection() {
         <Reveal>
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+              <p className="text-xs font-extrabold tracking-[0.16em] text-[var(--accent-red)] uppercase">
                 Curated Inventory
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.015em] text-[var(--ink-navy)] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                 Selected Hardware
               </h2>
             </div>
@@ -57,9 +57,9 @@ export function FeaturedSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative px-4 py-2 text-sm transition-colors ${
+                    className={`relative px-4 py-2 text-xs font-bold tracking-[0.06em] uppercase transition-colors ${
                       isActive
-                        ? "font-medium text-[var(--ink-navy)]"
+                        ? "text-[var(--ink-navy)]"
                         : "text-[var(--ink-muted)] hover:text-[var(--ink-navy)]"
                     }`}
                   >
@@ -68,7 +68,7 @@ export function FeaturedSection() {
                       <motion.span
                         layoutId="featured-tab-underline"
                         transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                        className="absolute inset-x-3 -bottom-[5px] h-[2px] bg-[var(--accent-cobalt)]"
+                        className="absolute inset-x-3 -bottom-[5px] h-[2.5px] bg-[var(--accent-red)]"
                       />
                     )}
                   </button>
@@ -84,7 +84,7 @@ export function FeaturedSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-          className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {visibleProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
@@ -92,12 +92,12 @@ export function FeaturedSection() {
         </motion.div>
 
         <Reveal delay={0.1}>
-          <div className="mt-14 flex justify-center">
+          <div className="mt-12 flex justify-center">
             <Link
               href={activeTab === "all" ? "/shop" : `/shop?category=${activeTab}`}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[var(--ink-navy)] bg-white px-8 py-3.5 text-sm tracking-[0.04em] text-[var(--ink-navy)] transition-all duration-300 hover:bg-[var(--ink-navy)] hover:text-white"
+              className="group inline-flex items-center gap-2.5 border-2 border-[var(--ink-navy)] bg-white px-8 py-3.5 text-sm font-extrabold tracking-[0.04em] text-[var(--ink-navy)] uppercase transition-all duration-300 hover:border-[var(--accent-red)] hover:bg-[var(--accent-red)] hover:text-white"
             >
-              <span>Explore Full Shop</span>
+              <span>Explore All Products</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>

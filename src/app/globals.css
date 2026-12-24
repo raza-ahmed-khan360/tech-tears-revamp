@@ -1,37 +1,46 @@
 @import "tailwindcss";
 
 :root {
+  /* High-Contrast Tech Tears Showroom Palette: White, Grey, Signal Red & Black */
   --bg-canvas: #ffffff;
-  --bg-ice: #f4f7fb;
-  --bg-frost: #e7eef6;
-  --bg-midnight: #061224;
-  --bg-midnight-card: #0c1d36;
-  --bg-abyss: #040b16;
+  --bg-ice: #f3f4f6;
+  --bg-frost: #e5e7eb;
+  --bg-midnight: #111315;
+  --bg-midnight-card: #191c20;
+  --bg-abyss: #0a0b0d;
 
-  --ink-navy: #081529;
-  --ink-slate: #2c435e;
-  --ink-muted: #5b7491;
-  --ink-on-dark: #f2f6fb;
-  --ink-on-dark-muted: #93abc7;
+  --ink-navy: #111315;
+  --ink-slate: #3f4652;
+  --ink-muted: #6b7280;
+  --ink-on-dark: #f9fafb;
+  --ink-on-dark-muted: #9ca3af;
 
-  --accent-cobalt: #1b4fd8;
-  --accent-cobalt-hover: #153fb0;
-  --accent-glacier: #38bdf8;
+  /* Primary Brand Red (replaces all previous blue accents) */
+  --accent-red: #e11d2e;
+  --accent-red-hover: #be1222;
+  --accent-red-bright: #ff3347;
+  --accent-red-soft: #fef2f2;
+  --accent-red-border: #fecaca;
+
+  /* Mapped legacy tokens -> Red/Charcoal so zero blue appears anywhere */
+  --accent-cobalt: #e11d2e;
+  --accent-cobalt-hover: #be1222;
+  --accent-glacier: #ff3347;
   --accent-brand-red: #e11d2e;
 
-  --border-hairline: #d8e3ef;
-  --border-dark: #1a2f4d;
+  --border-hairline: #d1d5db;
+  --border-dark: #272b31;
 
-  --font-playfair: "Playfair Display Variable";
-  --font-source-serif: "Source Serif 4 Variable";
+  --font-jakarta: "Plus Jakarta Sans Variable";
+  --font-inter: "Inter Variable";
 }
 
 @theme inline {
   --color-background: var(--bg-canvas);
   --color-foreground: var(--ink-navy);
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -43,55 +52,28 @@ html {
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-navy);
-  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1, "cv02" 1, "cv03" 1, "cv04" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-style: normal;
 }
 
 .font-editorial {
-  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-style: normal;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural marquee */
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Editorial link underline hover */
+/* Editorial link underline hover (Signal Red) */
 .nav-underline {
   position: relative;
 }
@@ -102,11 +84,11 @@ body {
   left: 0;
   bottom: -4px;
   width: 100%;
-  height: 1px;
-  background-color: var(--accent-cobalt);
+  height: 2px;
+  background-color: var(--accent-red);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-underline:hover::after,
@@ -115,8 +97,17 @@ body {
   transform-origin: left;
 }
 
-/* Clean custom selection */
+/* Hide native scrollbar for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean high-contrast Red/White text selection */
 ::selection {
-  background-color: #dbeafe;
-  color: #081529;
+  background-color: #fee2e2;
+  color: #111315;
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SeasonalBanner } from "@/components/SeasonalBanner";
 import { Navbar } from "@/components/Navbar";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
 import { Footer } from "@/components/Footer";
@@ -46,6 +47,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <>
+      <SeasonalBanner />
       <Navbar />
       <ProductDetailClient product={product} related={related} />
       <Footer />

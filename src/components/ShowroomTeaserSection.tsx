@@ -8,41 +8,41 @@ import { Reveal } from "./MotionPrimitives";
 
 export function ShowroomTeaserSection() {
   return (
-    <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/60 py-20 lg:py-24">
+    <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)] py-18 lg:py-22">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <Reveal>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
-                Our Accra Showroom
+              <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
+                Accra Showroom
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.015em] text-[var(--ink-navy)] sm:text-4xl">
+              <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                 Real Stock, Real Showroom,{" "}
-                <span className="italic text-[var(--accent-cobalt)]">
-                  Direct Accountability.
+                <span className="text-[var(--accent-red)]">
+                  Direct Support.
                 </span>
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[var(--ink-slate)]">
+              <p className="mt-3.5 text-sm leading-relaxed text-[var(--ink-slate)] sm:text-base">
                 {ABOUT_CONFIG.intro}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-[var(--ink-muted)]">
+              <div className="mt-5 flex flex-wrap items-center gap-5 text-xs font-semibold text-[var(--ink-slate)]">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-red)]" />
                   {SITE_CONFIG.address}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
-                  Authorized Brand Warranties
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-red)]" />
+                  Official Brand Warranties
                 </span>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-7">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-[var(--ink-navy)] bg-white px-7 py-3 text-sm tracking-[0.03em] text-[var(--ink-navy)] transition-all duration-300 hover:bg-[var(--ink-navy)] hover:text-white"
+                  className="group inline-flex items-center gap-2.5 border-2 border-[var(--ink-navy)] bg-white px-6 py-3 text-xs font-extrabold tracking-[0.06em] text-[var(--ink-navy)] uppercase transition-all duration-300 hover:border-[var(--accent-red)] hover:bg-[var(--accent-red)] hover:text-white"
                 >
-                  <span>About Tech Tears Ltd.</span>
+                  <span>Inside Tech Tears</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -52,12 +52,12 @@ export function ShowroomTeaserSection() {
               {ABOUT_CONFIG.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="bg-white p-7 transition-colors duration-300 hover:bg-[var(--bg-ice)]/50 sm:p-8"
+                  className="bg-white p-6 transition-colors duration-300 hover:bg-[#FEF2F2]/60 sm:p-8"
                 >
-                  <p className="font-display text-3xl font-medium text-[var(--ink-navy)] sm:text-4xl tabular-nums">
+                  <p className="font-display text-3xl font-extrabold text-[var(--accent-red)] sm:text-4xl tabular-nums">
                     {metric.value}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed tracking-[0.04em] text-[var(--ink-slate)]">
+                  <p className="mt-1.5 text-xs font-bold tracking-[0.04em] text-[var(--ink-navy)]">
                     {metric.label}
                   </p>
                 </div>

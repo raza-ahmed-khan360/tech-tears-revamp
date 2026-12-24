@@ -16,15 +16,14 @@ export function Footer() {
               <BrandLogo variant="dark" className="h-12 w-auto" />
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
-              Authorized supplier of enterprise computing, printing, networking,
-              surveillance, and power hardware across Ghana.
+              Authorized IT hardware supplier across Ghana.
             </p>
             <div className="mt-7">
               <a
                 href={buildGeneralWhatsAppUrl("General Sales Inquiry")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs tracking-[0.06em] text-white uppercase transition-colors hover:border-[var(--accent-glacier)] hover:text-[var(--accent-glacier)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-red)] px-5 py-2.5 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--accent-red-hover)]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>WhatsApp Sales Desk</span>
@@ -34,7 +33,7 @@ export function Footer() {
 
           {/* Col 2: Products */}
           <div className="lg:col-span-2">
-            <h4 className="font-display text-sm tracking-[0.12em] text-white uppercase">
+            <h4 className="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">
               Products
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--ink-on-dark-muted)]">
@@ -61,7 +60,7 @@ export function Footer() {
 
           {/* Col 3: Company & Solutions */}
           <div className="lg:col-span-3">
-            <h4 className="font-display text-sm tracking-[0.12em] text-white uppercase">
+            <h4 className="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">
               Company & Solutions
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--ink-on-dark-muted)]">
@@ -96,7 +95,7 @@ export function Footer() {
 
           {/* Col 4: Contact & Hours */}
           <div className="lg:col-span-3">
-            <h4 className="font-display text-sm tracking-[0.12em] text-white uppercase">
+            <h4 className="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">
               Contact & Hours
             </h4>
             <ul className="mt-5 space-y-3.5 text-sm text-[var(--ink-on-dark-muted)]">

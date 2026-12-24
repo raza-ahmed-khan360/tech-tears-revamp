@@ -11,8 +11,8 @@ interface BrandLogoProps {
  * - Dark variant: Pure Glacial White lettering + Signal Red circuit E & bar (no grey box).
  */
 export function BrandLogo({ variant = "light", className = "h-10 w-auto" }: BrandLogoProps) {
-  const inkColor = variant === "dark" ? "#FFFFFF" : "#081529";
-  const accentRed = variant === "dark" ? "#F42537" : "#E11D2E";
+  const inkColor = variant === "dark" ? "#FFFFFF" : "#111315";
+  const accentRed = variant === "dark" ? "#FF2E40" : "#E11D2E";
 
   return (
     <svg

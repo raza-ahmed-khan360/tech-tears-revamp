@@ -125,49 +125,49 @@ export function CategoryStrip() {
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
-                  {/* Architectural Midnight Navy Editorial Vignette */}
+                  {/* High-Contrast Pitch Charcoal Vignette */}
                   <div
                     className={`absolute inset-0 transition-opacity duration-500 ${
                       layout.featured
-                        ? "bg-gradient-to-t from-[#040B16]/94 via-[#040B16]/48 to-[#040B16]/10 group-hover:via-[#040B16]/55"
-                        : "bg-gradient-to-t from-[#040B16]/90 via-[#040B16]/32 to-transparent group-hover:via-[#040B16]/42"
+                        ? "bg-gradient-to-t from-[#0A0B0D]/94 via-[#0A0B0D]/46 to-[#0A0B0D]/10 group-hover:via-[#0A0B0D]/55"
+                        : "bg-gradient-to-t from-[#0A0B0D]/90 via-[#0A0B0D]/32 to-transparent group-hover:via-[#0A0B0D]/42"
                     }`}
                   />
 
-                  {/* Top Row: Frosted Index + Icon Badge */}
+                  {/* Top Row: Index + Icon Badge */}
                   <div className="relative z-10 flex items-center justify-between p-5 sm:p-6">
-                    <span className="inline-flex items-center gap-2 border border-white/25 bg-[#040B16]/45 px-2.5 py-1 text-[11px] tracking-[0.14em] text-white/95 uppercase backdrop-blur-md tabular-nums">
-                      <Icon className="h-3.5 w-3.5 text-[var(--accent-glacier)] stroke-[1.7]" />
+                    <span className="inline-flex items-center gap-2 border border-white/20 bg-[#0A0B0D]/60 px-2.5 py-1 text-[11px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md tabular-nums">
+                      <Icon className="h-3.5 w-3.5 text-[#FF3347] stroke-[1.9]" />
                       <span>{num}</span>
                     </span>
 
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#040B16]/40 text-white backdrop-blur-md transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[var(--ink-navy)]">
+                    <span className="inline-flex h-9 w-9 items-center justify-center border border-white/25 bg-[#0A0B0D]/55 text-white backdrop-blur-md transition-all duration-300 group-hover:border-[var(--accent-red)] group-hover:bg-[var(--accent-red)] group-hover:text-white">
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
 
-                  {/* Bottom Editorial Title & Metadata */}
+                  {/* Bottom Bold Straight Title & Metadata */}
                   <div className="relative z-10 p-5 sm:p-6">
                     {layout.featured && (
-                      <span className="mb-2.5 inline-block border border-white/15 bg-[#040B16]/55 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-[#7DD3FC] uppercase backdrop-blur-sm">
+                      <span className="mb-2.5 inline-block bg-[var(--accent-red)] px-2.5 py-0.5 text-[10px] font-extrabold tracking-[0.14em] text-white uppercase">
                         Flagship Department
                       </span>
                     )}
                     <h3
-                      className={`font-display font-medium leading-tight text-white transition-colors group-hover:text-[var(--accent-glacier)] ${
+                      className={`font-display font-extrabold leading-tight text-white transition-colors group-hover:text-[#FF4D5E] ${
                         layout.featured
-                          ? "text-3xl sm:text-4xl"
+                          ? "text-2xl sm:text-4xl"
                           : "text-xl sm:text-2xl"
                       }`}
                     >
                       {layout.featured ? category.label : category.shortLabel}
                     </h3>
                     <div className="mt-1.5 flex items-center justify-between gap-3">
-                      <p className="text-xs tracking-[0.04em] text-[#C7D7EA] sm:text-sm">
+                      <p className="text-xs font-medium text-neutral-300 sm:text-sm">
                         {category.countLabel}
                       </p>
                       {layout.featured && (
-                        <span className="hidden items-center gap-1.5 text-xs tracking-[0.1em] text-white uppercase sm:inline-flex">
+                        <span className="hidden items-center gap-1.5 text-xs font-bold tracking-[0.1em] text-white uppercase sm:inline-flex">
                           <span>Explore</span>
                           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                         </span>

@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { SeasonalBanner } from "@/components/SeasonalBanner";
 import { Navbar } from "@/components/Navbar";
 import { ShopCatalogClient } from "@/components/ShopCatalogClient";
 import { Footer } from "@/components/Footer";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <>
+      <SeasonalBanner />
       <Navbar />
       <Suspense
         fallback={

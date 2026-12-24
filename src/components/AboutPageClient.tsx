@@ -29,11 +29,11 @@ export function AboutPageClient() {
 
   return (
     <main className="min-h-screen bg-[var(--bg-canvas)]">
-      {/* Editorial Header Banner */}
-      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/70 py-14 lg:py-22">
+      {/* Header Banner */}
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-ice)]/80 py-14 lg:py-20">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <nav
-            className="flex items-center gap-2 text-xs tracking-[0.12em] text-[var(--ink-muted)] uppercase"
+            className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
             aria-label="Breadcrumb"
           >
             <Link
@@ -43,18 +43,18 @@ export function AboutPageClient() {
               Home
             </Link>
             <span>/</span>
-            <span className="text-[var(--ink-navy)]">About Us</span>
+            <span className="text-[var(--accent-red)]">About Us</span>
           </nav>
 
-          <div className="mt-7 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                 {ABOUT_CONFIG.eyebrow}
               </p>
-              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
+              <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
                 {ABOUT_CONFIG.headline}
                 <br />
-                <span className="italic text-[var(--accent-cobalt)]">
+                <span className="text-[var(--accent-red)]">
                   {ABOUT_CONFIG.italicWord}
                 </span>
               </h1>
@@ -68,13 +68,13 @@ export function AboutPageClient() {
           </div>
 
           {/* 4-Column Architectural Metrics Strip */}
-          <div className="mt-14 grid grid-cols-2 gap-px border border-[var(--border-hairline)] bg-[var(--border-hairline)] lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 gap-px border border-[var(--border-hairline)] bg-[var(--border-hairline)] lg:grid-cols-4">
             {ABOUT_CONFIG.metrics.map((metric) => (
               <div key={metric.label} className="bg-white p-6 sm:p-7">
-                <p className="font-display text-2xl font-medium text-[var(--ink-navy)] sm:text-3xl tabular-nums">
+                <p className="font-display text-2xl font-extrabold text-[var(--accent-red)] sm:text-3xl tabular-nums">
                   {metric.value}
                 </p>
-                <p className="mt-1.5 text-xs tracking-[0.06em] text-[var(--ink-muted)]">
+                <p className="mt-1.5 text-xs font-semibold tracking-[0.06em] text-[var(--ink-muted)] uppercase">
                   {metric.label}
                 </p>
               </div>
@@ -84,20 +84,20 @@ export function AboutPageClient() {
       </section>
 
       {/* Story & Showroom Photography Grid */}
-      <section className="py-20 lg:py-28">
+      <section className="py-18 lg:py-24">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+                <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                   Who We Are
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-[var(--ink-navy)] sm:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                   {ABOUT_CONFIG.storyHeadline}
                 </h2>
               </div>
 
-              <div className="space-y-5 text-base leading-relaxed text-[var(--ink-slate)] lg:col-span-7">
+              <div className="space-y-4 text-base leading-relaxed text-[var(--ink-slate)] lg:col-span-7">
                 {ABOUT_CONFIG.storyParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -106,18 +106,18 @@ export function AboutPageClient() {
           </Reveal>
 
           {/* 4-Slot Showroom Gallery (Interior, Shelves, Overhead Board, Standing Board) */}
-          <div className="mt-20">
+          <div className="mt-18">
             <Reveal>
               <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-6 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+                  <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                     Inside Tech Tears
                   </p>
-                  <h2 className="mt-2 font-display text-3xl font-medium text-[var(--ink-navy)]">
+                  <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
                     Our Accra Showroom & Presence
                   </h2>
                 </div>
-                <p className="text-xs tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+                <p className="text-xs font-semibold tracking-[0.08em] text-[var(--ink-muted)] uppercase">
                   {SITE_CONFIG.address}
                 </p>
               </div>
@@ -142,35 +142,35 @@ export function AboutPageClient() {
                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         ) : (
-                          <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F4F7FB] via-[#EAF1F8] to-[#E0EAF5] p-8 text-center">
+                          <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F9FAFB] via-[#F3F4F6] to-[#E5E7EB] p-8 text-center">
                             {/* Architectural framing brackets */}
-                            <span className="pointer-events-none absolute left-5 top-5 h-4 w-4 border-l border-t border-[var(--ink-navy)]/25" />
-                            <span className="pointer-events-none absolute right-5 top-5 h-4 w-4 border-r border-t border-[var(--ink-navy)]/25" />
-                            <span className="pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b border-l border-[var(--ink-navy)]/25" />
-                            <span className="pointer-events-none absolute bottom-5 right-5 h-4 w-4 border-b border-r border-[var(--ink-navy)]/25" />
+                            <span className="pointer-events-none absolute left-5 top-5 h-4 w-4 border-l-2 border-t-2 border-[var(--accent-red)]/45" />
+                            <span className="pointer-events-none absolute right-5 top-5 h-4 w-4 border-r-2 border-t-2 border-[var(--ink-navy)]/20" />
+                            <span className="pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b-2 border-l-2 border-[var(--ink-navy)]/20" />
+                            <span className="pointer-events-none absolute bottom-5 right-5 h-4 w-4 border-b-2 border-r-2 border-[var(--accent-red)]/45" />
 
-                            <div className="inline-flex h-12 w-12 items-center justify-center border border-[var(--border-hairline)] bg-white/90 text-[var(--accent-cobalt)] shadow-sm">
-                              <Camera className="h-5 w-5 stroke-[1.6]" />
+                            <div className="inline-flex h-12 w-12 items-center justify-center border border-[var(--border-hairline)] bg-white text-[var(--accent-red)] shadow-sm">
+                              <Camera className="h-5 w-5 stroke-[1.75]" />
                             </div>
-                            <p className="mt-4 font-display text-lg font-medium text-[var(--ink-navy)]">
+                            <p className="mt-4 font-display text-lg font-bold text-[var(--ink-navy)]">
                               {slot.title}
                             </p>
-                            <p className="mt-1 text-xs tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                            <p className="mt-1 text-xs font-semibold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
                               Showroom Photography Slot · {slot.recommendedAspect}
                             </p>
                           </div>
                         )}
 
-                        <span className="absolute left-4 top-4 border border-[var(--border-hairline)] bg-white/95 px-2.5 py-1 text-[10px] tracking-[0.14em] text-[var(--ink-navy)] uppercase backdrop-blur-sm">
+                        <span className="absolute left-4 top-4 border border-[var(--border-hairline)] bg-white/95 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-[var(--ink-navy)] uppercase backdrop-blur-sm">
                           {slot.slotLabel}
                         </span>
                       </div>
 
                       <div className="p-6">
-                        <h3 className="font-display text-xl font-medium text-[var(--ink-navy)]">
+                        <h3 className="font-display text-xl font-bold text-[var(--ink-navy)]">
                           {slot.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-slate)]">
                           {slot.caption}
                         </p>
                       </div>
@@ -183,14 +183,14 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      {/* Director / Leadership Spotlight (Midnight Navy Editorial Band) */}
-      <section className="bg-[var(--bg-midnight)] py-20 text-[var(--ink-on-dark)] lg:py-28">
+      {/* Director / Leadership Spotlight (Pitch Charcoal Band) */}
+      <section className="bg-[var(--bg-midnight)] py-20 text-[var(--ink-on-dark)] lg:py-24">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <Reveal>
-            <div className="grid grid-cols-1 items-center gap-12 border border-[var(--border-dark)] bg-[var(--bg-midnight-card)]/65 p-8 sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
+            <div className="grid grid-cols-1 items-center gap-12 border border-[var(--border-dark)] bg-[var(--bg-midnight-card)]/75 p-8 sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
               {/* Director Portrait Frame */}
               <div className="lg:col-span-5">
-                <div className="relative aspect-[4/4.6] w-full overflow-hidden border border-[var(--border-dark)] bg-[var(--bg-abyss)]">
+                <div className="relative aspect-[4/4.5] w-full overflow-hidden border border-[var(--border-dark)] bg-[var(--bg-abyss)]">
                   {director.image ? (
                     <Image
                       src={director.image}
@@ -200,17 +200,17 @@ export function AboutPageClient() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#0C1D36] to-[#040B16] p-8 text-center">
-                      <span className="pointer-events-none absolute left-5 top-5 h-4 w-4 border-l border-t border-[var(--accent-glacier)]/40" />
-                      <span className="pointer-events-none absolute bottom-5 right-5 h-4 w-4 border-b border-r border-[var(--accent-glacier)]/40" />
+                    <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#1A1D21] to-[#0A0B0D] p-8 text-center">
+                      <span className="pointer-events-none absolute left-5 top-5 h-4 w-4 border-l-2 border-t-2 border-[var(--accent-glacier)]/50" />
+                      <span className="pointer-events-none absolute bottom-5 right-5 h-4 w-4 border-b-2 border-r-2 border-[var(--accent-glacier)]/50" />
 
                       <div className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-[var(--border-dark)] bg-[var(--bg-midnight)] text-[var(--accent-glacier)]">
-                        <UserRound className="h-7 w-7 stroke-[1.5]" />
+                        <UserRound className="h-7 w-7 stroke-[1.6]" />
                       </div>
-                      <p className="mt-5 font-display text-lg text-white">
+                      <p className="mt-5 font-display text-lg font-bold text-white">
                         Director Portrait
                       </p>
-                      <p className="mt-1 text-xs tracking-[0.14em] text-[var(--ink-on-dark-muted)] uppercase">
+                      <p className="mt-1 text-xs font-semibold tracking-[0.14em] text-[var(--ink-on-dark-muted)] uppercase">
                         Ready for Leadership Photo
                       </p>
                     </div>
@@ -220,22 +220,22 @@ export function AboutPageClient() {
 
               {/* Director Message & Bio */}
               <div className="lg:col-span-7">
-                <p className="text-xs tracking-[0.2em] text-[var(--accent-glacier)] uppercase">
+                <p className="text-xs font-bold tracking-[0.2em] text-[var(--accent-glacier)] uppercase">
                   Leadership
                 </p>
 
-                <blockquote className="mt-5 font-display text-2xl font-normal italic leading-snug text-white sm:text-3xl">
+                <blockquote className="mt-5 font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
                   “{director.quote}”
                 </blockquote>
 
                 <div className="mt-7 border-t border-[var(--border-dark)] pt-6">
-                  <p className="font-display text-xl font-medium text-white">
+                  <p className="font-display text-xl font-extrabold text-white">
                     {director.name}
                   </p>
-                  <p className="mt-1 text-xs tracking-[0.14em] text-[var(--accent-glacier)] uppercase">
+                  <p className="mt-1 text-xs font-bold tracking-[0.14em] text-[var(--accent-glacier)] uppercase">
                     {director.role}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                     {director.bio}
                   </p>
                 </div>
@@ -247,14 +247,14 @@ export function AboutPageClient() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[var(--ink-navy)] transition-colors hover:bg-[var(--accent-glacier)]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-red)] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--accent-red-hover)]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Connect on WhatsApp</span>
                   </a>
                   <Link
                     href="/solutions"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm text-white transition-colors hover:border-[var(--accent-glacier)] hover:text-[var(--accent-glacier)]"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
                   >
                     <span>Explore Enterprise Solutions</span>
                     <ArrowRight className="h-4 w-4" />
@@ -267,14 +267,14 @@ export function AboutPageClient() {
       </section>
 
       {/* Standards + Authorized Brands Grid */}
-      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 lg:py-24">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-18 lg:py-24">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <Reveal>
             <div className="max-w-xl">
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                 Our Standards
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium text-[var(--ink-navy)] sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                 Why Teams Trust Tech Tears Ltd.
               </h2>
             </div>
@@ -286,11 +286,11 @@ export function AboutPageClient() {
                 key={item.title}
                 className="relative border border-[var(--border-hairline)] bg-white p-7"
               >
-                <span className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-[var(--accent-cobalt)]" />
-                <span className="font-display text-xs tracking-[0.16em] text-[var(--ink-muted)] tabular-nums">
+                <span className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-[var(--accent-red)]" />
+                <span className="font-display text-xs font-bold tracking-[0.16em] text-[var(--accent-red)] tabular-nums">
                   0{idx + 1}
                 </span>
-                <h3 className="mt-4 font-display text-xl font-medium text-[var(--ink-navy)]">
+                <h3 className="mt-4 font-display text-xl font-bold text-[var(--ink-navy)]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
@@ -300,20 +300,20 @@ export function AboutPageClient() {
             ))}
           </div>
 
-          {/* Static Brand Logo Showcase Grid */}
+          {/* Full-Color Brand Logo Showcase Grid */}
           <div className="mt-16 border-t border-[var(--border-hairline)] pt-14">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+                <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                   Authorized Supply Chain
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-medium text-[var(--ink-navy)]">
+                <h3 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
                   Hardware Brands We Stock & Source
                 </h3>
               </div>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-cobalt)]"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-red)]"
               >
                 <span>Browse Full Catalog</span>
                 <ArrowRight className="h-4 w-4" />
@@ -326,9 +326,11 @@ export function AboutPageClient() {
                   key={brand}
                   href={`/shop?brand=${encodeURIComponent(brand)}`}
                   aria-label={`Browse ${brand} products`}
-                  className="group flex h-24 items-center justify-center bg-white px-5 text-[#334B68] transition-colors hover:bg-[var(--bg-ice)]/70"
+                  className="group flex h-24 items-center justify-center bg-white px-5 transition-colors hover:bg-[var(--bg-ice)]/75"
                 >
-                  <PartnerBrandLogo brand={brand} />
+                  <span className="transition-transform duration-300 group-hover:scale-105">
+                    <PartnerBrandLogo brand={brand} />
+                  </span>
                 </Link>
               ))}
             </div>
@@ -337,23 +339,23 @@ export function AboutPageClient() {
       </section>
 
       {/* Showroom Visit Band */}
-      <section className="bg-[var(--bg-ice)]/65 py-16 lg:py-20">
+      <section className="bg-[var(--bg-ice)]/75 py-16 lg:py-20">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-10 border border-[var(--border-hairline)] bg-white p-8 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-cobalt)] uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
                 Visit or Message Us
               </p>
-              <h2 className="mt-2 font-display text-3xl font-medium text-[var(--ink-navy)]">
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
                 Inspect Hardware In Person in Accra
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-4 text-sm text-[var(--ink-slate)] sm:grid-cols-2">
                 <p className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                   <span>{SITE_CONFIG.address}</span>
                 </p>
                 <p className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                   <span>
                     {SITE_CONFIG.hours.weekdays}
                     <br />
@@ -362,16 +364,16 @@ export function AboutPageClient() {
                 </p>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="flex items-center gap-2.5 transition-colors hover:text-[var(--ink-navy)] tabular-nums"
+                  className="flex items-center gap-2.5 font-semibold transition-colors hover:text-[var(--ink-navy)] tabular-nums"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                   <span>{SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-center gap-2.5 transition-colors hover:text-[var(--ink-navy)]"
+                  className="flex items-center gap-2.5 font-medium transition-colors hover:text-[var(--ink-navy)]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[var(--accent-cobalt)]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                   <span>{SITE_CONFIG.email}</span>
                 </a>
               </div>
@@ -382,16 +384,16 @@ export function AboutPageClient() {
                 href={buildGeneralWhatsAppUrl("Showroom Visit & Consultation")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--ink-navy)] px-7 py-3.5 text-sm text-white transition-colors hover:bg-[var(--accent-cobalt)]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-red)] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[var(--accent-red-hover)]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Sales Desk</span>
               </a>
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-white px-6 py-3.5 text-sm text-[var(--ink-navy)] transition-colors hover:border-[var(--ink-navy)] hover:bg-[var(--bg-ice)]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--ink-navy)] transition-colors hover:border-[var(--ink-navy)] hover:bg-[var(--bg-ice)]"
               >
-                <ShieldCheck className="h-4 w-4 text-[var(--accent-cobalt)]" />
+                <ShieldCheck className="h-4 w-4 text-[var(--accent-red)]" />
                 <span>View Products</span>
               </Link>
             </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { SeasonalBanner } from "@/components/SeasonalBanner";
 import { Navbar } from "@/components/Navbar";
 import { AboutPageClient } from "@/components/AboutPageClient";
 import { Footer } from "@/components/Footer";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <SeasonalBanner />
       <Navbar />
       <AboutPageClient />
       <Footer />

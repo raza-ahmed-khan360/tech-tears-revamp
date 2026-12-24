@@ -61,24 +61,24 @@ export function SolutionsSection() {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-xs tracking-[0.2em] text-[var(--accent-glacier)] uppercase">
+              <p className="text-xs font-extrabold tracking-[0.2em] text-[#FF3347] uppercase">
                 Enterprise Scope
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.015em] text-white sm:text-5xl">
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
                 Technology Solutions
               </h2>
             </div>
 
-            <div className="max-w-md space-y-3">
-              <p className="text-base text-[var(--ink-on-dark-muted)]">
-                End-to-end hardware supply and sizing for offices, institutions,
-                and commercial sites.
+            <div className="max-w-sm space-y-2.5">
+              <p className="text-sm text-[var(--ink-on-dark-muted)]">
+                Complete hardware setups for offices, schools, and commercial
+                sites.
               </p>
               <Link
                 href="/solutions"
-                className="inline-flex items-center gap-1.5 text-xs tracking-[0.12em] text-[var(--accent-glacier)] uppercase transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.12em] text-[#FF3347] uppercase transition-colors hover:text-white"
               >
-                <span>Explore Full Solutions Scope</span>
+                <span>Explore Visual Solutions</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -90,7 +90,7 @@ export function SolutionsSection() {
           ref={listRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setHoveredIdx(null)}
-          className="relative mt-14 border-t border-[var(--border-dark)]"
+          className="relative mt-12 border-t border-[var(--border-dark)]"
         >
           {/* Floating Studio Image Preview — Laptop & Desktop Only (lg+) */}
           <div
@@ -111,7 +111,7 @@ export function SolutionsSection() {
                   }}
                   className="absolute left-[56%] top-0 -ml-[155px] -mt-[115px] w-[310px] xl:left-[58%] xl:-ml-[170px] xl:-mt-[126px] xl:w-[340px]"
                 >
-                  <div className="overflow-hidden border border-white/20 bg-[var(--bg-abyss)] shadow-[0_32px_70px_-18px_rgba(0,0,0,0.75)]">
+                  <div className="overflow-hidden border border-[#FF3347]/45 bg-[#0A0B0D] shadow-[0_32px_70px_-18px_rgba(0,0,0,0.8)]">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-midnight-card)]">
                       <AnimatePresence>
                         <motion.div
@@ -132,11 +132,11 @@ export function SolutionsSection() {
                         </motion.div>
                       </AnimatePresence>
                     </div>
-                    <div className="flex items-center justify-between border-t border-white/15 bg-[#040B16]/95 px-4 py-2.5 text-[11px] tracking-[0.12em] text-[#C7D7EA] uppercase backdrop-blur-md">
+                    <div className="flex items-center justify-between border-t border-white/15 bg-[#0A0B0D] px-4 py-2.5 text-[11px] font-bold tracking-[0.12em] text-neutral-200 uppercase">
                       <span className="truncate">
                         {activeSolution.brands.join(" · ")}
                       </span>
-                      <span className="shrink-0 text-[var(--accent-glacier)] tabular-nums">
+                      <span className="shrink-0 text-[#FF3347] tabular-nums">
                         {activeSolution.number} / 06
                       </span>
                     </div>
@@ -155,29 +155,29 @@ export function SolutionsSection() {
               <div
                 key={sol.number}
                 onMouseEnter={(e) => handleRowEnter(idx, e)}
-                className={`group relative border-b border-[var(--border-dark)] py-7 transition-all duration-300 lg:py-9 ${
+                className={`group relative border-b border-[var(--border-dark)] py-6 transition-all duration-300 lg:py-8 ${
                   isDimmed ? "lg:opacity-30" : "opacity-100"
                 }`}
               >
                 <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
-                  {/* Left: Oversized Editorial Title + Glacier Arrow */}
+                  {/* Left: Bold Upright Title + Red Arrow */}
                   <div className="lg:col-span-6">
                     <Link
                       href={`/shop?category=${sol.category}`}
                       className="inline-flex items-baseline gap-3.5 focus:outline-none focus-visible:underline"
                     >
-                      <span className="font-display text-xs tracking-[0.18em] text-[var(--accent-glacier)] tabular-nums lg:hidden">
+                      <span className="font-display text-xs font-extrabold tracking-[0.18em] text-[#FF3347] tabular-nums lg:hidden">
                         {sol.number}
                       </span>
                       <h3
-                        className={`font-display text-2xl font-medium tracking-[-0.015em] transition-colors duration-300 sm:text-3xl lg:text-[2.15rem] xl:text-[2.45rem] ${
+                        className={`font-display text-2xl font-extrabold tracking-[-0.02em] transition-colors duration-300 sm:text-3xl lg:text-[2rem] xl:text-[2.25rem] ${
                           isHovered ? "text-white" : "text-white/90"
                         }`}
                       >
                         {sol.title}
                       </h3>
                       <ArrowUpRight
-                        className={`h-5 w-5 shrink-0 text-[var(--accent-glacier)] transition-transform duration-300 lg:h-6 lg:w-6 ${
+                        className={`h-5 w-5 shrink-0 text-[#FF3347] transition-transform duration-300 lg:h-6 lg:w-6 ${
                           isHovered
                             ? "translate-x-1 -translate-y-1 opacity-100"
                             : "opacity-75"
