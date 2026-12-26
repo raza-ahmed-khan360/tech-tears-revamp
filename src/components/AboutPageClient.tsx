@@ -234,6 +234,31 @@ export function AboutPageClient() {
                 </div>
               </div>
             </div>
+
+            {/* Dedicated Showroom Sales Representatives (Ben & Taha) */}
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {ABOUT_CONFIG.salesTeam.map((member) => (
+                <div
+                  key={member.name}
+                  className="flex items-start gap-5 border border-[var(--border-dark)] bg-[var(--bg-midnight-card)]/65 p-7"
+                >
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border-dark)] bg-[var(--bg-abyss)] font-display text-base font-extrabold text-[var(--accent-glacier)]">
+                    {member.name[0]}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold text-white">
+                      {member.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-bold tracking-[0.12em] text-[var(--accent-glacier)] uppercase">
+                      {member.role}
+                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                      {member.focus}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>

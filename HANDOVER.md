@@ -42,10 +42,11 @@ Open `src/data/site.ts` and edit `SITE_CONFIG`:
 ```ts
 export const SITE_CONFIG = {
   name: "Tech Tears Ltd.",
-  tagline: "Authorized IT Hardware & Enterprise Solutions",
+  tagline: "Smart Tech, Smarter Life · Authorized IT Hardware & Solutions",
+  slogan: "Smart Tech, Smarter Life.",
   currency: "GH₵",
-  location: "Accra, Ghana",
-  address: "Oxford Street, Osu · Accra, Ghana",
+  location: "East Legon, Accra · Ghana",
+  address: "East Legon, Boundary Road, near ANC Mall · Accra, Ghana",
   phoneDisplay: "+233 54 461 9565",
   phoneHref: "tel:+233544619565",
   secondaryPhoneDisplay: "+233 53 021 7343",

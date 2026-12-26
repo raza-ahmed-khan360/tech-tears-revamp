@@ -119,15 +119,15 @@
 
 ## 6. Pending / Next Steps (Before Owner Handover)
 
-1. **Activate Live WhatsApp Number & Final Address (`src/data/site.ts`):**
-   - Official phone numbers are already live on the site: **Primary / WhatsApp (`+233 54 461 9565`)**, **Secondary (`+233 53 021 7343`)**, and **Helpline / Complaints (`+233 54 766 9062`)**.
-   - Per owner request, `SITE_CONFIG.whatsappNumber` is intentionally blank (`""`) pre-launch so WhatsApp buttons do not route to a live number yet — set `whatsappNumber: "233544619565"` at launch, and swap `address` / `email` / `hours` once finalized.
+1. **Activate Live WhatsApp Number (`src/data/site.ts`):**
+   - Official details are already live site-wide: **Address (`East Legon, Boundary Road, near ANC Mall · Accra, Ghana`)**, **Slogan (`Smart Tech, Smarter Life.`)**, **Primary / WhatsApp (`+233 54 461 9565`)**, **Secondary (`+233 53 021 7343`)**, **Helpline / Complaints (`+233 54 766 9062`)**, **Director (`Fahad Khan`)**, and **Sales Team (`Ben` & `Taha`)**.
+   - Per owner request, `SITE_CONFIG.whatsappNumber` is intentionally blank (`""`) pre-launch — set `whatsappNumber: "233544619565"` at launch, and confirm final `email` / `hours`.
 2. **Optional Seasonal Theme Activation (`src/data/site.ts`):**
    - Flip `SITE_CONFIG.seasonalTheme` from `"none"` to `"christmas"` or `"new-year"` when ready to display the festive top ribbon across all pages.
-3. **Swap Showroom Photos, About Copy & Director Details (`src/data/site.ts` → `ABOUT_CONFIG`):**
+3. **Upload Showroom Photos & Director Portrait (`src/data/site.ts` → `ABOUT_CONFIG`):**
    - Place client's real showroom photos (`interior`, `shelves`, `overhead-board`, `standing-board`) and Director headshot in `public/images/about/` and set their paths in `ABOUT_CONFIG`.
 4. **Swap Legal Copy (`src/data/policies.ts`):**
-   - Replace provisional sections in `TERMS_POLICY` and `RETURNS_POLICY` with Tech Tears Ltd.'s approved legal text.
+   - Replace provisional sections in `TERMS_POLICY` and `RETURNS_POLICY` with Tech Tears Ltd.'s approved legal text once provided.
 5. **Swap Mockup Catalog & Sync Daily Inventory (`src/data/site.ts` & `src/data/inventory.ts`):**
    - Replace the 12 mockup entries in `PRODUCTS` with Tech Tears' live SKUs, real `GH₵` prices, and photos; update daily stock statuses in `INVENTORY_BY_SKU`.
 6. **Vercel Auto-Deploys & Custom Domain:**

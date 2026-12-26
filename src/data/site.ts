@@ -110,6 +110,11 @@ export interface AboutConfig {
     /** Set to "/images/about/director.jpg" once client provides portrait */
     image: string | null;
   };
+  salesTeam: {
+    name: string;
+    role: string;
+    focus: string;
+  }[];
 }
 
 export type SeasonalThemeId = "none" | "christmas" | "new-year";
@@ -142,10 +147,11 @@ export const SEASONAL_CAMPAIGNS: Record<
 
 export const SITE_CONFIG = {
   name: "Tech Tears Ltd.",
-  tagline: "Authorized IT Hardware & Enterprise Solutions",
+  tagline: "Smart Tech, Smarter Life · Authorized IT Hardware & Solutions",
+  slogan: "Smart Tech, Smarter Life.",
   currency: "GH₵",
-  location: "Accra, Ghana",
-  address: "Oxford Street, Osu · Accra, Ghana",
+  location: "East Legon, Accra · Ghana",
+  address: "East Legon, Boundary Road, near ANC Mall · Accra, Ghana",
   phoneDisplay: "+233 54 461 9565",
   phoneHref: "tel:+233544619565",
   secondaryPhoneDisplay: "+233 53 021 7343",
@@ -780,63 +786,78 @@ export const PROCUREMENT_STEPS = [
 
 export const ABOUT_CONFIG: AboutConfig = {
   eyebrow: "About Tech Tears Ltd.",
-  headline: "Genuine Hardware,",
-  italicWord: "Backed in Accra.",
+  headline: "Smart Tech,",
+  italicWord: "Smarter Life.",
   intro:
-    "Authorized IT hardware showroom in Accra supplying factory-sealed laptops, printers, networking, CCTV, and UPS power across Ghana.",
-  storyHeadline: "Walk-In Accra Showroom & Direct Sales Desk",
+    "Established in 2025 in East Legon, Accra, Tech Tears Ltd. supplies dependable IT hardware, accessories, and technology solutions for individuals, offices, and businesses across Ghana.",
+  storyHeadline: "Everything IT, Under One Roof in East Legon",
   storyParagraphs: [
-    "Every machine at Tech Tears Ltd. comes through authorized brand channels—factory-sealed, serial-verified, and backed by official manufacturer warranty.",
-    "Inspect units in person at our Osu, Accra showroom or message our sales desk directly on WhatsApp for corporate quotes and same-day dispatch.",
+    "Located on Boundary Road, East Legon — near ANC Mall — our showroom is a convenient destination for laptops, desktop computers, printers, monitors, cables, networking equipment, audio devices, and everyday tech accessories.",
+    "Whether you are upgrading a personal setup, equipping an office, or expanding business infrastructure, we pair wide product variety with honest guidance and reliable after-sales support.",
+    "Our mission is to become Ghana's most trusted IT destination by combining quality products, dependable service, and long-term customer relationships.",
   ],
   metrics: [
-    { value: "12+", label: "Authorized Global Brands" },
-    { value: "100%", label: "Factory-Sealed Stock" },
-    { value: "Same-Day", label: "Accra Showroom Dispatch" },
-    { value: "VAT Ready", label: "Corporate Pro-Forma" },
+    { value: "Est. 2025", label: "Founded in Accra, Ghana" },
+    { value: "East Legon", label: "Boundary Rd, near ANC Mall" },
+    { value: "12+", label: "Global Tech Brands" },
+    { value: "100%", label: "Customer-Focused Support" },
   ],
   showroomPhotos: [
     {
       id: "interior",
       slotLabel: "Showroom · 01",
-      title: "Accra Showroom Interior",
-      caption: "Walk-in hardware display floor and consultation desk.",
+      title: "East Legon Showroom Interior",
+      caption: "Walk-in display floor and customer consultation desk.",
       recommendedAspect: "16:10 Landscape",
       image: null,
     },
     {
       id: "shelves",
       slotLabel: "Showroom · 02",
-      title: "Curated Hardware Shelves",
-      caption: "In-stock laptops, printers, UPS units, and original toners.",
+      title: "In-Stock Hardware Shelves",
+      caption: "Laptops, desktops, printers, audio gear, cables, and accessories.",
       recommendedAspect: "4:3 Landscape",
       image: null,
     },
     {
       id: "overhead-board",
       slotLabel: "Exterior · 03",
-      title: "Showroom Fascia & Overhead Board",
-      caption: "Main storefront signage on Oxford Street, Osu.",
+      title: "Storefront & Overhead Signage",
+      caption: "Boundary Road, East Legon — right near ANC Mall.",
       recommendedAspect: "4:3 Landscape",
       image: null,
     },
     {
       id: "standing-board",
       slotLabel: "Exterior · 04",
-      title: "Street-Level Standing Signboard",
-      caption: "Roadside landmark for walk-in clients and couriers.",
+      title: "Street-Level Standing Board",
+      caption: "Easy roadside landmark for walk-in clients and couriers.",
       recommendedAspect: "4:3 Portrait / Square",
       image: null,
     },
   ],
   director: {
-    name: "Managing Director — Tech Tears Ltd.",
-    role: "Leadership & Operations · Accra, Ghana",
+    name: "Fahad Khan",
+    role: "Director · Tech Tears Ltd.",
     quote:
-      "Every machine that leaves our showroom carries our name—genuine stock, straight answers, and reliable warranty support.",
-    bio: "Ready for the Managing Director's full name, portrait photo, and leadership note.",
+      "Smart Tech, Smarter Life — we are building a trusted technology retail brand in Ghana grounded in quality products, customer satisfaction, and lasting relationships.",
+    bio: "Pakistani entrepreneur leading Tech Tears Ltd. in Accra with a focus on dependable IT products, transparent pricing, and a professional shopping experience.",
     image: null,
   },
+  salesTeam: [
+    {
+      name: "Ben",
+      role: "Sales Representative",
+      focus:
+        "Assists walk-in and corporate clients with product inquiries, tailored recommendations, and seamless showroom purchases.",
+    },
+    {
+      name: "Taha",
+      role: "Sales Representative",
+      focus:
+        "Supports customers across IT hardware selection, order coordination, and responsive after-sales care.",
+    },
+  ],
 };
 
 export const TRUST_STANDARDS = [

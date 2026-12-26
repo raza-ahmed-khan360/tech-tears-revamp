@@ -15,8 +15,12 @@ export function Footer() {
             <Link href="/" aria-label="Tech Tears Ltd. Home">
               <BrandLogo variant="dark" className="h-12 w-auto" />
             </Link>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
-              Authorized IT hardware supplier across Ghana.
+            <p className="mt-5 font-display text-sm font-extrabold tracking-[0.04em] text-white uppercase">
+              {SITE_CONFIG.slogan}
+            </p>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+              Authorized IT hardware and technology solutions in East Legon,
+              Accra.
             </p>
             <div className="mt-7">
               <a
