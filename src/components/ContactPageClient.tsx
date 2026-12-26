@@ -77,31 +77,7 @@ export function ContactPageClient() {
           </div>
 
           {/* 4 Direct Contact Channel Cards */}
-          <StaggerGrid className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <StaggerItem>
-              <a
-                href={buildGeneralWhatsAppUrl("Direct Sales Inquiry")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col justify-between border border-[var(--border-hairline)] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)]/50 hover:shadow-[0_14px_30px_-22px_rgba(10,11,13,0.22)]"
-              >
-                <div className="inline-flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--accent-red)] transition-colors group-hover:border-[var(--accent-red)] group-hover:bg-[var(--accent-red)] group-hover:text-white">
-                  <MessageCircle className="h-5 w-5 stroke-[1.6]" />
-                </div>
-                <div className="mt-6">
-                  <p className="text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
-                    Fastest Response
-                  </p>
-                  <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
-                    WhatsApp Sales Desk
-                  </h2>
-                  <p className="mt-1.5 text-sm text-[var(--ink-slate)] tabular-nums">
-                    {SITE_CONFIG.phoneDisplay}
-                  </p>
-                </div>
-              </a>
-            </StaggerItem>
-
+          <StaggerGrid className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <StaggerItem>
               <a
                 href={SITE_CONFIG.phoneHref}
@@ -111,14 +87,49 @@ export function ContactPageClient() {
                   <Phone className="h-5 w-5 stroke-[1.6]" />
                 </div>
                 <div className="mt-6">
-                  <p className="text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
-                    Direct Telephone
-                  </p>
-                  <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
-                    Call Sales Office
+                  <h2 className="font-display text-lg font-extrabold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
+                    Primary / WhatsApp
                   </h2>
-                  <p className="mt-1.5 text-sm text-[var(--ink-slate)] tabular-nums">
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--ink-slate)] tabular-nums">
                     {SITE_CONFIG.phoneDisplay}
+                  </p>
+                </div>
+              </a>
+            </StaggerItem>
+
+            <StaggerItem>
+              <a
+                href={SITE_CONFIG.secondaryPhoneHref}
+                className="group flex h-full flex-col justify-between border border-[var(--border-hairline)] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)]/50 hover:shadow-[0_14px_30px_-22px_rgba(10,11,13,0.22)]"
+              >
+                <div className="inline-flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--accent-red)] transition-colors group-hover:border-[var(--accent-red)] group-hover:bg-[var(--accent-red)] group-hover:text-white">
+                  <Phone className="h-5 w-5 stroke-[1.6]" />
+                </div>
+                <div className="mt-6">
+                  <h2 className="font-display text-lg font-extrabold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
+                    Secondary Line
+                  </h2>
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--ink-slate)] tabular-nums">
+                    {SITE_CONFIG.secondaryPhoneDisplay}
+                  </p>
+                </div>
+              </a>
+            </StaggerItem>
+
+            <StaggerItem>
+              <a
+                href={SITE_CONFIG.helplineHref}
+                className="group flex h-full flex-col justify-between border border-[var(--border-hairline)] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent-red)]/50 hover:shadow-[0_14px_30px_-22px_rgba(10,11,13,0.22)]"
+              >
+                <div className="inline-flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--accent-red)] transition-colors group-hover:border-[var(--accent-red)] group-hover:bg-[var(--accent-red)] group-hover:text-white">
+                  <ShieldCheck className="h-5 w-5 stroke-[1.6]" />
+                </div>
+                <div className="mt-6">
+                  <h2 className="font-display text-lg font-extrabold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
+                    Helpline &amp; Complaints
+                  </h2>
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--ink-slate)] tabular-nums">
+                    {SITE_CONFIG.helplineDisplay}
                   </p>
                 </div>
               </a>
@@ -133,65 +144,39 @@ export function ContactPageClient() {
                   <Mail className="h-5 w-5 stroke-[1.6]" />
                 </div>
                 <div className="mt-6">
-                  <p className="text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
-                    RFQs & Pro-Forma
-                  </p>
-                  <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
+                  <h2 className="font-display text-lg font-extrabold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)]">
                     Corporate Email
                   </h2>
-                  <p className="mt-1.5 truncate text-sm text-[var(--ink-slate)]">
+                  <p className="mt-1.5 truncate text-sm font-medium text-[var(--ink-slate)]">
                     {SITE_CONFIG.email}
                   </p>
                 </div>
               </a>
-            </StaggerItem>
-
-            <StaggerItem>
-              <div className="flex h-full flex-col justify-between border border-[var(--border-hairline)] bg-white p-6">
-                <div className="inline-flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-ice)] text-[var(--accent-red)]">
-                  <MapPin className="h-5 w-5 stroke-[1.6]" />
-                </div>
-                <div className="mt-6">
-                  <p className="text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
-                    Walk-In Showroom
-                  </p>
-                  <h2 className="mt-1 font-display text-xl font-bold text-[var(--ink-navy)]">
-                    {SITE_CONFIG.location}
-                  </h2>
-                  <p className="mt-1.5 text-sm text-[var(--ink-slate)]">
-                    {SITE_CONFIG.address}
-                  </p>
-                </div>
-              </div>
             </StaggerItem>
           </StaggerGrid>
         </div>
       </section>
 
       {/* Main Split: Inquiry Composer + Showroom Hours & Corporate Assurance */}
-      <section className="py-20 lg:py-28">
+      <section className="py-18 lg:py-24">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left: Interactive WhatsApp Composer */}
+            {/* Left: Interactive Inquiry Composer */}
             <Reveal className="lg:col-span-7">
               <div className="border border-[var(--border-hairline)] bg-white p-8 sm:p-10 lg:p-12">
-                <p className="text-xs tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                  Direct Inquiry Composer
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--ink-navy)]">
+                <h2 className="font-display text-3xl font-extrabold text-[var(--ink-navy)]">
                   Send Your Hardware List
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
-                  Fill in the details below and continue straight into WhatsApp
-                  with your message pre-formatted for our Accra sales team.
+                  Share your models and quantities for live stock and pricing.
                 </p>
 
-                <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                        className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                       >
                         Your Name
                       </label>
@@ -208,7 +193,7 @@ export function ContactPageClient() {
                     <div>
                       <label
                         htmlFor="contact-company"
-                        className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                        className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                       >
                         Company / Institution (Optional)
                       </label>
@@ -226,7 +211,7 @@ export function ContactPageClient() {
                   <div>
                     <label
                       htmlFor="contact-dept"
-                      className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                      className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                     >
                       Hardware Category or Inquiry Type
                     </label>
@@ -256,16 +241,16 @@ export function ContactPageClient() {
                   <div>
                     <label
                       htmlFor="contact-requirement"
-                      className="block text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase"
+                      className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                     >
-                      Models, Quantities & Delivery Location
+                      Models, Quantities &amp; Delivery Location
                     </label>
                     <textarea
                       id="contact-requirement"
                       rows={4}
                       value={requirement}
                       onChange={(e) => setRequirement(e.target.value)}
-                      placeholder="e.g., 5× HP EliteBook 840 G11, 1× HP LaserJet Pro 4103fdw, delivery to Airport Residential Area, Accra..."
+                      placeholder="e.g., 5× HP EliteBook 840 G11, 1× HP LaserJet Pro 4103fdw, delivery to Accra..."
                       className="mt-2 w-full resize-none border border-[var(--border-hairline)] bg-[var(--bg-ice)]/45 px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:bg-white focus:outline-none"
                     />
                   </div>
@@ -288,10 +273,7 @@ export function ContactPageClient() {
             <Reveal delay={0.08} className="lg:col-span-5">
               <div className="flex h-full flex-col justify-between gap-8">
                 <div className="border border-[var(--border-dark)] bg-[var(--bg-midnight)] p-8 text-[var(--ink-on-dark)] sm:p-10">
-                  <p className="text-xs tracking-[0.2em] text-[var(--accent-glacier)] uppercase">
-                    Showroom Hours
-                  </p>
-                  <h2 className="mt-3 font-display text-2xl font-extrabold text-white">
+                  <h2 className="font-display text-2xl font-extrabold text-white">
                     Visit Us in Accra
                   </h2>
 
@@ -306,7 +288,7 @@ export function ContactPageClient() {
                         <p>{SITE_CONFIG.hours.weekdays}</p>
                         <p className="mt-1">{SITE_CONFIG.hours.saturday}</p>
                         <p className="mt-1 text-xs text-[var(--ink-on-dark-muted)]/75">
-                          Sunday · Closed (WhatsApp inquiries answered Monday)
+                          Sunday · Closed
                         </p>
                       </div>
                     </div>
@@ -315,25 +297,22 @@ export function ContactPageClient() {
                   <div className="mt-6 space-y-3 text-xs text-[var(--ink-on-dark-muted)]">
                     <p className="flex items-center gap-2.5">
                       <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
-                      <span>Factory-sealed authorized hardware & warranties</span>
+                      <span>Factory-sealed authorized hardware &amp; warranties</span>
                     </p>
                     <p className="flex items-center gap-2.5">
                       <Truck className="h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
-                      <span>Same-day Greater Accra dispatch & Ghana-wide delivery</span>
+                      <span>Same-day Greater Accra dispatch &amp; Ghana-wide delivery</span>
                     </p>
                     <p className="flex items-center gap-2.5">
                       <FileText className="h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
-                      <span>Official VAT & corporate Pro-Forma invoices</span>
+                      <span>Official VAT &amp; corporate Pro-Forma invoices</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Quick Navigation Card */}
                 <div className="border border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 p-7">
-                  <p className="text-xs tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                    Helpful Links
-                  </p>
-                  <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div className="grid grid-cols-2 gap-3 text-sm font-semibold">
                     <Link
                       href="/shop"
                       className="flex items-center justify-between border border-[var(--border-hairline)] bg-white px-4 py-3 text-[var(--ink-navy)] transition-colors hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"

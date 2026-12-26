@@ -96,9 +96,9 @@ export function Footer() {
           {/* Col 4: Contact & Hours */}
           <div className="lg:col-span-3">
             <h4 className="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">
-              Contact & Hours
+              Contact &amp; Hours
             </h4>
-            <ul className="mt-5 space-y-3.5 text-sm text-[var(--ink-on-dark-muted)]">
+            <ul className="mt-5 space-y-3 text-sm text-[var(--ink-on-dark-muted)]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
                 <span>{SITE_CONFIG.address}</span>
@@ -106,10 +106,43 @@ export function Footer() {
               <li>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="flex items-center gap-2.5 transition-colors hover:text-white tabular-nums"
+                  className="flex items-start gap-2.5 transition-colors hover:text-white tabular-nums"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
-                  <span>{SITE_CONFIG.phoneDisplay}</span>
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
+                  <span>
+                    <span className="block text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
+                      Primary / WhatsApp
+                    </span>
+                    {SITE_CONFIG.phoneDisplay}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.secondaryPhoneHref}
+                  className="flex items-start gap-2.5 transition-colors hover:text-white tabular-nums"
+                >
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
+                  <span>
+                    <span className="block text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
+                      Secondary
+                    </span>
+                    {SITE_CONFIG.secondaryPhoneDisplay}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.helplineHref}
+                  className="flex items-start gap-2.5 transition-colors hover:text-white tabular-nums"
+                >
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-glacier)]" />
+                  <span>
+                    <span className="block text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
+                      Helpline / Complaints
+                    </span>
+                    {SITE_CONFIG.helplineDisplay}
+                  </span>
                 </a>
               </li>
               <li>

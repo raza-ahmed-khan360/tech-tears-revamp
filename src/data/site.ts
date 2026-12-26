@@ -146,9 +146,14 @@ export const SITE_CONFIG = {
   currency: "GH₵",
   location: "Accra, Ghana",
   address: "Oxford Street, Osu · Accra, Ghana",
-  phoneDisplay: "+233 50 000 0000",
-  phoneHref: "tel:+233500000000",
-  whatsappNumber: "233500000000", // Replace with owner's live WhatsApp number (international format, no +)
+  phoneDisplay: "+233 54 461 9565",
+  phoneHref: "tel:+233544619565",
+  secondaryPhoneDisplay: "+233 53 021 7343",
+  secondaryPhoneHref: "tel:+233530217343",
+  helplineDisplay: "+233 54 766 9062",
+  helplineHref: "tel:+233547669062",
+  /** Intentionally blank until launch — set to "233544619565" when activating live WhatsApp routing */
+  whatsappNumber: "",
   email: "sales@techtearsltd.com",
   /** Switch to "christmas" or "new-year" anytime to activate the festive campaign bar */
   seasonalTheme: "none" as SeasonalThemeId,

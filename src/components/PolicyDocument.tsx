@@ -35,10 +35,7 @@ export function PolicyDocument({
             </span>
           </nav>
 
-          <p className="mt-6 text-xs tracking-[0.18em] text-[var(--accent-red)] uppercase">
-            {policy.eyebrow}
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-extrabold tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl">
             {policy.title}{" "}
             <span className="text-[var(--accent-red)]">
               {policy.italicWord}
@@ -55,7 +52,7 @@ export function PolicyDocument({
             </span>
             <Link
               href={alternatePolicy.href}
-              className="inline-flex items-center gap-1.5 text-[var(--accent-red)] transition-colors hover:text-[var(--ink-navy)]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-red)] transition-colors hover:text-[var(--ink-navy)]"
             >
               <span>Read {alternatePolicy.label}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -80,10 +77,7 @@ export function PolicyDocument({
               <section key={section.number} className="py-9 first:pt-8 last:pb-8">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-8">
                   <div className="md:col-span-4">
-                    <span className="font-display text-xs tracking-[0.18em] text-[var(--accent-red)] tabular-nums">
-                      SECTION {section.number}
-                    </span>
-                    <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug text-[var(--ink-navy)]">
+                    <h2 className="font-display text-2xl font-extrabold leading-snug text-[var(--ink-navy)]">
                       {section.heading}
                     </h2>
                   </div>

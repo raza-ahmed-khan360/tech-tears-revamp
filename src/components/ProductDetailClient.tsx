@@ -358,14 +358,11 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
           <div className="mt-20 border-t border-[var(--border-hairline)] pt-16 lg:mt-24">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                  Architecture
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
+                <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
                   Technical Specifications
                 </h2>
                 <p className="mt-2 text-sm text-[var(--ink-slate)]">
-                  Factory specs for {product.sku}.
+                  SKU: {product.sku}
                 </p>
               </div>
 
@@ -393,17 +390,12 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
       {/* Related Hardware */}
       {related.length > 0 && (
-        <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 py-20 lg:py-24">
+        <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-ice)]/65 py-18 lg:py-22">
           <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
             <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                  Continue Exploring
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
-                  Related Hardware
-                </h2>
-              </div>
+              <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)]">
+                Related Hardware
+              </h2>
               <Link
                 href="/shop"
                 className="text-sm font-bold text-[var(--ink-slate)] transition-colors hover:text-[var(--accent-red)]"

@@ -149,10 +149,7 @@ export function SolutionsPageClient() {
                     <Icon className="h-4 w-4 text-[#FF3347]" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-extrabold tracking-[0.14em] text-[var(--accent-red)] uppercase tabular-nums">
-                      Step {step.number}
-                    </p>
-                    <h2 className="mt-0.5 font-display text-base font-extrabold text-[var(--ink-navy)]">
+                    <h2 className="font-display text-base font-extrabold text-[var(--ink-navy)]">
                       {step.title}
                     </h2>
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-slate)]">
@@ -167,18 +164,13 @@ export function SolutionsPageClient() {
       </section>
 
       {/* 6 Visual Photo Solution Cards (Concise Chips + Colored Brand Logos) */}
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-22">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-extrabold tracking-[0.16em] text-[var(--accent-red)] uppercase">
-                  Six Practice Areas
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
-                  Turnkey Hardware Packages
-                </h2>
-              </div>
+              <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
+                Turnkey Hardware Packages
+              </h2>
               <Link
                 href="/shop"
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-red)]"
@@ -206,10 +198,6 @@ export function SolutionsPageClient() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D]/75 via-transparent to-transparent" />
-
-                    <span className="absolute left-3.5 top-3.5 bg-[var(--accent-red)] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white uppercase tabular-nums">
-                      Solution {sol.number}
-                    </span>
 
                     <span className="absolute bottom-3 left-3.5 inline-flex items-center gap-1.5 bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
                       <Building2 className="h-3 w-3 text-[#FF3347]" />
@@ -288,15 +276,11 @@ export function SolutionsPageClient() {
           <Reveal delay={0.08}>
             <div className="mt-16 flex flex-col items-start justify-between gap-6 border-l-4 border-[var(--accent-red)] bg-[#111315] p-8 text-white sm:p-10 lg:flex-row lg:items-center">
               <div>
-                <p className="text-xs font-extrabold tracking-[0.18em] text-[#FF3347] uppercase">
-                  Custom Office Fit-Out
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+                <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
                   Equipping a new branch, office floor, or school lab?
                 </h2>
-                <p className="mt-1 text-sm text-neutral-300">
-                  Send your BoQ or headcount on WhatsApp for corporate VAT
-                  pricing.
+                <p className="mt-1.5 text-sm text-neutral-300">
+                  Send your BoQ or headcount for corporate VAT pricing.
                 </p>
               </div>
 

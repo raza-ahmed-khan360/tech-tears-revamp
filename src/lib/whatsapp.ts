@@ -24,9 +24,11 @@ export function buildProductWhatsAppUrl(
     closingLine,
   ];
 
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    lines.join("\n")
-  )}`;
+  const base = SITE_CONFIG.whatsappNumber
+    ? `https://wa.me/${SITE_CONFIG.whatsappNumber}`
+    : "https://wa.me/";
+
+  return `${base}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export function buildGeneralWhatsAppUrl(topic?: string, customMessage?: string): string {
@@ -39,7 +41,9 @@ export function buildGeneralWhatsAppUrl(topic?: string, customMessage?: string):
     lines.push("", customMessage.trim());
   }
 
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    lines.join("\n")
-  )}`;
+  const base = SITE_CONFIG.whatsappNumber
+    ? `https://wa.me/${SITE_CONFIG.whatsappNumber}`
+    : "https://wa.me/";
+
+  return `${base}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

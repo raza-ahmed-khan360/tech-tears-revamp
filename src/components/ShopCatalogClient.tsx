@@ -320,18 +320,14 @@ export function ShopCatalogClient() {
             </motion.div>
           )}
 
-          {/* Custom Sourcing Architectural Strip */}
+          {/* Custom Sourcing Strip */}
           <div className="mt-20 flex flex-col items-start justify-between gap-6 border border-[var(--border-dark)] bg-[var(--bg-midnight)] p-8 text-white sm:p-10 lg:flex-row lg:items-center">
             <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-glacier)] uppercase">
-                Bespoke Sourcing
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
+              <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
                 Need bulk units or a specific SKU?
               </h2>
-              <p className="mt-1 text-sm text-[var(--ink-on-dark-muted)]">
-                Send your spec sheet on WhatsApp for corporate pricing and lead
-                times.
+              <p className="mt-1.5 text-sm text-[var(--ink-on-dark-muted)]">
+                Send your spec sheet for corporate pricing and lead times.
               </p>
             </div>
 

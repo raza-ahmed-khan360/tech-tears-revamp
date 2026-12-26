@@ -94,21 +94,50 @@ export function TrustAndInquirySection() {
 
                 <div className="mt-7 space-y-2.5 border-t border-[var(--border-hairline)] pt-5 text-sm font-medium text-[var(--ink-slate)]">
                   <p className="flex items-center gap-3">
-                    <MapPin className="h-4 w-4 text-[var(--accent-red)]" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                     <span>{SITE_CONFIG.address}</span>
                   </p>
                   <a
                     href={SITE_CONFIG.phoneHref}
                     className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
                   >
-                    <Phone className="h-4 w-4 text-[var(--accent-red)]" />
-                    <span>{SITE_CONFIG.phoneDisplay}</span>
+                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
+                    <span>
+                      {SITE_CONFIG.phoneDisplay}{" "}
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        (Primary / WhatsApp)
+                      </span>
+                    </span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.secondaryPhoneHref}
+                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
+                    <span>
+                      {SITE_CONFIG.secondaryPhoneDisplay}{" "}
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        (Secondary)
+                      </span>
+                    </span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.helplineHref}
+                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
+                    <span>
+                      {SITE_CONFIG.helplineDisplay}{" "}
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        (Helpline / Complaints)
+                      </span>
+                    </span>
                   </a>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
                     className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)]"
                   >
-                    <Mail className="h-4 w-4 text-[var(--accent-red)]" />
+                    <Mail className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
                     <span>{SITE_CONFIG.email}</span>
                   </a>
                 </div>

@@ -46,9 +46,13 @@ export const SITE_CONFIG = {
   currency: "GH₵",
   location: "Accra, Ghana",
   address: "Oxford Street, Osu · Accra, Ghana",
-  phoneDisplay: "+233 50 000 0000",
-  phoneHref: "tel:+233500000000",
-  whatsappNumber: "233500000000", // International format WITHOUT "+" or spaces
+  phoneDisplay: "+233 54 461 9565",
+  phoneHref: "tel:+233544619565",
+  secondaryPhoneDisplay: "+233 53 021 7343",
+  secondaryPhoneHref: "tel:+233530217343",
+  helplineDisplay: "+233 54 766 9062",
+  helplineHref: "tel:+233547669062",
+  whatsappNumber: "", // Intentionally blank until launch — set to "233544619565" to activate WhatsApp routing
   email: "sales@techtearsltd.com",
   seasonalTheme: "none" as "none" | "christmas" | "new-year",
   hours: {
@@ -59,7 +63,7 @@ export const SITE_CONFIG = {
 ```
 
 > **Important:**
-> - `whatsappNumber` must be digits only in international format (e.g., `233241234567`). Every product card, deal card, detail page CTA, solution card, floating WhatsApp button, and inquiry composer reads from this single value.
+> - `whatsappNumber` is intentionally blank (`""`) pre-launch so WhatsApp buttons do not attach a phone number yet. When ready to go live, set `whatsappNumber: "233544619565"` (digits only, international format without `+`). Every product card, deal card, detail page CTA, solution card, floating WhatsApp button, and inquiry composer reads from this single value.
 > - **Christmas / New Year Theme Toggle:** Change `seasonalTheme` from `"none"` to `"christmas"` or `"new-year"` to activate the site-wide festive top ribbon (`SeasonalBanner.tsx`) across every page. Customize banner copy inside `SEASONAL_CAMPAIGNS` in `src/data/site.ts`.
 
 ### B. Add, Edit, or Remove Products (Sale Items & New Arrivals)
