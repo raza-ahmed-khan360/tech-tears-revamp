@@ -33,26 +33,18 @@ export function TrustAndInquirySection() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* 4-Column High-Contrast Trust Standards */}
         <Reveal>
-          <div className="max-w-xl">
-            <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-              Our Guarantee
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
-              Why Tech Tears
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
+            Why Tech Tears
+          </h2>
         </Reveal>
 
-        <StaggerGrid className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST_STANDARDS.map((item, idx) => (
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {TRUST_STANDARDS.map((item) => (
             <StaggerItem key={item.title}>
               <GlowCard className="relative h-full border border-[var(--border-hairline)] bg-white p-6 transition-colors duration-300 hover:border-[var(--accent-red)]">
                 {/* Crisp Signal Red Corner Tick */}
                 <span className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 border-l-2 border-t-2 border-[var(--accent-red)]" />
-                <span className="font-display text-xs font-extrabold tracking-[0.16em] text-[var(--accent-red)] tabular-nums">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-extrabold text-[var(--ink-navy)]">
+                <h3 className="font-display text-lg font-extrabold text-[var(--ink-navy)]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
@@ -63,7 +55,7 @@ export function TrustAndInquirySection() {
           ))}
         </StaggerGrid>
 
-        {/* Direct WhatsApp Corporate Inquiry Band */}
+        {/* Direct Inquiry Band */}
         <Reveal delay={0.08}>
           <div
             id="contact"
@@ -86,7 +78,7 @@ export function TrustAndInquirySection() {
               {/* Left Direct Contact */}
               <div className="lg:col-span-5">
                 <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                  Direct WhatsApp Desk
+                  Contact Us
                 </p>
                 <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                   Equip Your Team,

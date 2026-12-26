@@ -16,7 +16,6 @@ import { PRODUCTS, formatPrice } from "@/data/site";
 import { getProductStock } from "@/data/inventory";
 import { buildProductWhatsAppUrl } from "@/lib/whatsapp";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
-import { GlowingBadge } from "./unlumen-ui/glowing-badge";
 import { GlowCard } from "./smoothui/glow-card";
 import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
@@ -54,15 +53,7 @@ export function DealsAndArrivalsSection() {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <div className="flex items-center gap-3">
-                <GlowingBadge variant="crimson">
-                  <span>Showroom Spotlight</span>
-                </GlowingBadge>
-                <span className="text-xs font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                  Ready in Accra
-                </span>
-              </div>
-              <h2 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
+              <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                 Sale Offers &amp; New Arrived Stock
               </h2>
             </div>
@@ -192,10 +183,9 @@ export function DealsAndArrivalsSection() {
                   </Link>
 
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.1em] text-[var(--ink-muted)] uppercase">
-                      <span>{product.brand}</span>
-                      <span className="tabular-nums">{product.sku}</span>
-                    </div>
+                    <span className="text-[11px] font-bold tracking-[0.1em] text-[var(--ink-muted)] uppercase">
+                      {product.brand}
+                    </span>
 
                     <Link href={`/products/${product.slug}`} className="mt-1.5">
                       <h3 className="line-clamp-1 font-display text-lg font-extrabold text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-red)]">

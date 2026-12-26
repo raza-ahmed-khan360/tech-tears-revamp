@@ -129,7 +129,7 @@ export function PolicyDocument({
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-red)] px-6 py-3 text-xs font-bold text-white transition-colors hover:bg-[var(--accent-red-hover)]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp Desk</span>
+                <span>Contact Us</span>
               </a>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}

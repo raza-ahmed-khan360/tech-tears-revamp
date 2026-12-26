@@ -16,15 +16,10 @@ export function PartnerStrip() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:gap-8">
           <div className="flex shrink-0 items-center gap-3">
-            <span className="h-7 w-1 bg-[var(--accent-red)]" />
-            <div>
-              <p className="font-display text-xs font-extrabold tracking-[0.16em] text-[var(--ink-navy)] uppercase">
-                Authorized Partners
-              </p>
-              <p className="text-[11px] text-[var(--ink-muted)]">
-                Official Warranty Brands
-              </p>
-            </div>
+            <span className="h-6 w-1 bg-[var(--accent-red)]" />
+            <p className="font-display text-xs font-extrabold tracking-[0.16em] text-[var(--ink-navy)] uppercase">
+              Authorized Partners
+            </p>
           </div>
 
           <div className="relative min-w-0 flex-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">

@@ -169,7 +169,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     specCaption: "HP EliteBook · ThinkPad X1 · MacBook Air M3",
     spotlightSku: "TT-HP-840G11",
     primaryCta: { label: "Browse Products", href: "/shop" },
-    secondaryCta: { label: "WhatsApp Desk", topic: "Enterprise Computing & Laptops" },
+    secondaryCta: { label: "Contact Us", topic: "Enterprise Computing & Laptops" },
   },
   {
     id: "printing",
@@ -181,7 +181,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     specCaption: "HP LaserJet Pro · Canon imageCLASS · Epson EcoTank",
     spotlightSku: "TT-HP-4103FDW",
     primaryCta: { label: "View Printers", href: "/shop?category=printers" },
-    secondaryCta: { label: "WhatsApp Desk", topic: "Office Printers & Managed Fleets" },
+    secondaryCta: { label: "Contact Us", topic: "Office Printers & Managed Fleets" },
   },
   {
     id: "security",
@@ -193,7 +193,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     specCaption: "Cisco Business · Hikvision AcuSense · APC Smart-UPS",
     spotlightSku: "TT-HK-4MPKIT",
     primaryCta: { label: "View Solutions", href: "/solutions" },
-    secondaryCta: { label: "WhatsApp Desk", topic: "Networking & CCTV Infrastructure" },
+    secondaryCta: { label: "Contact Us", topic: "Networking & CCTV Infrastructure" },
   },
 ];
 

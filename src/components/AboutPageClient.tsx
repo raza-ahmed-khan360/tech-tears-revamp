@@ -46,12 +46,9 @@ export function AboutPageClient() {
             <span className="text-[var(--accent-red)]">About Us</span>
           </nav>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs font-bold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                {ABOUT_CONFIG.eyebrow}
-              </p>
-              <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
                 {ABOUT_CONFIG.headline}
                 <br />
                 <span className="text-[var(--accent-red)]">

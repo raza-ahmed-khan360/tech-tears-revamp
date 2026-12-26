@@ -33,14 +33,9 @@ export function FeaturedSection() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.16em] text-[var(--accent-red)] uppercase">
-                Curated Inventory
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
-                Selected Hardware
-              </h2>
-            </div>
+            <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
+              Selected Hardware
+            </h2>
 
             {/* Minimal Architectural Tab Bar */}
             <div

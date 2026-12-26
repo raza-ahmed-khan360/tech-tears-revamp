@@ -57,12 +57,9 @@ export function ContactPageClient() {
             <span className="text-[var(--ink-navy)]">Contact</span>
           </nav>
 
-          <div className="mt-7 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="mt-5 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                Direct Accra Sales Desk
-              </p>
-              <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
                 Speak Directly With
                 <br />
                 <span className="text-[var(--accent-red)]">

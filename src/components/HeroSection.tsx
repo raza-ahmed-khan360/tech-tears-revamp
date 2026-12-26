@@ -10,16 +10,14 @@ import {
   ArrowUpRight,
   Award,
   FileCheck2,
-  MessageCircle,
+  Phone,
   ShieldCheck,
   Truck,
 } from "lucide-react";
 import { HERO_SLIDES, PRODUCTS, formatPrice } from "@/data/site";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 import { MagneticWrap } from "./unlumen-ui/magnetic-button";
 import { TextReveal } from "./unlumen-ui/text-reveal";
-import { GlowingBadge } from "./unlumen-ui/glowing-badge";
 import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 const SLIDE_INTERVAL_MS = 6500;
@@ -69,7 +67,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative overflow-x-clip bg-[var(--bg-canvas)] pt-8 pb-16 lg:pt-14 lg:pb-20"
+      className="relative overflow-x-clip bg-[var(--bg-canvas)] pt-10 pb-16 lg:pt-16 lg:pb-20"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -85,18 +83,8 @@ export function HeroSection() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
               >
-                <div className="flex items-center gap-3">
-                  <GlowingBadge variant="neutral">
-                    <span className="tabular-nums">
-                      0{index + 1} / 0{HERO_SLIDES.length}
-                    </span>
-                    <span>·</span>
-                    <span>{slide.eyebrow}</span>
-                  </GlowingBadge>
-                </div>
-
-                {/* Thick, Straight, Upright Bold Display Headline (Zero Blue, Zero Italic) */}
-                <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-[3.75rem]">
+                {/* Thick, Straight, Upright Bold Display Headline */}
+                <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-[3.75rem]">
                   <TextReveal text={slide.headline} />
                   <br />
                   <span className="text-[var(--accent-red)]">
@@ -121,15 +109,13 @@ export function HeroSection() {
                   </MagneticWrap>
 
                   <MagneticWrap strength={0.22}>
-                    <a
-                      href={buildGeneralWhatsAppUrl(slide.secondaryCta.topic)}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/contact"
                       className="inline-flex items-center gap-2 border-2 border-[var(--ink-navy)] bg-white px-6 py-3 text-sm font-bold tracking-[0.02em] text-[var(--ink-navy)] transition-all duration-300 hover:bg-[var(--ink-navy)] hover:text-white"
                     >
-                      <MessageCircle className="h-4 w-4 text-[var(--accent-red)]" />
+                      <Phone className="h-4 w-4 text-[var(--accent-red)]" />
                       <span>{slide.secondaryCta.label}</span>
-                    </a>
+                    </Link>
                   </MagneticWrap>
                 </div>
               </motion.div>
@@ -265,15 +251,10 @@ export function HeroSection() {
                   className="group absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-4 border border-[var(--border-hairline)] bg-white/96 px-4 py-3 shadow-lg backdrop-blur-md transition-all hover:border-[var(--accent-red)] sm:right-auto sm:min-w-[330px]"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="bg-[var(--accent-red)] px-1.5 py-0.5 text-[10px] font-extrabold tracking-[0.1em] text-white uppercase">
-                        In Showroom
-                      </span>
-                      <span className="truncate text-[11px] font-semibold text-[var(--ink-muted)] uppercase">
-                        {spotlightProduct.brand} · {spotlightProduct.sku}
-                      </span>
-                    </div>
-                    <p className="mt-1 truncate font-display text-sm font-extrabold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)] sm:text-base">
+                    <span className="text-[11px] font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                      {spotlightProduct.brand}
+                    </span>
+                    <p className="mt-0.5 truncate font-display text-sm font-extrabold text-[var(--ink-navy)] group-hover:text-[var(--accent-red)] sm:text-base">
                       {spotlightProduct.name}
                     </p>
                   </div>

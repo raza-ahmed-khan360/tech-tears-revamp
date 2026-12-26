@@ -101,9 +101,7 @@ function SpotlightRow({ product }: { product: Product }) {
       <div className="flex min-w-0 flex-1 flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-            <span>
-              {product.brand} · {product.sku}
-            </span>
+            <span>{product.brand}</span>
             <span className="inline-flex items-center gap-1.5 text-[10px]">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${

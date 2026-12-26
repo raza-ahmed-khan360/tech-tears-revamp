@@ -86,14 +86,9 @@ export function CategoryStrip() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                Departments
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
-                Browse by Category
-              </h2>
-            </div>
+            <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
+              Browse by Category
+            </h2>
 
             <Link
               href="/shop"
@@ -105,7 +100,7 @@ export function CategoryStrip() {
           </div>
         </Reveal>
 
-        <div className="relative mt-12">
+        <div className="relative mt-10">
           <FloatingHardwareAccent
             kind="circuit-node"
             rotate={-9}
@@ -120,10 +115,9 @@ export function CategoryStrip() {
             className="absolute -right-5 -top-7 hidden lg:block"
           />
           <StaggerGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-          {CATEGORIES.map((category, idx) => {
+          {CATEGORIES.map((category) => {
             const Icon = ICON_MAP[category.icon];
             const layout = BENTO_SPAN_MAP[category.id];
-            const num = `0${idx + 1}`;
 
             return (
               <StaggerItem key={category.id} className={layout.span}>
@@ -149,11 +143,10 @@ export function CategoryStrip() {
                     }`}
                   />
 
-                  {/* Top Row: Index + Icon Badge */}
+                  {/* Top Row: Clean Icon + Arrow */}
                   <div className="relative z-10 flex items-center justify-between p-5 sm:p-6">
-                    <span className="inline-flex items-center gap-2 border border-white/20 bg-[#0A0B0D]/60 px-2.5 py-1 text-[11px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md tabular-nums">
-                      <Icon className="h-3.5 w-3.5 text-[#FF3347] stroke-[1.9]" />
-                      <span>{num}</span>
+                    <span className="inline-flex h-9 w-9 items-center justify-center border border-white/20 bg-[#0A0B0D]/55 text-[#FF3347] backdrop-blur-md">
+                      <Icon className="h-4 w-4 stroke-[1.9]" />
                     </span>
 
                     <span className="inline-flex h-9 w-9 items-center justify-center border border-white/25 bg-[#0A0B0D]/55 text-white backdrop-blur-md transition-all duration-300 group-hover:border-[var(--accent-red)] group-hover:bg-[var(--accent-red)] group-hover:text-white">
@@ -163,11 +156,6 @@ export function CategoryStrip() {
 
                   {/* Bottom Bold Straight Title & Metadata */}
                   <div className="relative z-10 p-5 sm:p-6">
-                    {layout.featured && (
-                      <span className="mb-2.5 inline-block bg-[var(--accent-red)] px-2.5 py-0.5 text-[10px] font-extrabold tracking-[0.14em] text-white uppercase">
-                        Flagship Department
-                      </span>
-                    )}
                     <h3
                       className={`font-display font-extrabold leading-tight text-white transition-colors group-hover:text-[#FF4D5E] ${
                         layout.featured

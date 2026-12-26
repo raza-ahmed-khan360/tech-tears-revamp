@@ -18,7 +18,6 @@ import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { HoverExpand } from "./smoothui/hover-expand";
 import { GlowCard } from "./smoothui/glow-card";
 import { PartnerBrandLogo } from "./PartnerBrandLogos";
-import { GlowingBadge } from "./unlumen-ui/glowing-badge";
 import { MagneticWrap } from "./unlumen-ui/magnetic-button";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
@@ -57,18 +56,13 @@ export function SolutionsPageClient() {
             <span className="text-[var(--accent-red)]">Solutions</span>
           </nav>
 
-          <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <GlowingBadge variant="crimson">
-                <span>Enterprise IT Infrastructure</span>
-              </GlowingBadge>
-              <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
-                Office Hardware,{" "}
-                <span className="text-[var(--accent-red)]">
-                  Ready to Deploy.
-                </span>
-              </h1>
-            </div>
+          <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--ink-navy)] sm:text-5xl lg:text-6xl">
+              Office Hardware,{" "}
+              <span className="text-[var(--accent-red)]">
+                Ready to Deploy.
+              </span>
+            </h1>
 
             <p className="max-w-md text-sm font-medium leading-relaxed text-[var(--ink-slate)] sm:text-base">
               Hover or tap any department below to explore complete hardware

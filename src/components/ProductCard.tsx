@@ -89,10 +89,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
       {/* High-Contrast Card Body */}
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-          <span>{product.brand}</span>
-          <span className="tabular-nums">{product.sku}</span>
-        </div>
+        <span className="text-[11px] font-bold tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+          {product.brand}
+        </span>
 
         <Link href={`/products/${product.slug}`} className="mt-1.5 block">
           <h3 className="font-display text-lg font-extrabold leading-snug text-[var(--ink-navy)] transition-colors group-hover:text-[var(--accent-red)]">

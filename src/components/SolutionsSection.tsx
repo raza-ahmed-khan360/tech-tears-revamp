@@ -76,16 +76,11 @@ export function SolutionsSection() {
         />
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.2em] text-[#FF3347] uppercase">
-                Enterprise Scope
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
-                Technology Solutions
-              </h2>
-            </div>
+            <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
+              Technology Solutions
+            </h2>
 
-            <div className="max-w-sm space-y-2.5">
+            <div className="max-w-sm space-y-2">
               <p className="text-sm text-[var(--ink-on-dark-muted)]">
                 Complete hardware setups for offices, schools, and commercial
                 sites.
@@ -94,7 +89,7 @@ export function SolutionsSection() {
                 href="/solutions"
                 className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.12em] text-[#FF3347] uppercase transition-colors hover:text-white"
               >
-                <span>Explore Visual Solutions</span>
+                <span>Explore Solutions</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>

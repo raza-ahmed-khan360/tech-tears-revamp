@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
-import { ABOUT_CONFIG, SITE_CONFIG } from "@/data/site";
+import { ArrowRight } from "lucide-react";
+import { ABOUT_CONFIG } from "@/data/site";
 import { Reveal } from "./MotionPrimitives";
 
 export function ShowroomTeaserSection() {
@@ -13,10 +13,7 @@ export function ShowroomTeaserSection() {
         <Reveal>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                Accra Showroom
-              </p>
-              <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
+              <h2 className="font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
                 Real Stock, Real Showroom,{" "}
                 <span className="text-[var(--accent-red)]">
                   Direct Support.
@@ -25,17 +22,6 @@ export function ShowroomTeaserSection() {
               <p className="mt-3.5 text-sm leading-relaxed text-[var(--ink-slate)] sm:text-base">
                 {ABOUT_CONFIG.intro}
               </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-5 text-xs font-semibold text-[var(--ink-slate)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-red)]" />
-                  {SITE_CONFIG.address}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-red)]" />
-                  Official Brand Warranties
-                </span>
-              </div>
 
               <div className="mt-7">
                 <Link
