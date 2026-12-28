@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { CATEGORIES, SITE_CONFIG, TRUST_STANDARDS } from "@/data/site";
+import { CATEGORIES, SITE_CONFIG } from "@/data/site";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
-import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
-import { GlowCard } from "./smoothui/glow-card";
+import { Reveal } from "./MotionPrimitives";
 import { MagneticWrap } from "./unlumen-ui/magnetic-button";
 import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
+import { TrustStandardsGrid } from "./TrustStandardsGrid";
 
 export function TrustAndInquirySection() {
   const [name, setName] = useState("");
@@ -29,38 +29,20 @@ export function TrustAndInquirySection() {
   };
 
   return (
-    <section className="relative overflow-x-clip bg-[var(--bg-canvas)] py-20 lg:py-28">
+    <section className="relative overflow-x-clip bg-[var(--bg-canvas)] py-20 lg:py-26">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-        {/* 4-Column High-Contrast Trust Standards */}
+        {/* Visualized & Scroll-Animated 4-Column Trust Standards */}
         <Reveal>
           <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
             Why Tech Tears
           </h2>
         </Reveal>
 
-        <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST_STANDARDS.map((item) => (
-            <StaggerItem key={item.title}>
-              <GlowCard className="relative h-full border border-[var(--border-hairline)] bg-white p-6 transition-colors duration-300 hover:border-[var(--accent-red)]">
-                {/* Crisp Signal Red Corner Tick */}
-                <span className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 border-l-2 border-t-2 border-[var(--accent-red)]" />
-                <h3 className="font-display text-lg font-extrabold text-[var(--ink-navy)]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
-                  {item.caption}
-                </p>
-              </GlowCard>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
+        <TrustStandardsGrid className="mt-8" />
 
-        {/* Direct Inquiry Band */}
+        {/* High-Contrast Concise Split Inquiry Card */}
         <Reveal delay={0.08}>
-          <div
-            id="contact"
-            className="relative mt-20 border-2 border-[var(--ink-navy)] bg-[var(--bg-ice)] p-8 sm:p-12 lg:mt-24 lg:p-14"
-          >
+          <div id="contact" className="relative mt-20 lg:mt-24">
             <FloatingHardwareAccent
               kind="shield-verified"
               rotate={-10}
@@ -74,110 +56,105 @@ export function TrustAndInquirySection() {
               delay={0.7}
               className="absolute -right-5 -top-6 hidden sm:block"
             />
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-              {/* Left Direct Contact */}
-              <div className="lg:col-span-5">
-                <p className="text-xs font-extrabold tracking-[0.18em] text-[var(--accent-red)] uppercase">
-                  Contact Us
-                </p>
-                <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink-navy)] sm:text-4xl">
-                  Equip Your Team,
-                  <br />
-                  <span className="text-[var(--accent-red)]">
-                    Zero Friction.
-                  </span>
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-slate)]">
-                  Send your required models straight to our Accra sales desk for
-                  live stock and GH₵ pricing.
-                </p>
 
-                <div className="mt-7 space-y-2.5 border-t border-[var(--border-hairline)] pt-5 text-sm font-medium text-[var(--ink-slate)]">
-                  <p className="flex items-center gap-3">
-                    <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
-                    <span>{SITE_CONFIG.address}</span>
+            <div className="grid grid-cols-1 overflow-hidden border border-[var(--border-hairline)] bg-white shadow-[0_28px_64px_-32px_rgba(10,11,13,0.32)] lg:grid-cols-12">
+              {/* Left Pitch Charcoal Impact Panel */}
+              <div className="relative flex flex-col justify-between overflow-hidden bg-[#111315] p-7 text-white sm:p-10 lg:col-span-5">
+                {/* Top Signal Red Accent Line + Subtle Ambient Glow */}
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[var(--accent-red)]" />
+                <span className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[var(--accent-red)]/15 blur-3xl" />
+
+                <div className="relative z-10">
+                  <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-white sm:text-4xl">
+                    Equip Your Team,
+                    <br />
+                    <span className="text-[#FF3347]">Zero Friction.</span>
+                  </h2>
+                  <p className="mt-3 text-sm text-neutral-300">
+                    Fast Accra stock checks &amp; corporate GH₵ quotes.
                   </p>
-                  <a
-                    href={SITE_CONFIG.phoneHref}
-                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
-                    <span>
-                      {SITE_CONFIG.phoneDisplay}{" "}
-                      <span className="text-xs text-[var(--ink-muted)]">
-                        (Primary / WhatsApp)
+                </div>
+
+                {/* Concise Compact Direct Contact Tiles */}
+                <div className="relative z-10 mt-7 space-y-2.5 border-t border-white/10 pt-6">
+                  <div className="flex items-start gap-2.5 text-xs text-neutral-300">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF3347]" />
+                    <span>{SITE_CONFIG.address}</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    <a
+                      href={SITE_CONFIG.phoneHref}
+                      className="flex items-center gap-2 border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#FF3347] tabular-nums"
+                    >
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#FF3347]" />
+                      <span className="truncate">{SITE_CONFIG.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.secondaryPhoneHref}
+                      className="flex items-center gap-2 border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#FF3347] tabular-nums"
+                    >
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#FF3347]" />
+                      <span className="truncate">
+                        {SITE_CONFIG.secondaryPhoneDisplay}
                       </span>
-                    </span>
-                  </a>
-                  <a
-                    href={SITE_CONFIG.secondaryPhoneHref}
-                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
-                    <span>
-                      {SITE_CONFIG.secondaryPhoneDisplay}{" "}
-                      <span className="text-xs text-[var(--ink-muted)]">
-                        (Secondary)
-                      </span>
-                    </span>
-                  </a>
-                  <a
-                    href={SITE_CONFIG.helplineHref}
-                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)] tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
-                    <span>
-                      {SITE_CONFIG.helplineDisplay}{" "}
-                      <span className="text-xs text-[var(--ink-muted)]">
-                        (Helpline / Complaints)
-                      </span>
-                    </span>
-                  </a>
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="flex items-center gap-3 transition-colors hover:text-[var(--accent-red)]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[var(--accent-red)]" />
-                    <span>{SITE_CONFIG.email}</span>
-                  </a>
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-neutral-400">
+                    <a
+                      href={SITE_CONFIG.helplineHref}
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-white tabular-nums"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#FF3347]" />
+                      <span>Helpline: {SITE_CONFIG.helplineDisplay}</span>
+                    </a>
+                    <a
+                      href={`mailto:${SITE_CONFIG.email}`}
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[#FF3347]" />
+                      <span>{SITE_CONFIG.email}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              {/* Right Minimal 3-Field WhatsApp Composer */}
+              {/* Right Crisp Minimal Inquiry Form */}
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col justify-center space-y-4 lg:col-span-7"
+                className="flex flex-col justify-center space-y-4 bg-white p-7 sm:p-10 lg:col-span-7"
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="inquiry-name"
-                      className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-navy)] uppercase"
+                      className="block text-[11px] font-extrabold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                     >
-                      Name / Organization
+                      Name / Company
                     </label>
                     <input
                       id="inquiry-name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Kwame Mensah · Meridian Group"
-                      className="mt-1.5 w-full border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:outline-none"
+                      placeholder="Your name or business"
+                      className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[var(--bg-ice)]/60 px-3.5 py-2.5 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="inquiry-dept"
-                      className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-navy)] uppercase"
+                      className="block text-[11px] font-extrabold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                     >
-                      Hardware Category
+                      Category
                     </label>
                     <select
                       id="inquiry-dept"
                       value={department}
                       onChange={(e) => setDepartment(e.target.value)}
-                      className="mt-1.5 w-full border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] focus:border-[var(--accent-red)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-hairline)] bg-[var(--bg-ice)]/60 px-3.5 py-2.5 text-sm text-[var(--ink-navy)] focus:border-[var(--accent-red)] focus:bg-white focus:outline-none"
                     >
                       {CATEGORIES.map((cat) => (
                         <option key={cat.id} value={cat.label}>
@@ -194,17 +171,17 @@ export function TrustAndInquirySection() {
                 <div>
                   <label
                     htmlFor="inquiry-note"
-                    className="block text-xs font-bold tracking-[0.12em] text-[var(--ink-navy)] uppercase"
+                    className="block text-[11px] font-extrabold tracking-[0.12em] text-[var(--ink-muted)] uppercase"
                   >
-                    What Do You Need?
+                    Models &amp; Quantity
                   </label>
                   <textarea
                     id="inquiry-note"
-                    rows={3}
+                    rows={2}
                     value={requirement}
                     onChange={(e) => setRequirement(e.target.value)}
-                    placeholder="e.g., 5× HP EliteBook 840 G11 + 1× LaserJet Pro 4103fdw..."
-                    className="mt-1.5 w-full resize-none border border-[var(--border-hairline)] bg-white px-4 py-3 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:outline-none"
+                    placeholder="e.g., 5× HP EliteBook 840 G11 + 1× LaserJet Pro..."
+                    className="mt-1.5 w-full resize-none border border-[var(--border-hairline)] bg-[var(--bg-ice)]/60 px-3.5 py-2.5 text-sm text-[var(--ink-navy)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-red)] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -212,7 +189,7 @@ export function TrustAndInquirySection() {
                   <MagneticWrap>
                     <button
                       type="submit"
-                      className="group inline-flex items-center gap-2.5 bg-[var(--accent-red)] px-8 py-3.5 text-sm font-bold tracking-[0.03em] text-white shadow-[0_12px_28px_-10px_rgba(225,29,46,0.5)] transition-all duration-300 hover:bg-[var(--accent-red-hover)]"
+                      className="group inline-flex w-full items-center justify-center gap-2.5 bg-[var(--accent-red)] px-7 py-3.5 text-sm font-bold tracking-[0.03em] text-white shadow-[0_12px_28px_-10px_rgba(225,29,46,0.5)] transition-all duration-300 hover:bg-[var(--accent-red-hover)] sm:w-auto"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Continue on WhatsApp</span>

@@ -18,10 +18,10 @@ import {
   ABOUT_CONFIG,
   PARTNER_BRANDS,
   SITE_CONFIG,
-  TRUST_STANDARDS,
 } from "@/data/site";
 import { PartnerBrandLogo } from "./PartnerBrandLogos";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { TrustStandardsGrid } from "./TrustStandardsGrid";
 
 export function AboutPageClient() {
   const { showroomPhotos, director } = ABOUT_CONFIG;
@@ -272,22 +272,7 @@ export function AboutPageClient() {
             </h2>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST_STANDARDS.map((item) => (
-              <div
-                key={item.title}
-                className="relative border border-[var(--border-hairline)] bg-white p-7"
-              >
-                <span className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-[var(--accent-red)]" />
-                <h3 className="font-display text-xl font-bold text-[var(--ink-navy)]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-slate)]">
-                  {item.caption}
-                </p>
-              </div>
-            ))}
-          </div>
+          <TrustStandardsGrid className="mt-8" />
 
           {/* Full-Color Brand Logo Showcase Grid */}
           <div className="mt-16 border-t border-[var(--border-hairline)] pt-12">

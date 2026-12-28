@@ -331,15 +331,12 @@ export function ShopCatalogClient() {
               </p>
             </div>
 
-            <a
-              href={buildGeneralWhatsAppUrl("Bulk / Custom SKU Sourcing")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent-red)] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[var(--accent-red-hover)]"
             >
-              <MessageCircle className="h-4 w-4" />
-              <span>Message Sales Desk</span>
-            </a>
+              <span>Contact</span>
+            </Link>
           </div>
         </div>
       </section>

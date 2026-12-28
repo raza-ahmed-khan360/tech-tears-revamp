@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +21,18 @@ import { TextReveal } from "./unlumen-ui/text-reveal";
 import { FloatingHardwareAccent } from "./FloatingHardwareAccents";
 
 const SLIDE_INTERVAL_MS = 6500;
+const BG_SLIDE_INTERVAL_MS = 3000;
+
+const HERO_BG_SLIDES = [
+  {
+    src: "/images/hero-storefront-1.jpg",
+    alt: "Tech Tears Ltd. illuminated storefront in East Legon, Accra",
+  },
+  {
+    src: "/images/hero-storefront-2.jpg",
+    alt: "Tech Tears Ltd. showroom signage in Accra, Ghana",
+  },
+] as const;
 
 const HERO_TRUST_BADGES = [
   {
@@ -47,7 +59,9 @@ const HERO_TRUST_BADGES = [
 
 export function HeroSection() {
   const [index, setIndex] = useState(0);
+  const [bgIndex, setBgIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const slide = HERO_SLIDES[index];
   const spotlightProduct =
@@ -61,6 +75,14 @@ export function HeroSection() {
     return () => window.clearInterval(id);
   }, [paused]);
 
+  useEffect(() => {
+    if (reduceMotion) return;
+    const id = window.setInterval(() => {
+      setBgIndex((prev) => (prev + 1) % HERO_BG_SLIDES.length);
+    }, BG_SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [reduceMotion]);
+
   const handlePrev = () =>
     setIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   const handleNext = () => setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -71,7 +93,43 @@ export function HeroSection() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+      {/* 3-Second Auto-Sliding Real Storefront Background (Light Opacity for Bold Text Readability) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <AnimatePresence initial={false} mode="sync">
+          <motion.div
+            key={HERO_BG_SLIDES[bgIndex].src}
+            initial={
+              reduceMotion
+                ? { opacity: 0.24 }
+                : { opacity: 0, x: "6%", scale: 1.04 }
+            }
+            animate={{ opacity: 0.26, x: "0%", scale: 1 }}
+            exit={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: "-6%", scale: 1.02 }
+            }
+            transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={HERO_BG_SLIDES[bgIndex].src}
+              alt={HERO_BG_SLIDES[bgIndex].alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
+        {/* High-Key Soft White Frosted Veil so Bold Black & Red Copy Pops Cleanly */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/78 via-white/64 to-white/86 lg:bg-gradient-to-r lg:from-white/82 lg:via-white/68 lg:to-white/84" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1320px] px-6 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left High-Contrast Bold Column */}
           <div className="lg:col-span-5">

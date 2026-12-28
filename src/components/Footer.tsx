@@ -1,9 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { CATEGORIES, SITE_CONFIG, SOLUTIONS } from "@/data/site";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
@@ -23,15 +22,14 @@ export function Footer() {
               Accra.
             </p>
             <div className="mt-7">
-              <a
-                href={buildGeneralWhatsAppUrl("General Sales Inquiry")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-red)] px-5 py-2.5 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--accent-red-hover)]"
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-red)] px-6 py-2.5 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--accent-red-hover)]"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp Sales Desk</span>
-              </a>
+                <Phone className="h-3.5 w-3.5" />
+                <span>Contact</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
 

@@ -276,16 +276,14 @@ export function Navbar() {
                       <span className="text-[var(--ink-muted)]">
                         Custom corporate SKU?
                       </span>
-                      <a
-                        href={buildGeneralWhatsAppUrl("Custom Hardware Sourcing")}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href="/contact"
                         onClick={() => setProductsMenuOpen(false)}
                         className="inline-flex items-center gap-1.5 font-bold text-[var(--ink-navy)] transition-colors hover:text-[var(--accent-red)]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[var(--accent-red)]" />
-                        <span>Ask Sales Desk</span>
-                      </a>
+                        <span>Contact</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[var(--accent-red)]" />
+                      </Link>
                     </div>
                   </motion.div>
                 )}
